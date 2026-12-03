@@ -404,7 +404,8 @@ def build(pkg_root, run_verify):
             "package": dist,
             "import": import_name,
             "import_npm": import_npm,
-            "version": proj.get("version") or pkg_json.get("version") or "0.1.0",
+            # the registry version is what the install line gives; source may be ahead of it
+            "version": live_py or live_npm or proj.get("version") or pkg_json.get("version") or "0.1.0",
             "repo": "%s/%s" % (ORG, repo),
             "url": "https://github.com/%s/%s" % (ORG, repo),
             "area": area,

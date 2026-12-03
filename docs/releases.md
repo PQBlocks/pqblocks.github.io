@@ -11,7 +11,7 @@ description: "Current version, status and install channel of every PQBlocks pack
 
 | Package | Version | Status | Install from | Changelog |
 |---|---|---|---|---|
-| [`pqblocks-acvp`](packages/acvp.md) | 0.2.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-acvp/) | [CHANGELOG](https://github.com/PQBlocks/acvp-conformance/blob/main/CHANGELOG.md) |
+| [`pqblocks-acvp`](packages/acvp.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-acvp/) | [CHANGELOG](https://github.com/PQBlocks/acvp-conformance/blob/main/CHANGELOG.md) |
 | [`pqblocks-agility`](packages/agility.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-agility/) | [CHANGELOG](https://github.com/PQBlocks/crypto-agility/blob/main/CHANGELOG.md) |
 | [`pqblocks-anneal-sa`](packages/anneal-sa.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-anneal-sa/) | [CHANGELOG](https://github.com/PQBlocks/simulated-annealing/blob/main/CHANGELOG.md) |
 | [`pqblocks-anneal-schedule`](packages/anneal-schedule.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-anneal-schedule/) | [CHANGELOG](https://github.com/PQBlocks/annealing-schedule/blob/main/CHANGELOG.md) |
