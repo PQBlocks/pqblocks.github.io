@@ -30,8 +30,8 @@
         Python packages (`pip install pqblocks-<name>` or `pip install git+https://github.com/PQBlocks/<repo>`),
         and CMake for native C SDKs. Every package page shows the exact command across npm, pnpm, yarn, bun,
         pip and uv that works today. Packages wrapping post-quantum primitives in Python link against
-        [liboqs](https://openquantumsafe.org/liboqs/), while browser/Node.js packages use constant-time
-        pure JavaScript implementations.
+        [liboqs](https://openquantumsafe.org/liboqs/), while browser/Node.js packages use
+        pure JavaScript implementations, which do not guarantee constant-time execution.
     - q: Does PQBlocks support JavaScript, TypeScript, and web browsers?
       home: true
       a: >-
