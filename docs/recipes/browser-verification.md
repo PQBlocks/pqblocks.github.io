@@ -100,7 +100,7 @@ tampered certificate rejected: true
 ## Things to know
 
 - **Zero native dependencies:** Runs anywhere JavaScript runs, including Cloudflare Workers, AWS Lambda, Node.js, and web browsers.
-- **Constant-time arithmetic:** Primitives are provided by audited constant-time implementations.
+- **Timing:** Primitives come from `@noble/post-quantum`, a pure JavaScript library that is not independently audited and does not claim constant-time execution.
 - **Chain depth limits:** Pass `{ maxDepth: N }` to guard against circular chain exhaustion attacks.
 
 ## Related
