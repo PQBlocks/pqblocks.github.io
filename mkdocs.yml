@@ -162,13 +162,16 @@ nav:
       - pqblocks-hybrid-cert-validator: packages/hybrid-cert-validator.md
       - pqblocks-jose: packages/jose.md
       - pqblocks-primitives: packages/primitives.md
+      - pqblocks-sigstore-ml-dsa: packages/sigstore-ml-dsa.md
     - Migration & readiness:
       - Overview: packages/migration.md
       - pqblocks-agility: packages/agility.md
+      - pqblocks-binary-cbom: packages/binary-cbom.md
       - pqblocks-cbom: packages/cbom.md
       - pqblocks-cnsa-evidence: packages/cnsa-evidence.md
       - pqblocks-cnsa2-cbom-auditor: packages/cnsa2-cbom-auditor.md
       - pqblocks-cnsa2-pki-auditor: packages/cnsa2-pki-auditor.md
+      - pqblocks-crypto-deprecation: packages/crypto-deprecation.md
       - pqblocks-jwe-audit: packages/jwe-audit.md
       - pqblocks-lint: packages/lint.md
       - pqblocks-policy: packages/policy.md
@@ -184,6 +187,8 @@ nav:
     - Conformance:
       - Overview: packages/conformance.md
       - pqblocks-acvp: packages/acvp.md
+      - pqblocks-aq-cbom-ccf: packages/aq-cbom-ccf.md
+      - pqblocks-cbom-ccf: packages/cbom-ccf.md
       - pqblocks-pqc-acvp-runner: packages/pqc-acvp-runner.md
     - Quantum-inspired:
       - Overview: packages/optimization.md

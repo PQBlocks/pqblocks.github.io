@@ -172,6 +172,37 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print("Verified output:", valid)
   ```
 
+- [pqblocks-sigstore-ml-dsa](https://pqblocks.github.io/packages/sigstore-ml-dsa/): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore Install: `pip install git+https://github.com/PQBlocks/sigstore-ml-dsa`. Import: `pqblocks_sigstore_ml_dsa`.
+
+  ```python
+  from pqblocks_sigstore_ml_dsa import (
+      MLDSASigner,
+      assemble_dsse,
+      dsse_pae,
+      verify_rekor_inclusion,
+  )
+
+  signer = MLDSASigner.generate(level="ML-DSA-65")
+  payload = b'{"_type": "https://in-toto.io/Statement/v1", "subject": []}'
+  payload_type = "application/vnd.in-toto+json"
+
+  pae = dsse_pae(payload_type, payload)
+  signature = signer.sign(pae, context="sigstore-bundle-v1")
+  envelope = assemble_dsse(signature, payload, payload_type)
+
+  verifier = signer.public_key()
+  assert verifier.verify(signature, pae, context="sigstore-bundle-v1") is True
+  assert verifier.verify(signature, pae, context="wrong-context") is False
+
+  rekor_entry = {
+      "uuid": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      "integratedTime": "2026-12-07T06:00:00Z",
+      "logIndex": 1001,
+  }
+  assert verify_rekor_inclusion(envelope, rekor_entry) is True
+  print(f"ML-DSA-65 OK: sig_bytes={len(signature)}")
+  ```
+
 
 ## Migration & readiness
 
@@ -193,6 +224,43 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   }
   score, dims = compute_cars_score(parse_cbom_dict(cbom_data))
   print(f"CARS score: {score:.1f} / 100.0 (Grade A)")
+  ```
+
+- [pqblocks-binary-cbom](https://pqblocks.github.io/packages/binary-cbom/): Binary Deadline Cryptographic Bill of Materials (CBOM) SDK Install: `pip install git+https://github.com/PQBlocks/binary-deadline-cbom`. Import: `pqblocks_binary_cbom`.
+
+  ```python
+  import json
+  import os
+  import tempfile
+  from pqblocks_binary_cbom import ScanConfig, pqblocks_scan
+
+  # Minimal valid ELF64 binary embedding an ECDSA P-384 marker
+  elf_bytes = (
+      b"\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+      b"\x02\x00>\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+      b"@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+      b"\x00\x00\x00\x00@\x008\x00\x01\x00\x00\x00\x00\x00\x00\x00"
+      b"\x01\x00\x00\x00\x05\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+      b"\x00\x00@\x00\x00\x00\x00\x00\x00\x00@\x00\x00\x00\x00\x00"
+      b"\x0e\x02\x00\x00\x00\x00\x00\x00\x0e\x02\x00\x00\x00\x00\x00\x00"
+      b"\x00\x00 \x00\x00\x00\x00\x00" + b"\x00" * 200 + b"P-384\x00" + b"\x00" * 200
+  )
+
+  fd, tmp_bin = tempfile.mkstemp(suffix=".bin")
+  try:
+      os.write(fd, elf_bytes)
+      os.close(fd)
+      config = ScanConfig(
+          scan_parallelism=1,
+          timestamp_source="fixed",
+          fixed_timestamp="2026-01-01T00:00:00Z",
+      )
+      cbom_bytes = pqblocks_scan(tmp_bin, config)
+      doc = json.loads(cbom_bytes.decode("utf-8"))
+      print(f"CBOM spec={doc.get('specVersion')} components={len(doc.get('components', []))}")
+  finally:
+      if os.path.exists(tmp_bin):
+          os.remove(tmp_bin)
   ```
 
 - [pqblocks-cbom](https://pqblocks.github.io/packages/cbom/): CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties. Install: `pip install pqblocks-cbom`. Import: `pqblocks_cbom`.
@@ -336,6 +404,19 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
 
   console.log('Audited certificates:', result.summary.total);
   console.log('Errors:', result.summary.errors);
+  ```
+
+- [pqblocks-crypto-deprecation](https://pqblocks.github.io/packages/crypto-deprecation/): Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. Install: `pip install git+https://github.com/PQBlocks/crypto-deprecation`. Import: `pqblocks_crypto_deprecation`.
+
+  ```python
+  from pqblocks_crypto_deprecation import check_algorithm
+
+  # Evaluate RSA-3072 before and after the NIST SP 800-131A / NIST IR 8547 transition boundary
+  current = check_algorithm("RSA-3072", "NIST", "2025-06-15")
+  future = check_algorithm("RSA-3072", "NIST", "2031-01-15")
+
+  print(f"{current.algorithm} @ {current.date}: {current.status} ({current.source_citation})")
+  print(f"{future.algorithm} @ {future.date}: {future.status} ({future.source_citation})")
   ```
 
 - [pqblocks-jwe-audit](https://pqblocks.github.io/packages/jwe-audit/): High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC standards. Install: `pip install pqblocks-jwe-audit`. Import: `pqblocks_jwe_audit`.
@@ -568,6 +649,41 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   print(f"Executed {rep.total_attempted} cases: {rep.passed} passed (denominator verified: {rep.denominator_verified})")
   ```
 
+- [pqblocks-aq-cbom-ccf](https://pqblocks.github.io/packages/aq-cbom-ccf/): Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement Install: `npm install git+https://github.com/PQBlocks/aq-cbom-ccf`. Import: `@pqblocks/aq-cbom-ccf`.
+
+  ```python
+  import { validateCcbom } from '@pqblocks/aq-cbom-ccf';
+
+  const bom = {
+    bomFormat: 'CycloneDX',
+    specVersion: '1.6',
+    version: 1,
+    metadata: { component: { name: 'payments-api', version: '1.0.0' } },
+    components: [
+      {
+        type: 'library',
+        name: 'tls-kem-module',
+        version: '1.0.0',
+        properties: [
+          { name: 'appliedquantum:algorithm:kem', value: 'ML-KEM-768' },
+          { name: 'appliedquantum:algorithm:signature', value: 'ML-DSA-65' },
+          { name: 'appliedquantum:conc:evidenceTier', value: 'internal' },
+          { name: 'appliedquantum:conc:serviceRef', value: 'svc-payments-01' },
+          { name: 'appliedquantum:pki:trustAnchorRef', value: 'ta-root-ca' },
+          { name: 'appliedquantum:path:negotiatedOutcome', value: 'pqc' },
+          { name: 'appliedquantum:pqc:vulnerabilityStatus', value: 'not-known-quantum-vulnerable' }
+        ]
+      }
+    ]
+  };
+
+  const report = validateCcbom(bom, { level: 'L1' });
+  console.log(JSON.stringify({ valid: report.valid, status: report.status, exitCode: report.exitCode }));
+  if (!report.valid) {
+    process.exit(report.exitCode);
+  }
+  ```
+
 - [pqblocks-browser-pqc-verifier](https://pqblocks.github.io/packages/browser-pqc-verifier/): Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum. Install: `npm install @pqblocks/browser-pqc-verifier`. Import: `@pqblocks/browser-pqc-verifier`.
 
   ```python
@@ -637,6 +753,30 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   } else {
     console.error('Verification failed:', result.errors);
   }
+  ```
+
+- [pqblocks-cbom-ccf](https://pqblocks.github.io/packages/cbom-ccf/): CycloneDX CBOM CCF conformance validator Install: `pip install git+https://github.com/PQBlocks/cbom-ccf`. Import: `pqblocks_cbom_ccf`.
+
+  ```python
+  from pqblocks_cbom_ccf import validate_bom
+
+  bom = {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "components": [{
+          "type": "library",
+          "name": "pqc-tls",
+          "properties": [
+              {"name": "appliedquantum:pqc:vulnerabilityStatus", "value": "mitigated"},
+              {"name": "appliedquantum:conc:serviceRef", "value": "tls-gateway"},
+              {"name": "appliedquantum:conc:evidenceTier", "value": "tier-1"},
+              {"name": "pki:trustAnchorRef", "value": "root-ca-1"},
+          ],
+      }],
+  }
+
+  result = validate_bom(bom, level="CCF-1")
+  print(result["conformanceClaim"])
   ```
 
 - [pqblocks-fips-check](https://pqblocks.github.io/packages/fips-check/): FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM reporting. Install: `pip install pqblocks-fips-check`. Import: `pqblocks_fips_check`.

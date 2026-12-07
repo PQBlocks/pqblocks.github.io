@@ -219,5 +219,7 @@ Every PQBlocks package ships the same evidence set, so each claim can be checked
 ## Related packages in Conformance
 
 - [`pqblocks-acvp`](acvp.md): Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).
+- [`pqblocks-aq-cbom-ccf`](aq-cbom-ccf.md): Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance…
+- [`pqblocks-cbom-ccf`](cbom-ccf.md): CycloneDX CBOM CCF conformance validator
 - [`pqblocks-fips-check`](fips-check.md): FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM…
 - [`pqblocks-pqc-acvp-runner`](pqc-acvp-runner.md): NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js.
