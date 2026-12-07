@@ -155,3 +155,4 @@ Every PQBlocks package ships the same evidence set, so each claim can be checked
 - [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md): Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per…
 - [`pqblocks-jose`](jose.md): Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens.
 - [`pqblocks-qse-sdk`](qse-sdk.md): Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205)
+- [`pqblocks-sigstore-ml-dsa`](sigstore-ml-dsa.md): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore
