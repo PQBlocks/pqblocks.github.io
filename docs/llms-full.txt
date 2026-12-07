@@ -172,7 +172,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print("Verified output:", valid)
   ```
 
-- [pqblocks-sigstore-ml-dsa](https://pqblocks.github.io/packages/sigstore-ml-dsa/): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore Install: `pip install git+https://github.com/PQBlocks/sigstore-ml-dsa`. Import: `pqblocks_sigstore_ml_dsa`.
+- [pqblocks-sigstore-ml-dsa](https://pqblocks.github.io/packages/sigstore-ml-dsa/): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore Install: `pip install pqblocks-sigstore-ml-dsa`. Import: `pqblocks_sigstore_ml_dsa`.
 
   ```python
   from pqblocks_sigstore_ml_dsa import (
@@ -226,7 +226,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(f"CARS score: {score:.1f} / 100.0 (Grade A)")
   ```
 
-- [pqblocks-binary-cbom](https://pqblocks.github.io/packages/binary-cbom/): Binary Deadline Cryptographic Bill of Materials (CBOM) SDK Install: `pip install git+https://github.com/PQBlocks/binary-deadline-cbom`. Import: `pqblocks_binary_cbom`.
+- [pqblocks-binary-cbom](https://pqblocks.github.io/packages/binary-cbom/): Binary Deadline Cryptographic Bill of Materials (CBOM) SDK Install: `pip install pqblocks-binary-cbom`. Import: `pqblocks_binary_cbom`.
 
   ```python
   import json
@@ -406,7 +406,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   console.log('Errors:', result.summary.errors);
   ```
 
-- [pqblocks-crypto-deprecation](https://pqblocks.github.io/packages/crypto-deprecation/): Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. Install: `pip install git+https://github.com/PQBlocks/crypto-deprecation`. Import: `pqblocks_crypto_deprecation`.
+- [pqblocks-crypto-deprecation](https://pqblocks.github.io/packages/crypto-deprecation/): Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. Install: `pip install pqblocks-crypto-deprecation`. Import: `pqblocks_crypto_deprecation`.
 
   ```python
   from pqblocks_crypto_deprecation import check_algorithm
@@ -755,7 +755,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   }
   ```
 
-- [pqblocks-cbom-ccf](https://pqblocks.github.io/packages/cbom-ccf/): CycloneDX CBOM CCF conformance validator Install: `pip install git+https://github.com/PQBlocks/cbom-ccf`. Import: `pqblocks_cbom_ccf`.
+- [pqblocks-cbom-ccf](https://pqblocks.github.io/packages/cbom-ccf/): CycloneDX CBOM CCF conformance validator Install: `pip install pqblocks-cbom-ccf`. Import: `pqblocks_cbom_ccf`.
 
   ```python
   from pqblocks_cbom_ccf import validate_bom

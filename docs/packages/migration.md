@@ -28,7 +28,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     Binary Deadline Cryptographic Bill of Materials (CBOM) SDK
 
-    `pip install git+https://github.com/PQBlocks/binary-deadline-cbom`
+    `pip install pqblocks-binary-cbom`
 
 -   __[pqblocks-cbom](cbom.md)__
 
@@ -68,7 +68,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1.
 
-    `pip install git+https://github.com/PQBlocks/crypto-deprecation`
+    `pip install pqblocks-crypto-deprecation`
 
 -   __[pqblocks-jwe-audit](jwe-audit.md)__
 
@@ -117,12 +117,12 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 | Package | What it does | Install from | Native dependency |
 |---|---|---|---|
 | [`pqblocks-agility`](agility.md) | Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM… | PyPI | none |
-| [`pqblocks-binary-cbom`](binary-cbom.md) | Binary Deadline Cryptographic Bill of Materials (CBOM) SDK | GitHub | none |
+| [`pqblocks-binary-cbom`](binary-cbom.md) | Binary Deadline Cryptographic Bill of Materials (CBOM) SDK | PyPI | none |
 | [`pqblocks-cbom`](cbom.md) | CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance… | PyPI | liboqs |
 | [`pqblocks-cnsa-evidence`](cnsa-evidence.md) | CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling. | PyPI | none |
 | [`pqblocks-cnsa2-cbom-auditor`](cnsa2-cbom-auditor.md) | CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0… | GitHub | none |
 | [`pqblocks-cnsa2-pki-auditor`](cnsa2-pki-auditor.md) | X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum… | GitHub | none |
-| [`pqblocks-crypto-deprecation`](crypto-deprecation.md) | Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI… | GitHub | none |
+| [`pqblocks-crypto-deprecation`](crypto-deprecation.md) | Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI… | PyPI | none |
 | [`pqblocks-jwe-audit`](jwe-audit.md) | High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203… | PyPI | none |
 | [`pqblocks-lint`](lint.md) | Static analysis for Python source that finds classical and post-quantum cryptographic primitives with a… | PyPI | liboqs |
 | [`pqblocks-policy`](policy.md) | Policy-as-code engine for post-quantum cryptography compliance and CBOM verification. | PyPI | none |
