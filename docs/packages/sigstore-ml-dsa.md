@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore</p>
 
-![Install from GitHub](https://img.shields.io/badge/install-GitHub-334155?style=flat-square) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-sigstore--ml--dsa-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/sigstore-ml-dsa)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-sigstore-ml-dsa?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-sigstore-ml-dsa/) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-sigstore--ml--dsa-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/sigstore-ml-dsa)
 
 !!! abstract "At a glance"
 
@@ -33,6 +33,18 @@ FIPS 204 ML-DSA (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`) signing, verification, R
 
 ## Install
 
+=== "pip"
+
+    ```bash
+    pip install pqblocks-sigstore-ml-dsa
+    ```
+
+=== "uv"
+
+    ```bash
+    uv add pqblocks-sigstore-ml-dsa
+    ```
+
 === "pip (from GitHub)"
 
     ```bash
@@ -44,9 +56,6 @@ FIPS 204 ML-DSA (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`) signing, verification, R
     ```bash
     uv add git+https://github.com/PQBlocks/sigstore-ml-dsa
     ```
-
-!!! note "PyPI release staged"
-    `pqblocks-sigstore-ml-dsa` installs from its GitHub repository while the PyPI release is staged. The import name and API are identical either way.
 
 ## Quickstart
 

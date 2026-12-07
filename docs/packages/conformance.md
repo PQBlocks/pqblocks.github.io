@@ -44,7 +44,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     CycloneDX CBOM CCF conformance validator
 
-    `pip install git+https://github.com/PQBlocks/cbom-ccf`
+    `pip install pqblocks-cbom-ccf`
 
 -   __[pqblocks-fips-check](fips-check.md)__
 
@@ -71,6 +71,6 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 | [`pqblocks-acvp`](acvp.md) | Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). | PyPI | liboqs |
 | [`pqblocks-aq-cbom-ccf`](aq-cbom-ccf.md) | Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF… | GitHub | none |
 | [`pqblocks-browser-pqc-verifier`](browser-pqc-verifier.md) | Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from… | GitHub | none |
-| [`pqblocks-cbom-ccf`](cbom-ccf.md) | CycloneDX CBOM CCF conformance validator | GitHub | none |
+| [`pqblocks-cbom-ccf`](cbom-ccf.md) | CycloneDX CBOM CCF conformance validator | PyPI | none |
 | [`pqblocks-fips-check`](fips-check.md) | FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and… | PyPI | liboqs |
 | [`pqblocks-pqc-acvp-runner`](pqc-acvp-runner.md) | NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js. | GitHub | none |
