@@ -348,7 +348,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(f"Compliance Status: {matrix.get('status', 'complete')}")
   ```
 
-- [pqblocks-cnsa2-cbom-auditor](https://pqblocks.github.io/packages/cnsa2-cbom-auditor/): CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards. Install: `npm install git+https://github.com/PQBlocks/cnsa2-cbom-auditor`. Import: `@pqblocks/cnsa2-cbom-auditor`.
+- [pqblocks-cnsa2-cbom-auditor](https://pqblocks.github.io/packages/cnsa2-cbom-auditor/): CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards. Install: `npm install @pqblocks/cnsa2-cbom-auditor`. Import: `@pqblocks/cnsa2-cbom-auditor`.
 
   ```python
   const {
@@ -390,7 +390,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   runAudit().catch(console.error);
   ```
 
-- [pqblocks-cnsa2-pki-auditor](https://pqblocks.github.io/packages/cnsa2-pki-auditor/): X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output. Install: `npm install git+https://github.com/PQBlocks/cnsa2-pki-auditor`. Import: `@pqblocks/cnsa2-pki-auditor`.
+- [pqblocks-cnsa2-pki-auditor](https://pqblocks.github.io/packages/cnsa2-pki-auditor/): X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output. Install: `npm install @pqblocks/cnsa2-pki-auditor`. Import: `@pqblocks/cnsa2-pki-auditor`.
 
   ```python
   import { auditEstate, verifyCertificate } from '@pqblocks/cnsa2-pki-auditor';
@@ -649,7 +649,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   print(f"Executed {rep.total_attempted} cases: {rep.passed} passed (denominator verified: {rep.denominator_verified})")
   ```
 
-- [pqblocks-aq-cbom-ccf](https://pqblocks.github.io/packages/aq-cbom-ccf/): Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement Install: `npm install git+https://github.com/PQBlocks/aq-cbom-ccf`. Import: `@pqblocks/aq-cbom-ccf`.
+- [pqblocks-aq-cbom-ccf](https://pqblocks.github.io/packages/aq-cbom-ccf/): Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement Install: `npm install @pqblocks/aq-cbom-ccf`. Import: `@pqblocks/aq-cbom-ccf`.
 
   ```python
   import { validateCcbom } from '@pqblocks/aq-cbom-ccf';

@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output.</p>
 
-![Install from GitHub](https://img.shields.io/badge/install-GitHub-334155?style=flat-square) ![Area](https://img.shields.io/badge/area-Migration%20%26%20readiness-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-cnsa2--pki--auditor-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/cnsa2-pki-auditor)
+[![npm](https://img.shields.io/npm/v/@pqblocks/cnsa2-pki-auditor?style=flat-square&label=npm&color=0f766e)](https://www.npmjs.com/package/@pqblocks/cnsa2-pki-auditor) ![Area](https://img.shields.io/badge/area-Migration%20%26%20readiness-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-cnsa2--pki--auditor-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/cnsa2-pki-auditor)
 
 !!! abstract "At a glance"
 
@@ -31,6 +31,30 @@ High-assurance X.509 certificate estate compliance auditor enforcing NSA CNSA 2.
 
 ## Install
 
+=== "npm"
+
+    ```bash
+    npm i @pqblocks/cnsa2-pki-auditor
+    ```
+
+=== "pnpm"
+
+    ```bash
+    pnpm add @pqblocks/cnsa2-pki-auditor
+    ```
+
+=== "yarn"
+
+    ```bash
+    yarn add @pqblocks/cnsa2-pki-auditor
+    ```
+
+=== "bun"
+
+    ```bash
+    bun add @pqblocks/cnsa2-pki-auditor
+    ```
+
 === "npm (from GitHub)"
 
     ```bash
@@ -48,9 +72,6 @@ High-assurance X.509 certificate estate compliance auditor enforcing NSA CNSA 2.
     ```bash
     bun add git+https://github.com/PQBlocks/cnsa2-pki-auditor
     ```
-
-!!! note "npm release staged"
-    `@pqblocks/cnsa2-pki-auditor` installs from its GitHub repository while the npm release is staged. The package name and API are identical either way.
 
 ## Quickstart
 

@@ -97,8 +97,8 @@ The following end-to-end SDKs are in active development across endpoint, governa
 | [`pqblocks-binary-cbom`](binary-cbom.md) | Binary Deadline Cryptographic Bill of Materials (CBOM) SDK | `pip install git+https://github.com/PQBlocks/binary-deadline-cbom` |
 | [`pqblocks-cbom`](cbom.md) | CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties. | `pip install pqblocks-cbom` |
 | [`pqblocks-cnsa-evidence`](cnsa-evidence.md) | CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling. | `pip install pqblocks-cnsa-evidence` |
-| [`pqblocks-cnsa2-cbom-auditor`](cnsa2-cbom-auditor.md) | CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST… | `npm install git+https://github.com/PQBlocks/cnsa2-cbom-auditor` |
-| [`pqblocks-cnsa2-pki-auditor`](cnsa2-pki-auditor.md) | X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards… | `npm install git+https://github.com/PQBlocks/cnsa2-pki-auditor` |
+| [`pqblocks-cnsa2-cbom-auditor`](cnsa2-cbom-auditor.md) | CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST… | `npm install @pqblocks/cnsa2-cbom-auditor` |
+| [`pqblocks-cnsa2-pki-auditor`](cnsa2-pki-auditor.md) | X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards… | `npm install @pqblocks/cnsa2-pki-auditor` |
 | [`pqblocks-crypto-deprecation`](crypto-deprecation.md) | Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. | `pip install git+https://github.com/PQBlocks/crypto-deprecation` |
 | [`pqblocks-jwe-audit`](jwe-audit.md) | High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC… | `pip install pqblocks-jwe-audit` |
 | [`pqblocks-lint`](lint.md) | Static analysis for Python source that finds classical and post-quantum cryptographic primitives with a source-to-sink… | `pip install pqblocks-lint` |
@@ -121,7 +121,7 @@ The following end-to-end SDKs are in active development across endpoint, governa
 | Package | What it does | Install |
 |---|---|---|
 | [`pqblocks-acvp`](acvp.md) | Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). | `pip install pqblocks-acvp` |
-| [`pqblocks-aq-cbom-ccf`](aq-cbom-ccf.md) | Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance… | `npm install git+https://github.com/PQBlocks/aq-cbom-ccf` |
+| [`pqblocks-aq-cbom-ccf`](aq-cbom-ccf.md) | Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance… | `npm install @pqblocks/aq-cbom-ccf` |
 | [`pqblocks-browser-pqc-verifier`](browser-pqc-verifier.md) | Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum. | `npm install @pqblocks/browser-pqc-verifier` |
 | [`pqblocks-cbom-ccf`](cbom-ccf.md) | CycloneDX CBOM CCF conformance validator | `pip install git+https://github.com/PQBlocks/cbom-ccf` |
 | [`pqblocks-fips-check`](fips-check.md) | FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM… | `pip install pqblocks-fips-check` |
