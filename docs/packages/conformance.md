@@ -28,7 +28,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement
 
-    `npm install git+https://github.com/PQBlocks/aq-cbom-ccf`
+    `npm install @pqblocks/aq-cbom-ccf`
 
 -   __[pqblocks-browser-pqc-verifier](browser-pqc-verifier.md)__
 

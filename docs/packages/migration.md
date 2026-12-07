@@ -52,7 +52,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards.
 
-    `npm install git+https://github.com/PQBlocks/cnsa2-cbom-auditor`
+    `npm install @pqblocks/cnsa2-cbom-auditor`
 
 -   __[pqblocks-cnsa2-pki-auditor](cnsa2-pki-auditor.md)__
 
@@ -60,7 +60,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output.
 
-    `npm install git+https://github.com/PQBlocks/cnsa2-pki-auditor`
+    `npm install @pqblocks/cnsa2-pki-auditor`
 
 -   __[pqblocks-crypto-deprecation](crypto-deprecation.md)__
 
