@@ -84,10 +84,10 @@
    "sections": [
     "Overview",
     "Key Features",
-    "Architecture",
     "Installation",
     "CLI Usage",
     "Programmatic API",
+    "Architecture",
     "API Reference",
     "Benchmarks",
     "Security & Vulnerability Reporting",
@@ -169,7 +169,7 @@
     "CHANGELOG.md": "https://github.com/PQBlocks/acvp-conformance/blob/main/CHANGELOG.md"
    },
    "sections": [
-    "Architecture & Data Flow",
+    "Architecture",
     "Why PQBlocks?",
     "Installation",
     "Usage",
@@ -248,8 +248,8 @@
    },
    "sections": [
     "Why",
-    "Architecture",
     "Usage",
+    "Architecture",
     "API Reference",
     "Limitations",
     "Security",
@@ -334,6 +334,7 @@
    },
    "sections": [
     "Why PQBlocks",
+    "Architecture",
     "Usage",
     "CARS 5-Dimension Agility Model",
     "API Reference",
@@ -419,6 +420,7 @@
     "Installation",
     "Quickstart",
     "Command-Line Usage",
+    "Architecture",
     "Fair Benchmarking Disclaimer",
     "Verification & Testing",
     "License"
@@ -500,6 +502,7 @@
     "Key Features",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Documentation",
     "License"
    ],
@@ -579,6 +582,7 @@
     "Installation",
     "Quickstart",
     "Multi-Replica Trotter Dimensions",
+    "Architecture",
     "Fair Benchmarking Disclaimer",
     "Verification & Testing",
     "License"
@@ -739,6 +743,7 @@
     "Why PQBlocks",
     "Usage",
     "API reference",
+    "Architecture",
     "Limitations",
     "Security notes",
     "Verification",
@@ -896,6 +901,7 @@
     "Why PQBlocks Browser PQC Verifier",
     "Installation",
     "Usage",
+    "Architecture",
     "API Reference",
     "Limitations",
     "Security Considerations",
@@ -979,6 +985,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Features",
     "Documentation",
     "License"
@@ -1125,7 +1132,7 @@
     "Key Features",
     "Installation",
     "Quickstart",
-    "Evidence Pack Architecture",
+    "Architecture",
     "Non-Claims & Compliance Notice",
     "License"
    ],
@@ -1218,6 +1225,7 @@
     "CLI Usage",
     "Exit Codes",
     "Programmatic API",
+    "Architecture",
     "Standards Conformance",
     "Authors & Contributors",
     "Security & Vulnerability Reporting",
@@ -1299,9 +1307,9 @@
    },
    "sections": [
     "Why PQBlocks",
-    "Architecture",
     "Installation",
     "Usage",
+    "Architecture",
     "API reference",
     "Limitations",
     "Security notes",
@@ -1393,6 +1401,7 @@
    },
    "sections": [
     "Why PQBlocks",
+    "Architecture",
     "Usage",
     "API Reference",
     "Limitations",
@@ -1556,6 +1565,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Performance Summary",
     "Security & Verification",
     "License"
@@ -1633,7 +1643,7 @@
     "Overview",
     "Installation",
     "Quickstart",
-    "Architecture & Algorithm",
+    "Architecture",
     "Fair Benchmarking Disclaimer",
     "Verification & Testing",
     "License"
@@ -1714,6 +1724,7 @@
    "sections": [
     "Requirements",
     "Why PQBlocks",
+    "Architecture",
     "Usage",
     "API reference",
     "Limitations",
@@ -1797,6 +1808,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Performance Summary",
     "Security & Verification",
     "License"
@@ -1875,6 +1887,7 @@
     "Why PQBlocks Dual-Mode",
     "Installation",
     "Usage",
+    "Architecture",
     "API Reference",
     "Limitations",
     "Security Considerations",
@@ -1932,7 +1945,7 @@
    "has_c_sdk": false,
    "c_headers": [],
    "c_libs": [],
-   "needs_liboqs": false,
+   "needs_liboqs": true,
    "quickstart": "from pqblocks.hybrid_cert_validator import (\n    HybridCertValidator,\n    CompositePolicy,\n    InvalidPEM,\n    ValidationResult,\n)\n\n# Initialize validator with CNSA 2.0 Transition Policy\nvalidator = HybridCertValidator(policy=CompositePolicy.CNSA20_TRANSITION)\nassert validator.policy == CompositePolicy.CNSA20_TRANSITION\n\n# Validate input with strict fail-safe exception handling\ntry:\n    validator.validate(b\"non-pem-data\")\nexcept InvalidPEM:\n    pass  # Fail-safe rejection of invalid inputs\n",
    "quickstart_lang": "python",
    "examples": [],
@@ -1953,6 +1966,7 @@
     "Installation",
     "CLI Usage",
     "Python API Quickstart",
+    "Architecture",
     "API Reference",
     "Testing & Verification",
     "Author & Maintainers",
@@ -2034,6 +2048,7 @@
     "Key Features",
     "Installation",
     "Quickstart",
+    "Architecture",
     "CLI Usage",
     "Security Model & Non-Claims",
     "License"
@@ -2115,6 +2130,7 @@
    },
    "sections": [
     "Why PQBlocks",
+    "Architecture",
     "Usage",
     "API reference",
     "Limitations",
@@ -2200,6 +2216,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Features",
     "Documentation",
     "License"
@@ -2283,6 +2300,7 @@
    },
    "sections": [
     "Why PQBlocks",
+    "Architecture",
     "Usage",
     "API reference",
     "Limitations",
@@ -2366,7 +2384,7 @@
     "Installation",
     "Quickstart",
     "Usage Example: Auditing Heterogeneous Assets",
-    "Architecture & Supported Usage Classes",
+    "Architecture",
     "Non-Claims & Compliance Notice",
     "License"
    ],
@@ -2447,6 +2465,7 @@
     "Installation",
     "Quickstart",
     "Functional API: `solve_ising()`",
+    "Architecture",
     "Documentation"
    ],
    "verified": true,
@@ -2528,6 +2547,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Features",
     "Documentation",
     "License"
@@ -2608,6 +2628,7 @@
     "Key Features",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Documentation"
    ],
    "verified": true,
@@ -2683,9 +2704,9 @@
    },
    "sections": [
     "Why PQBlocks / pqblocks-qse-sdk",
-    "Architecture",
     "Installation",
     "Usage",
+    "Architecture",
     "API Reference",
     "Limitations",
     "Security Notes",
@@ -2763,6 +2784,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Combinatorial Problem Modeling",
     "Documentation",
     "License"
@@ -2845,7 +2867,7 @@
     "Installation",
     "Quickstart",
     "Benchmark Instance Loading",
-    "Architecture and Subpackages",
+    "Architecture",
     "Fair Benchmarking Disclaimer",
     "Verification & Testing",
     "License"
@@ -2929,6 +2951,7 @@
    },
    "sections": [
     "Why PQBlocks",
+    "Architecture",
     "Usage",
     "API reference",
     "Limitations",
@@ -3091,6 +3114,7 @@
     "Installation",
     "Usage",
     "API reference",
+    "Architecture",
     "Limitations",
     "Security",
     "Verification",
@@ -3251,6 +3275,7 @@
     "Overview",
     "Installation",
     "Quickstart",
+    "Architecture",
     "Performance Summary",
     "Security & Verification",
     "License"
@@ -3334,6 +3359,7 @@
    "sections": [
     "Requirements",
     "Why",
+    "Architecture",
     "Usage",
     "API reference",
     "Limitations",

@@ -21,7 +21,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
     | **Command line** | `pqblocks-hybrid-cert-validate` |
     | **Version** | 0.1.0 (Stable) |
     | **Python** | >=3.10 |
-    | **Native dependency** | none |
+    | **Native dependency** | liboqs |
     | **Repository** | [PQBlocks/hybrid-cert-validator](https://github.com/PQBlocks/hybrid-cert-validator) |
     | **Licence** | Apache-2.0 |
 
@@ -56,6 +56,9 @@ Part of the **PQBlocks** post-quantum suite. Maintained by **Govind Dubey** and 
     ```bash
     uv add git+https://github.com/PQBlocks/hybrid-cert-validator
     ```
+
+!!! info "Native dependency: liboqs"
+    The post-quantum primitives come from [liboqs](https://openquantumsafe.org/liboqs/) (Open Quantum Safe). The package README explains how the library is located: [install notes](https://github.com/PQBlocks/hybrid-cert-validator/blob/main/README.md).
 
 ## Quickstart
 
