@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768).</p>
 
-![Install from GitHub](https://img.shields.io/badge/install-GitHub-334155?style=flat-square) ![Area](https://img.shields.io/badge/area-Interoperability-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-tls--hybrid--fuzzer-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/tls-hybrid-fuzzer)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-tls?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-tls/) ![Area](https://img.shields.io/badge/area-Interoperability-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-tls--hybrid--fuzzer-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/tls-hybrid-fuzzer)
 
 !!! abstract "At a glance"
 
@@ -33,6 +33,18 @@ Part of the **PQBlocks** post-quantum cryptography suite. Maintained by **Govind
 
 ## Install
 
+=== "pip"
+
+    ```bash
+    pip install pqblocks-tls
+    ```
+
+=== "uv"
+
+    ```bash
+    uv add pqblocks-tls
+    ```
+
 === "pip (from GitHub)"
 
     ```bash
@@ -44,9 +56,6 @@ Part of the **PQBlocks** post-quantum cryptography suite. Maintained by **Govind
     ```bash
     uv add git+https://github.com/PQBlocks/tls-hybrid-fuzzer
     ```
-
-!!! note "PyPI release staged"
-    `pqblocks-tls` installs from its GitHub repository while the PyPI release is staged. The import name and API are identical either way.
 
 ## Quickstart
 

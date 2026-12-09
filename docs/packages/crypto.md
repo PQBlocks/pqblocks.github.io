@@ -44,7 +44,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
     Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys.
 
-    `pip install git+https://github.com/PQBlocks/hybrid-cert-validator`
+    `pip install pqblocks-hybrid-cert-validator`
 
 -   __[pqblocks-jose](jose.md)__
 
@@ -87,7 +87,7 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 | [`pqblocks-core`](core.md) | Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement. | PyPI | liboqs |
 | [`pqblocks-files`](files.md) | Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305… | PyPI | liboqs |
 | [`pqblocks-fips-dualmode`](fips-dualmode.md) | Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and… | PyPI | liboqs |
-| [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md) | Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per… | GitHub | none |
+| [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md) | Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per… | PyPI | none |
 | [`pqblocks-jose`](jose.md) | Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens. | PyPI | liboqs |
 | [`pqblocks-primitives`](primitives.md) | Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes). | PyPI | liboqs |
 | [`pqblocks-qse-sdk`](qse-sdk.md) | Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205) | PyPI | none |
