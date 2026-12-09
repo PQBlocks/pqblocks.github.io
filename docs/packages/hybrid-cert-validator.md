@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys.</p>
 
-![Install from GitHub](https://img.shields.io/badge/install-GitHub-334155?style=flat-square) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-hybrid--cert--validator-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/hybrid-cert-validator)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-hybrid-cert-validator?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-hybrid-cert-validator/) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-hybrid--cert--validator-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/hybrid-cert-validator)
 
 !!! abstract "At a glance"
 
@@ -33,6 +33,18 @@ Part of the **PQBlocks** post-quantum suite. Maintained by **Govind Dubey** and 
 
 ## Install
 
+=== "pip"
+
+    ```bash
+    pip install pqblocks-hybrid-cert-validator
+    ```
+
+=== "uv"
+
+    ```bash
+    uv add pqblocks-hybrid-cert-validator
+    ```
+
 === "pip (from GitHub)"
 
     ```bash
@@ -44,9 +56,6 @@ Part of the **PQBlocks** post-quantum suite. Maintained by **Govind Dubey** and 
     ```bash
     uv add git+https://github.com/PQBlocks/hybrid-cert-validator
     ```
-
-!!! note "PyPI release staged"
-    `pqblocks-hybrid-cert-validator` installs from its GitHub repository while the PyPI release is staged. The import name and API are identical either way.
 
 ## Quickstart
 

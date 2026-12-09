@@ -83,7 +83,7 @@ The following end-to-end SDKs are in active development across endpoint, governa
 | [`pqblocks-core`](core.md) | Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement. | `pip install pqblocks-core` |
 | [`pqblocks-files`](files.md) | Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305 in the… | `pip install pqblocks-files` |
 | [`pqblocks-fips-dualmode`](fips-dualmode.md) | Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum… | `pip install pqblocks-fips-dualmode` |
-| [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md) | Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per… | `pip install git+https://github.com/PQBlocks/hybrid-cert-validator` |
+| [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md) | Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per… | `pip install pqblocks-hybrid-cert-validator` |
 | [`pqblocks-jose`](jose.md) | Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens. | `pip install pqblocks-jose` |
 | [`pqblocks-primitives`](primitives.md) | Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes). | `pip install pqblocks-primitives` |
 | [`pqblocks-qse-sdk`](qse-sdk.md) | Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205) | `pip install pqblocks-qse-sdk` |
@@ -112,7 +112,7 @@ The following end-to-end SDKs are in active development across endpoint, governa
 |---|---|---|
 | [`pqblocks-csr-pop`](csr-pop.md) | ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP). | `pip install pqblocks-csr-pop` |
 | [`pqblocks-jwe`](jwe.md) | Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style… | `pip install pqblocks-jwe` |
-| [`pqblocks-tls`](tls.md) | Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768). | `pip install git+https://github.com/PQBlocks/tls-hybrid-fuzzer` |
+| [`pqblocks-tls`](tls.md) | Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768). | `pip install pqblocks-tls` |
 | [`pqblocks-tls-interop`](tls-interop.md) | TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator. | `pip install pqblocks-tls-interop` |
 | [`pqblocks-wire`](wire.md) | Length-prefixed container format (PQCWF1) for ML-KEM ciphertexts and ML-DSA / SLH-DSA signatures, with thin wrappers… | `pip install pqblocks-wire` |
 
