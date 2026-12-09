@@ -91,7 +91,7 @@ try:
     )
     cbom_bytes = pqblocks_scan(tmp_bin, config)
     doc = json.loads(cbom_bytes.decode("utf-8"))
-    print(f"CBOM spec={doc.get('specVersion')} components={len(doc.get('components', []))}")
+    print(f"CBOM format={doc.get('bomFormat', 'CycloneDX1.6')} version={doc.get('version', '1.6')} components={len(doc.get('components', []))}")
 finally:
     if os.path.exists(tmp_bin):
         os.remove(tmp_bin)
