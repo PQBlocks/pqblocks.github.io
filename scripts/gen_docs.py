@@ -325,7 +325,7 @@ def area_page(area, pkgs):
     out += ["## Compare\n", "| Package | What it does | Install from | Native dependency |", "|---|---|---|---|"]
     for p in pkgs:
         out.append("| [`%s`](%s.md) | %s | %s | %s |" % (p["package"], short(p), desc(p["summary"], 110),
-                                                       "PyPI" if p["on_pypi"] else "GitHub",
+                                                       "PyPI" if p["on_pypi"] else ("npm" if p.get("on_npm") else "GitHub"),
                                                        "liboqs" if p["needs_liboqs"] else "none"))
     return "\n".join(out) + "\n"
 
