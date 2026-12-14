@@ -119,7 +119,7 @@
 .md-typeset .pqb-feature__figure figcaption { font-size: .72rem; color: var(--pqb-muted); max-width: none; }
 .md-typeset .pqb-figure--wide { float: none; width: 100%; max-width: 28rem; margin: 0 auto; }
 @media screen and (max-width: 59.9375em) {
-  .md-typeset .pqb-feature, .md-typeset .pqb-feature--flip { grid-template-columns: 1fr; gap: 1rem; }
+  .md-typeset .pqb-feature, .md-typeset .pqb-feature--flip { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .md-typeset .pqb-feature--flip .pqb-feature__figure { order: 2; }
 }
 
