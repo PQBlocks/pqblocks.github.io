@@ -12,6 +12,8 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 [![PyPI](https://img.shields.io/pypi/v/pqblocks-anneal-sa?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-anneal-sa/) ![Area](https://img.shields.io/badge/area-Quantum--inspired-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-simulated--annealing-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/simulated-annealing)
 
+Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-anneal-sa) · [deps.dev](https://deps.dev/pypi/pqblocks-anneal-sa) · [Snyk](https://security.snyk.io/package/pip/pqblocks-anneal-sa)
+
 !!! abstract "At a glance"
 
     | | |

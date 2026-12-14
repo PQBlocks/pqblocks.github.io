@@ -12,6 +12,8 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 [![npm](https://img.shields.io/npm/v/@pqblocks/pqc-acvp-runner?style=flat-square&label=npm&color=0f766e)](https://www.npmjs.com/package/@pqblocks/pqc-acvp-runner) ![Area](https://img.shields.io/badge/area-Conformance-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-pqc--acvp--runner-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/pqc-acvp-runner)
 
+Also indexed on: [Socket](https://socket.dev/npm/package/@pqblocks/pqc-acvp-runner) · [deps.dev](https://deps.dev/npm/%40pqblocks%2Fpqc-acvp-runner) · [Snyk](https://security.snyk.io/package/npm/%40pqblocks%2Fpqc-acvp-runner)
+
 !!! abstract "At a glance"
 
     | | |

@@ -12,6 +12,8 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 [![PyPI](https://img.shields.io/pypi/v/pqblocks-fips-dualmode?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-fips-dualmode/) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-fips--dualmode-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/fips-dualmode)
 
+Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-fips-dualmode) · [deps.dev](https://deps.dev/pypi/pqblocks-fips-dualmode) · [Snyk](https://security.snyk.io/package/pip/pqblocks-fips-dualmode)
+
 !!! abstract "At a glance"
 
     | | |

@@ -26,9 +26,6 @@ PQBlocks is an open-source engineering organisation for the post-quantum (PQ) er
 [:simple-npm: npm](https://www.npmjs.com/~pqblocks)
 [![](assets/m8ven.png) M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp)
 [:material-server-network: Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp)
-[:material-package-variant-closed: Socket](https://socket.dev/pypi/package/pqblocks-core){ title="Socket package analysis for pqblocks-core" }
-[:material-graph-outline: deps.dev](https://deps.dev/pypi/pqblocks-core){ title="deps.dev dependency data for pqblocks-core" }
-[:simple-snyk: Snyk](https://security.snyk.io/package/pip/pqblocks-core){ title="Snyk vulnerability records for pqblocks-core" }
 </nav>
 
 <p class="pqb-standards" markdown>Built on [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) · [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) · [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) · [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748) · [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869) · [CycloneDX 1.6](https://cyclonedx.org/specification/overview/) · [NIST ACVP](https://pages.nist.gov/ACVP/)</p>

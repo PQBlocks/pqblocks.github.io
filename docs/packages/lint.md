@@ -12,6 +12,8 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 [![PyPI](https://img.shields.io/pypi/v/pqblocks-lint?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-lint/) ![Area](https://img.shields.io/badge/area-Migration%20%26%20readiness-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-pqc--lint-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/pqc-lint)
 
+Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-lint) · [deps.dev](https://deps.dev/pypi/pqblocks-lint) · [Snyk](https://security.snyk.io/package/pip/pqblocks-lint)
+
 !!! abstract "At a glance"
 
     | | |

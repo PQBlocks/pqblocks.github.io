@@ -12,6 +12,8 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 [![npm](https://img.shields.io/npm/v/@pqblocks/aq-cbom-ccf?style=flat-square&label=npm&color=0f766e)](https://www.npmjs.com/package/@pqblocks/aq-cbom-ccf) ![Area](https://img.shields.io/badge/area-Conformance-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-aq--cbom--ccf-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/aq-cbom-ccf)
 
+Also indexed on: [Socket](https://socket.dev/npm/package/@pqblocks/aq-cbom-ccf) · [deps.dev](https://deps.dev/npm/%40pqblocks%2Faq-cbom-ccf) · [Snyk](https://security.snyk.io/package/npm/%40pqblocks%2Faq-cbom-ccf)
+
 !!! abstract "At a glance"
 
     | | |

@@ -189,6 +189,20 @@ def badges(p):
     return " ".join(b)
 
 
+def indexers(p):
+    """Links to this package's own automatic pages on Socket, deps.dev and Snyk (registry packages only)."""
+    from urllib.parse import quote
+    if p.get("on_pypi"):
+        name = p["package"]
+        return ("Also indexed on: [Socket](https://socket.dev/pypi/package/%s) · [deps.dev](https://deps.dev/pypi/%s) · "
+                "[Snyk](https://security.snyk.io/package/pip/%s)" % (name, quote(name, safe=""), name))
+    if p.get("on_npm"):
+        name = p.get("import_npm", p["package"])
+        return ("Also indexed on: [Socket](https://socket.dev/npm/package/%s) · [deps.dev](https://deps.dev/npm/%s) · "
+                "[Snyk](https://security.snyk.io/package/npm/%s)" % (name, quote(name, safe=""), quote(name, safe="")))
+    return ""
+
+
 def install_tabs(p):
     lines = []
     # npm ecosystem
@@ -270,6 +284,7 @@ def package_page(p, siblings):
             "# %s\n" % p["package"],
             '<p class="pqb-lead" markdown>%s</p>\n' % p["summary"],
             badges(p) + "\n",
+            (indexers(p) + "\n") if indexers(p) else "",
             '!!! abstract "At a glance"\n',
             "    | | |\n    |---|---|",
             "    | **Area** | :%s: [%s](%s.md) |" % (a[2], a[0], a[1]),
