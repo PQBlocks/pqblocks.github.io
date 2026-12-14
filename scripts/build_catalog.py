@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import datetime
 import tomllib
 import urllib.request
 
@@ -436,14 +437,19 @@ def build(pkg_root, run_verify):
             "sections": heads,
         }
 
+        today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         if run_verify:
             entry["verified"], entry["verify_output"] = verify(d, quick, lang=lang)
+            entry["verified_on"] = today
         elif dist in existing_entries and "verified" in existing_entries[dist]:
             entry["verified"] = existing_entries[dist]["verified"]
+            if "verified_on" in existing_entries[dist]:
+                entry["verified_on"] = existing_entries[dist]["verified_on"]
             if "verify_output" in existing_entries[dist]:
                 entry["verify_output"] = existing_entries[dist]["verify_output"]
         elif lang in ("javascript", "typescript") or dist not in existing_entries:
             entry["verified"], entry["verify_output"] = verify(d, quick, lang=lang)
+            entry["verified_on"] = today
 
         public = "\n".join([entry["summary"], quick] + intro)
         found = leak_check.leaks(public)

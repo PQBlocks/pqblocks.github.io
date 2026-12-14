@@ -106,6 +106,21 @@ Runnable scripts in the repository:
 - [`examples/02_mlkem1024_csr_with_pop.py`](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/examples/02_mlkem1024_csr_with_pop.py)
 - [`examples/quickstart.py`](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/examples/quickstart.py)
 
+## Proof you can check
+
+Each row links to where the fact comes from, so you can confirm it yourself. Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change between minor releases; every change is listed in the release history.
+
+| Fact | Value | Source |
+|---|---|---|
+| Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-csr-pop/0.1.0/) |
+| Licence | Apache-2.0 | [open](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/LICENSE) |
+| Quickstart run | CSR verified successfully: 1399 bytes DER | [open](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/README.md) |
+| Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/EVIDENCE.md) |
+| Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/VERIFICATION_REPORT.md) |
+| Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/SECURITY_NOTES.md) |
+| Tests and CI runs | workflow runs | [open](https://github.com/PQBlocks/mlkem-csr-pop/actions) |
+| OpenSSF Scorecard | published result, if one exists | [open](https://scorecard.dev/viewer/?uri=github.com/PQBlocks/mlkem-csr-pop) |
+
 ## Documentation and evidence
 
 Every PQBlocks package ships the same evidence set, so each claim can be checked against tests, sources and measurements.

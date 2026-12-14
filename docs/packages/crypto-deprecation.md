@@ -84,6 +84,21 @@ Runnable scripts in the repository:
 - [`examples/basic_query.py`](https://github.com/PQBlocks/crypto-deprecation/blob/main/examples/basic_query.py)
 - [`examples/ci_gate.py`](https://github.com/PQBlocks/crypto-deprecation/blob/main/examples/ci_gate.py)
 
+## Proof you can check
+
+Each row links to where the fact comes from, so you can confirm it yourself. Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change between minor releases; every change is listed in the release history.
+
+| Fact | Value | Source |
+|---|---|---|
+| Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-crypto-deprecation/0.1.0/) |
+| Licence | Apache-2.0 | [open](https://github.com/PQBlocks/crypto-deprecation/blob/main/LICENSE) |
+| Quickstart run | RSA-3072 @ 2031-01-15: deprecated (NIST SP 800-131A Rev 2, Table 2; NIST IR 8547) | [open](https://github.com/PQBlocks/crypto-deprecation/blob/main/README.md) |
+| Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/crypto-deprecation/blob/main/EVIDENCE.md) |
+| Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/crypto-deprecation/blob/main/VERIFICATION_REPORT.md) |
+| Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/crypto-deprecation/blob/main/SECURITY_NOTES.md) |
+| Tests and CI runs | workflow runs | [open](https://github.com/PQBlocks/crypto-deprecation/actions) |
+| OpenSSF Scorecard | published result, if one exists | [open](https://scorecard.dev/viewer/?uri=github.com/PQBlocks/crypto-deprecation) |
+
 ## Documentation and evidence
 
 Every PQBlocks package ships the same evidence set, so each claim can be checked against tests, sources and measurements.

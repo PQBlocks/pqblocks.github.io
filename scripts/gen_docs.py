@@ -259,6 +259,53 @@ def doc_cards(p):
     return "\n".join(out)
 
 
+def proof_card(p):
+    """Facts a reader can check, each with its source. Raw values only: no score, no rating."""
+    name, repo = p["package"], p["repo"]
+    rows = []
+    if p.get("on_pypi"):
+        rows.append(("Release", "%s on PyPI" % p["on_pypi"], "https://pypi.org/project/%s/%s/" % (name, p["on_pypi"])))
+    if p.get("on_npm") and p.get("import_npm"):
+        rows.append(("Release", "%s on npm" % p["on_npm"], "https://www.npmjs.com/package/%s/v/%s" % (p["import_npm"], p["on_npm"])))
+    rows.append(("Licence", "Apache-2.0", "%s/blob/main/LICENSE" % p["url"]))
+    out = p.get("verify_output") or "quickstart ran"
+    when = p.get("verified_on")
+    rows.append(("Quickstart run", "%s%s" % (out.rstrip("."), (", on %s" % when) if when else ""), "%s/blob/main/README.md" % p["url"]))
+    for f, label in (("EVIDENCE.md", "Evidence file"), ("VERIFICATION_REPORT.md", "Verification report"),
+                     ("SECURITY_NOTES.md", "Security notes")):
+        if f in p["docs"]:
+            rows.append((label, f, p["docs"][f]))
+    rows.append(("Tests and CI runs", "workflow runs", "%s/actions" % p["url"]))
+    rows.append(("OpenSSF Scorecard", "published result, if one exists", "https://scorecard.dev/viewer/?uri=github.com/%s" % repo))
+    lines = ["## Proof you can check\n",
+             "Each row links to where the fact comes from, so you can confirm it yourself. "
+             "Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change "
+             "between minor releases; every change is listed in the release history.\n",
+             "| Fact | Value | Source |", "|---|---|---|"]
+    lines += ["| %s | %s | [open](%s) |" % r for r in rows]
+    return "\n".join(lines) + "\n"
+
+
+def chooser_page(pkgs):
+    by = {p["package"]: p for p in pkgs}
+    tasks = yaml.safe_load(open(os.path.join(ROOT, "data", "tasks.yml"), encoding="utf-8"))
+    out = [front("Which PQBlocks package do I need?",
+                 "Pick the job you need to do and get the right post-quantum package, its install line and its page."),
+           "# Which package do I need?\n",
+           '<p class="pqb-lead">Find your job in the list. Each answer gives the best-fit package first, its install line '
+           "and a link to its page with the evidence.</p>\n", "## Jobs\n"]
+    out += ["- [%s](#%s)" % (t["task"], re.sub(r"[^a-z0-9]+", "-", t["task"].lower()).strip("-")) for t in tasks]
+    out.append("")
+    for t in tasks:
+        out.append("## %s\n" % t["task"])
+        for n in t["packages"]:
+            if n not in by:
+                raise SystemExit("data/tasks.yml names an unpublished package: %s" % n)
+            q = by[n]
+            out.append("- **[`%s`](packages/%s.md)**: %s\n\n    ```\n    %s\n    ```\n" % (n, short(q), desc(q["summary"], 140), q["install"]))
+    return "\n".join(out)
+
+
 def package_page(p, siblings):
     a = area_of(p["area"])
     intro = [l for l in p["intro"] if not l.lower().startswith(("**status", "status:"))]
@@ -316,6 +363,7 @@ def package_page(p, siblings):
         body += ["## Examples\n", "Runnable scripts in the repository:\n"]
         body += ["- [`examples/%s`](%s/blob/main/examples/%s)" % (e, p["url"], e) for e in p["examples"]]
         body.append("")
+    body.append(proof_card(p))
     body += ["## Documentation and evidence\n",
              "Every PQBlocks package ships the same evidence set, so each claim can be checked against tests, "
              "sources and measurements.\n", doc_cards(p)]
@@ -547,6 +595,7 @@ def main():
         open(os.path.join(pdir, a[1] + ".md"), "w", encoding="utf-8").write(
             area_page(a, [p for p in pkgs if p["area"] == a[0]]))
     open(os.path.join(pdir, "index.md"), "w", encoding="utf-8").write(index_page(pkgs))
+    open(os.path.join(DOCS, "choose.md"), "w", encoding="utf-8").write(chooser_page(pkgs))
     # verified quickstarts as include files, so hand-written pages embed them instead of retyping code
     inc = os.path.join(DOCS, "includes", "quickstart")
     os.makedirs(inc, exist_ok=True)

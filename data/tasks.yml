@@ -1,0 +1,38 @@
+# Tasks for the "Which package do I need?" page. Each lists package names from data/catalog.json,
+# best fit first. gen_docs.py fails if a name is unknown, so the page can never point at a missing package.
+- task: Add ML-KEM, ML-DSA or SLH-DSA to my application
+  packages: [pqblocks-primitives, pqblocks-qse-sdk, pqblocks-core]
+- task: Combine X25519 with ML-KEM-768 (hybrid key exchange)
+  packages: [pqblocks-primitives, pqblocks-fips-check, pqblocks-core]
+- task: Encrypt files with post-quantum keys
+  packages: [pqblocks-files]
+- task: Sign and encrypt JSON Web Tokens (JWS, JWE) with post-quantum algorithms
+  packages: [pqblocks-jose, pqblocks-jwe, pqblocks-jwe-audit]
+- task: Switch between classical and post-quantum crypto with one setting
+  packages: [pqblocks-fips-dualmode, pqblocks-core]
+- task: Find out where my code or servers use RSA, ECC or other classical crypto
+  packages: [pqblocks-scan, pqblocks-lint, pqblocks-binary-cbom]
+- task: Produce a cryptographic bill of materials (CBOM)
+  packages: [pqblocks-cbom, pqblocks-cnsa2-cbom-auditor, pqblocks-binary-cbom]
+- task: Check a CBOM against a profile or standard
+  packages: [pqblocks-aq-cbom-ccf, pqblocks-cbom-ccf, pqblocks-cnsa2-cbom-auditor]
+- task: Score how ready my systems are to change algorithms, and block regressions in CI
+  packages: [pqblocks-agility, pqblocks-policy]
+- task: Look up when an algorithm is deprecated
+  packages: [pqblocks-crypto-deprecation, pqblocks-pqc-compat-registry]
+- task: Audit certificates or a certificate estate for post-quantum readiness
+  packages: [pqblocks-cnsa2-pki-auditor, pqblocks-hybrid-cert-validator, pqblocks-browser-pqc-verifier]
+- task: Probe a TLS endpoint for hybrid key exchange, or fuzz a hybrid handshake
+  packages: [pqblocks-tls-interop, pqblocks-tls]
+- task: Create a certificate signing request with an ML-KEM key
+  packages: [pqblocks-csr-pop]
+- task: Move post-quantum keys and signatures through my own wire format
+  packages: [pqblocks-wire, pqblocks-jwe]
+- task: Verify software signatures made with ML-DSA (Sigstore)
+  packages: [pqblocks-sigstore-ml-dsa]
+- task: Prove an implementation matches the NIST test vectors
+  packages: [pqblocks-acvp, pqblocks-pqc-acvp-runner, pqblocks-fips-check]
+- task: Assemble compliance evidence for CNSA 2.0
+  packages: [pqblocks-cnsa-evidence, pqblocks-cnsa2-cbom-auditor]
+- task: Solve Ising or QUBO optimisation problems (not cryptography)
+  packages: [pqblocks-qubo, pqblocks-anneal-sa, pqblocks-bifurcation, pqblocks-qubo-bench]

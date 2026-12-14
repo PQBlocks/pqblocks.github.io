@@ -147,6 +147,7 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Transition map: transition-map.md
+  - Which package do I need?: choose.md
   - Packages:
     - packages/index.md
     - Software Development Kits (SDKs):
