@@ -33,7 +33,7 @@ PQBlocks is an open-source engineering organisation for the post-quantum (PQ) er
 </div>
 
 <nav class="pqb-lane" aria-label="Where PQBlocks is listed" markdown="span">
-<span class="pqb-lane__label">Find PQBlocks on</span>
+<span class="pqb-lane__label">Published and indexed on</span>
 [:simple-pypi: PyPI](https://pypi.org/user/pqblocks/)
 [:simple-npm: npm](https://www.npmjs.com/~pqblocks)
 [:material-server-network: Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp)
