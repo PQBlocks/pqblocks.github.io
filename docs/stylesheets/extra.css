@@ -110,7 +110,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
   gap: 8px;
-  width: min(100%, 15rem);
+  width: min(100%, 30rem);
   margin-top: .6rem;
 }
 .md-typeset .pqb-profiles a {
@@ -125,6 +125,7 @@
   color: var(--pqb-ink);
   font-size: .7rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .md-typeset .pqb-profiles a:hover {
   border-color: var(--md-typeset-a-color);
