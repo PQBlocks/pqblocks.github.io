@@ -168,7 +168,7 @@
       a: >-
         Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js,
         browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and
-        extended language targets are on the [roadmap](about.md#roadmap).
+        extended language targets are on the [roadmap](about.md#planned-work).
     - q: How long does a post-quantum migration take?
       a: >-
         For a large organisation, years. Inventory alone can take months, because cryptography hides in libraries,

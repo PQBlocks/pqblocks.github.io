@@ -218,7 +218,7 @@ Yes. Every package is released under the Apache License 2.0, which allows commer
 
 <div class="pqb-answer" markdown>
 
-Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js, browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and extended language targets are on the [roadmap](about.md#roadmap).
+Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js, browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and extended language targets are on the [roadmap](about.md#planned-work).
 
 </div>
 

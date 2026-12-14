@@ -177,3 +177,20 @@
 .md-header__button.md-logo { padding: 0.2rem 0.4rem; margin: 0; }
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg { height: 2rem; width: 2rem; }
+
+/* About page: cap the prose measure and stack the area table on narrow screens. */
+.md-typeset .pqb-about p,
+.md-typeset .pqb-about li { max-width: 68ch; }
+.md-typeset .pqb-about .pqb-lead { max-width: 48rem; }
+.md-typeset .pqb-about .admonition,
+.md-typeset .pqb-about .md-typeset__table { max-width: none; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .pqb-about .md-typeset__table,
+  .md-typeset .pqb-about .md-typeset__table table,
+  .md-typeset .pqb-about .md-typeset__table tbody,
+  .md-typeset .pqb-about .md-typeset__table tr,
+  .md-typeset .pqb-about .md-typeset__table td { display: block; width: 100%; }
+  .md-typeset .pqb-about .md-typeset__table thead { display: none; }
+  .md-typeset .pqb-about .md-typeset__table tr { padding: 16px 0; border-bottom: 1px solid var(--pqb-line); }
+  .md-typeset .pqb-about .md-typeset__table td { padding: 8px 0; border: 0; text-align: left; }
+}
