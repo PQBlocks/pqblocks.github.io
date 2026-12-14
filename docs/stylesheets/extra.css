@@ -193,4 +193,5 @@
   .md-typeset .pqb-about .md-typeset__table thead { display: none; }
   .md-typeset .pqb-about .md-typeset__table tr { padding: 16px 0; border-bottom: 1px solid var(--pqb-line); }
   .md-typeset .pqb-about .md-typeset__table td { padding: 8px 0; border: 0; text-align: left; }
+  .md-typeset .pqb-about .md-typeset__table td:last-child::after { content: " packages"; color: var(--pqb-muted); }
 }
