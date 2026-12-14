@@ -629,7 +629,7 @@ def main():
 
 def write_nav(pkgs):
     """Rewrite the Packages section of mkdocs.yml so new packages appear without hand edits."""
-    nav = ["  - Packages:", "    - packages/index.md"]
+    nav = ["  - Packages:", "    - packages/index.md", "    - Which package do I need?: choose.md"]
     sdks = [p for p in pkgs if is_sdk(p)]
     if sdks:
         nav += ["    - Software Development Kits (SDKs):", "      - Overview: packages/sdks.md"]

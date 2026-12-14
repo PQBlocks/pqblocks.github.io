@@ -147,9 +147,9 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Transition map: transition-map.md
-  - Which package do I need?: choose.md
   - Packages:
     - packages/index.md
+    - Which package do I need?: choose.md
     - Software Development Kits (SDKs):
       - Overview: packages/sdks.md
       - pqblocks-core: packages/core.md
