@@ -48,8 +48,8 @@ The [release history](releases.md) lists every version. Each package documents i
 ## How to check a package
 
 1. Open the [package catalogue](packages/index.md) and choose a package.
-2. Read its `SECURITY_NOTES.md` for the threat model, randomness source and known limits.
-3. Read its `VERIFICATION_REPORT.md` for the results, the defects found and the known limits.
+2. Read its `SECURITY_NOTES.md` for the threat model and the randomness source.
+3. Read its `VERIFICATION_REPORT.md` for the verification results.
 4. Run the code samples in the [recipes](recipes/index.md). Each recipe page shows the output it printed.
 5. Check the [frequently asked questions](faq.md) for adoption and migration questions.
 
