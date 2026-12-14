@@ -199,3 +199,8 @@
 .md-typeset details.pqb-faq[open] > summary::after { content: "−"; transform: none; }
 .md-typeset details.pqb-faq > summary:hover, .md-typeset details.pqb-faq[open] > summary { color: var(--md-typeset-a-color); }
 .md-typeset details.pqb-faq > :not(summary) { margin: 0 2.4rem 1.1rem 3rem; color: var(--pqb-muted); }
+
+/* Larger logo in the site header; fits the default 2.4rem header, so nothing below it moves */
+.md-header__button.md-logo { padding: 0.2rem 0.4rem; margin: 0; }
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg { height: 2rem; width: 2rem; }
