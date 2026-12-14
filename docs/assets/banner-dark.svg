@@ -13,9 +13,9 @@
   </g>
   <g transform="translate(40,0)" fill="url(#acc)"><circle cx="980" cy="100" r="5"/><circle cx="1060" cy="140" r="5"/><circle cx="1140" cy="180" r="5"/><circle cx="980" cy="260" r="5"/><circle cx="1220" cy="60" r="5"/></g>
   <rect x="96" y="104" width="44" height="44" rx="6" fill="none" stroke="url(#acc)" stroke-width="3"/>
-  <rect x="149.5" y="105.5" width="41" height="41" rx="4.5" fill="url(#acc)" opacity="0.9"/>
-  <rect x="97.5" y="157.5" width="41" height="41" rx="4.5" fill="url(#acc)" opacity="0.55"/>
-  <rect x="148" y="156" width="44" height="44" rx="6" fill="none" stroke="url(#acc)" stroke-width="3"/>
+  <rect x="145.5" y="105.5" width="41" height="41" rx="4.5" fill="url(#acc)" opacity="0.9"/>
+  <rect x="97.5" y="153.5" width="41" height="41" rx="4.5" fill="url(#acc)" opacity="0.55"/>
+  <rect x="144" y="152" width="44" height="44" rx="6" fill="none" stroke="url(#acc)" stroke-width="3"/>
   <text x="224" y="166" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#f8fafc">PQBlocks</text>
   <text x="226" y="206" font-family="ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#94a3b8">Open, verified building blocks for the post-quantum transition</text>
   <text x="96" y="270" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#64748b">ML-KEM · ML-DSA · SLH-DSA · hybrid · conformance · inventory · quantum-inspired optimisation</text>
