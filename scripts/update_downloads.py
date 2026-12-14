@@ -97,9 +97,9 @@ def total(ledger):
 def render(count, through):
     d = datetime.date.fromisoformat(through)
     return ('<div class="pqb-stat" markdown>\n'
-            f'<p class="pqb-stat__number">{count:,}</p>\n'
-            '<p class="pqb-stat__label">downloads on PyPI and npm</p>\n'
-            f'<p class="pqb-stat__asof">Counted daily, through {d.day} {d.strftime("%B %Y")}</p>\n'
+            f'<p class="pqb-stat__number">{count:,}+</p>\n'
+            '<p class="pqb-stat__label">Total downloads</p>\n'
+            f'<p class="pqb-stat__asof">Through {d.day} {d.strftime("%B %Y")}</p>\n'
             '</div>\n')
 
 
@@ -132,7 +132,9 @@ def selftest():
             pass
         else:
             raise AssertionError("an empty registry must abort")
-    assert render(21186, "2026-12-13").count("21,186") == 1 and "13 December 2026" in render(1, "2026-12-13")
+    block = render(21186, "2026-12-13")
+    assert "21,186+" in block and "Total downloads" in block and "Through 13 December 2026" in block
+    assert "Counted" not in block and "PyPI" not in block and "npm" not in block
     print("selftest ok")
 
 
