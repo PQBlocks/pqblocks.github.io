@@ -22,7 +22,7 @@ PQBlocks is an open-source engineering organisation for the post-quantum (PQ) er
 [GitHub](https://github.com/PQBlocks){ .md-button }
 
 <nav class="pqb-profiles" aria-label="PQBlocks profiles" markdown="span">
-[:simple-pypi: PyPI](https://pypi.org/user/pqblocks/)
+[:simple-pypi: PyPI](https://pypi.org/user/pqblocks/){ .pqb-profile--pypi }
 [:simple-npm: npm](https://www.npmjs.com/~pqblocks)
 [![](assets/m8ven.png) M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp)
 </nav>
