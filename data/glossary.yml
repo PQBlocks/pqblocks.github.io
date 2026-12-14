@@ -81,8 +81,8 @@
     XMSS, AES-256 and SHA-384/512, with transition deadlines from 2025 to 2033 depending on the system type.
 - term: NIST IR 8547
   def: >-
-    NIST IR 8547 is NIST's draft guidance on transitioning to post-quantum cryptography. It deprecates 112-bit
-    quantum-vulnerable algorithms after 2030 and disallows quantum-vulnerable public-key algorithms after 2035.
+    NIST IR 8547 is NIST's final guidance (October 2026) on transitioning to post-quantum cryptography. It
+    deprecates quantum-vulnerable public-key algorithms after 2030 and disallows them under NIST standards after 2035.
 - term: FIPS 140-3 and CMVP
   def: >-
     FIPS 140-3 is the US standard for cryptographic modules, and the Cryptographic Module Validation Program

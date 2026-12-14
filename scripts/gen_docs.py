@@ -374,6 +374,44 @@ def package_page(p, siblings):
     return "\n".join(body)
 
 
+def answers_pages(pkgs):
+    """Sourced answers (data/answers.yml): one page per question plus an index. Every table row names its source place."""
+    d = yaml.safe_load(open(os.path.join(ROOT, "data", "answers.yml"), encoding="utf-8"))
+    src, checked, names = d["source"], str(d["checked"]), {s["package"] for s in pkgs}
+    out_dir = os.path.join(DOCS, "answers")
+    os.makedirs(out_dir, exist_ok=True)
+    cell = lambda v: str(v) if str(v) else "-"
+    foot = ('!!! info "Source and date"\n    %s. [Read it on nist.gov](%s) or by [DOI](%s).\n\n'
+            "    Checked against the source on %s.\n" % (src["title"], src["url"], src["doi"], checked))
+    for pg in d["pages"]:
+        body = [front(pg["q"], pg["short"]), "# %s\n" % pg["q"],
+                '<p class="pqb-lead">%s</p>\n' % " ".join(pg["short"].split()),
+                ]
+        cols = pg.get("cols", ["Algorithm", "Parameters", "Deprecated", "Disallowed", "Where in the source"])
+        body += ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+        assert all(len(r) == len(cols) for r in pg["rows"]), "answers.yml row width differs from its columns: " + pg["slug"]
+        body += ["| " + " | ".join(cell(c) for c in row) + " |" for row in pg["rows"]]
+        body.append("")
+        if pg["replace"]:
+            body.append("## What replaces it?\n")
+            for key in pg["replace"]:
+                n, std, url, use, pkg = d["standards"][key]
+                assert pkg in names, "answers.yml names an unpublished package: %s" % pkg
+                body.append("- **%s** ([%s](%s)) for %s. In PQBlocks: [`%s`](../packages/%s.md)." % (n, std, url, use, pkg, pkg[len("pqblocks-"):]))
+            body.append("")
+        body += ["## What to do with this\n", " ".join(pg["next"].split()) + "\n",
+                 "To find where your own code uses it, follow [How to check if my app still uses RSA or ECC](../recipes/crypto-audit.md) "
+                 "or see [which package do I need](../choose.md).\n", foot]
+        open(os.path.join(out_dir, pg["slug"] + ".md"), "w", encoding="utf-8").write("\n".join(body))
+    idx = [front("Post-quantum deadline answers", "Short answers on when RSA, elliptic-curve and Diffie-Hellman cryptography are deprecated or disallowed, each tied to its source."),
+           "# Post-quantum answers\n",
+           '<p class="pqb-lead">Short answers to what people ask about deadlines and replacements. Each page quotes the standard it comes from, names the table or section, and shows the date it was last checked.</p>\n']
+    idx += ["- [%s](%s.md)" % (pg["q"], pg["slug"]) for pg in d["pages"]]
+    idx += ["", foot]
+    open(os.path.join(out_dir, "index.md"), "w", encoding="utf-8").write("\n".join(idx))
+    return len(d["pages"])
+
+
 def area_page(area, pkgs):
     name, slug, icon, scope = area
     schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "PQBlocks: %s" % name,
@@ -596,6 +634,7 @@ def main():
             area_page(a, [p for p in pkgs if p["area"] == a[0]]))
     open(os.path.join(pdir, "index.md"), "w", encoding="utf-8").write(index_page(pkgs))
     open(os.path.join(DOCS, "choose.md"), "w", encoding="utf-8").write(chooser_page(pkgs))
+    answers_pages(pkgs)
     # verified quickstarts as include files, so hand-written pages embed them instead of retyping code
     inc = os.path.join(DOCS, "includes", "quickstart")
     os.makedirs(inc, exist_ok=True)

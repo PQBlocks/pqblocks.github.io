@@ -222,6 +222,7 @@ nav:
     - MCP server: ai/mcp.md
     - Claude skill and Cursor rules: ai/skills.md
   - Reference:
+    - Answers: answers/index.md
     - FAQ: faq.md
     - Glossary: glossary.md
     - Releases: releases.md

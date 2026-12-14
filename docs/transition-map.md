@@ -65,12 +65,13 @@ flowchart LR
 | **2025** | CNSA 2.0: software and firmware signing, web browsers, servers and cloud services should support and prefer CNSA 2.0 algorithms | NSA CNSA 2.0 |
 | **2026–2027** | CNSA 2.0: traditional networking equipment (2026) and operating systems (2027) should support and prefer CNSA 2.0 | NSA CNSA 2.0 |
 | **End of 2026** | EU member states start the transition and complete first inventories | EU coordinated PQC roadmap (2025) |
-| **2030** | 112-bit quantum-vulnerable algorithms (for example RSA-2048, P-256) deprecated. CNSA 2.0: software/firmware signing and networking equipment use CNSA 2.0 exclusively. EU: high-risk use cases migrated | NIST IR 8547 (draft), NSA CNSA 2.0, EU roadmap |
+| **2030** | Quantum-vulnerable public-key algorithms (for example RSA-2048, P-256) deprecated after 2030. CNSA 2.0: software/firmware signing and networking equipment use CNSA 2.0 exclusively. EU: high-risk use cases migrated | NIST IR 8547, NSA CNSA 2.0, EU roadmap |
+| **31 Dec 2030 and 31 Dec 2031** | Federal high value assets, high impact systems and other highly sensitive systems must use post-quantum key establishment by 31 December 2030 and post-quantum signatures by 31 December 2031 | NIST IR 8547, citing EO 14412 and OMB M-26-15 |
 | **2033** | CNSA 2.0: browsers, servers, cloud services and operating systems use CNSA 2.0 exclusively | NSA CNSA 2.0 |
-| **2035** | All quantum-vulnerable public-key algorithms disallowed; national security systems quantum-resistant | NIST IR 8547 (draft), NSM-10 |
+| **2035** | Quantum-vulnerable public-key algorithms disallowed under NIST standards; national security systems quantum-resistant | NIST IR 8547, NSM-10 |
 
 !!! info "Read the primary sources"
-    Deadlines differ by sector and system type, and drafts change. Plan against the documents themselves: [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/ipd), [NSA CNSA 2.0](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF) and the [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [204](https://csrc.nist.gov/pubs/fips/204/final) and [205](https://csrc.nist.gov/pubs/fips/205/final) standards.
+    Deadlines differ by sector and system type, and standards change. Plan against the documents themselves: [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), [NSA CNSA 2.0](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF) and the [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [204](https://csrc.nist.gov/pubs/fips/204/final) and [205](https://csrc.nist.gov/pubs/fips/205/final) standards.
 
 ## Where do I start?
 
