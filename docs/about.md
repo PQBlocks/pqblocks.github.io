@@ -1,6 +1,6 @@
 ---
 title: "About PQBlocks: post-quantum packages, status and limits"
-description: "What PQBlocks publishes, how to check it and what it does not claim: Apache-2.0 post-quantum packages for Python and JavaScript on PyPI and npm."
+description: "What PQBlocks publishes, its status, how to check it and how it is governed: Apache-2.0 post-quantum packages for Python and JavaScript on PyPI and npm."
 schema:
   "@context": "https://schema.org"
   "@type": "AboutPage"
@@ -23,7 +23,13 @@ schema:
 
 <div class="pqb-about" markdown>
 
+<div class="pqb-about__intro" markdown>
+
 <p class="pqb-lead">PQBlocks publishes open-source packages for moving software to post-quantum cryptography, on PyPI and npm, under the Apache License 2.0. The packages are stable and ready to use. Their versions are early and none is FIPS 140-3 validated.</p>
+
+<div class="pqb-figure" data-figure="mark" data-label="The PQBlocks mark built as four blocks. Point at a block and it rises while the others settle."></div>
+
+</div>
 
 ## Why you can check this
 
@@ -35,17 +41,9 @@ Download totals come from PyPI and npm statistics. They count downloads, not use
 
 --8<-- "includes/downloads.md"
 
-## Status and limits
+## Status
 
-Most packages are at version 0.1.x. A few are newer. The [release history](releases.md) lists every version.
-
-!!! warning "What PQBlocks does not claim"
-
-    - No package is FIPS 140-3 or CMVP validated.
-    - The PQBlocks security policy states that packages are self-verified and have not been externally audited.
-    - Constant-time behaviour of primitives comes from the underlying library. Python glue code is not constant-time.
-    - Power and electromagnetic side channels are out of scope.
-    - The quantum-inspired packages are classical optimisation algorithms, not cryptography. They make no security claims.
+Most packages are at version 0.1.x. A few are newer. The [release history](releases.md) lists every version. Each package states its own limits in its `SECURITY_NOTES.md`.
 
 ## How to check a package
 

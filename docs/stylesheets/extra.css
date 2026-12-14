@@ -195,3 +195,12 @@
   .md-typeset .pqb-about .md-typeset__table td { padding: 8px 0; border: 0; text-align: left; }
   .md-typeset .pqb-about .md-typeset__table td:last-child::after { content: " packages"; color: var(--pqb-muted); }
 }
+
+/* About page: the animated mark sits beside the lead, so it never squeezes the text */
+.md-typeset .pqb-about__intro { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.4rem; align-items: center; margin-bottom: 1.6rem; }
+.md-typeset .pqb-about__intro .pqb-lead { max-width: none; margin: 0; }
+.md-typeset .pqb-about__intro .pqb-figure { float: none; width: 100%; max-width: 14rem; margin: 0 auto; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .pqb-about__intro { grid-template-columns: 1fr; gap: 1.6rem; }
+  .md-typeset .pqb-about__intro .pqb-figure { max-width: 12rem; }
+}
