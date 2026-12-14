@@ -106,9 +106,13 @@
 .md-typeset .pqb-hero__figure { margin: 0; width: 100%; display: block; }
 .md-typeset .pqb-hero__figure figcaption { font-size: .72rem; color: var(--pqb-muted); margin-top: .2rem; max-width: none; }
 .md-typeset .pqb-figure--hero { float: none; width: 100%; max-width: 30rem; margin: 0 auto; }
+/* home: the combined download count, kept current by scripts/update_downloads.py */
+.md-typeset .pqb-stat { margin: 2.4rem 0 1.6rem; text-align: center; }
+.md-typeset .pqb-stat__number { margin: 0; font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--pqb-ink); font-variant-numeric: tabular-nums; }
+.md-typeset .pqb-stat__label { margin: .4rem 0 0; font-size: .9rem; color: var(--pqb-muted); }
+.md-typeset .pqb-stat__asof { margin: .2rem 0 0; font-size: .75rem; color: var(--pqb-muted); }
 /* home: one centred lane under the hero naming the places that list the packages (spacing on the 8/16/24/32/48px scale) */
 .md-typeset .pqb-lane { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 2.4rem; margin: 0 0 2.4rem; padding: 1.6rem 0; border-block: 1px solid var(--pqb-line); text-align: center; }
-.md-typeset .pqb-lane__label { flex-basis: 100%; font-size: .85rem; color: var(--pqb-muted); }
 .md-typeset .pqb-lane a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.4rem; font-size: 1rem; font-weight: 600; color: var(--pqb-ink); text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: rgba(8, 145, 178, .15); }
 .md-typeset .pqb-lane a:focus-visible { outline: 2px solid var(--pqb-cyan); outline-offset: 4px; border-radius: 4px; }
 .md-typeset .pqb-lane .twemoji svg { width: 1.6rem; height: 1.6rem; }
