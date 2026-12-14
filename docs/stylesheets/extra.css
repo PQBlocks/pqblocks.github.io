@@ -106,6 +106,10 @@
 .md-typeset .pqb-hero__figure { margin: 0; width: 100%; display: block; }
 .md-typeset .pqb-hero__figure figcaption { font-size: .72rem; color: var(--pqb-muted); margin-top: .2rem; max-width: none; }
 .md-typeset .pqb-figure--hero { float: none; width: 100%; max-width: 30rem; margin: 0 auto; }
+.md-typeset .pqb-profiles { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .6rem; }
+.md-typeset .pqb-profiles a { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; color: var(--pqb-muted); font-size: .75rem; font-weight: 600; }
+.md-typeset .pqb-profiles a:hover, .md-typeset .pqb-profiles a:focus-visible { color: var(--md-typeset-a-color); text-decoration: underline; }
+.md-typeset .pqb-profiles img, .md-typeset .pqb-profiles .twemoji { width: 1rem; height: 1rem; }
 .md-typeset .pqb-standards { font-size: .7rem; color: var(--pqb-muted); margin-top: 1.2rem; }
 .md-typeset .pqb-standards a { color: inherit; text-decoration: underline; text-decoration-color: var(--pqb-line); }
 @media screen and (max-width: 59.9375em) {
