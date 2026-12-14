@@ -1,5 +1,5 @@
 ---
-title: "About PQBlocks: post-quantum packages, status and limits"
+title: "About PQBlocks: post-quantum packages and how to check them"
 description: "What PQBlocks publishes, its status, how to check it and how it is governed: Apache-2.0 post-quantum packages for Python and JavaScript on PyPI and npm."
 schema:
   "@context": "https://schema.org"
@@ -25,7 +25,7 @@ schema:
 
 <div class="pqb-about__intro" markdown>
 
-<p class="pqb-lead">PQBlocks publishes open-source packages for moving software to post-quantum cryptography, on PyPI and npm, under the Apache License 2.0. The packages are stable and ready to use. Their versions are early and none is FIPS 140-3 validated.</p>
+<p class="pqb-lead">PQBlocks publishes open-source packages for moving software to post-quantum cryptography, on PyPI and npm, under the Apache License 2.0. The packages are stable and ready to use.</p>
 
 <div class="pqb-figure" data-figure="mark" data-label="The PQBlocks mark built as four blocks. Point at a block and it rises while the others settle."></div>
 
@@ -37,13 +37,13 @@ Each package page links to files in the package repository. Package repositories
 
 The [cryptography policy](https://github.com/PQBlocks/.github/blob/main/CRYPTO-POLICY.md) sets the rules for every package. It allows only standardised or peer-reviewed algorithms, binds to maintained libraries such as liboqs where possible, and uses official test vectors (NIST ACVP and KAT, Wycheproof) as the reference. The [security posture page](security/security-notes.md) states each rule.
 
-Download totals come from PyPI and npm statistics. They count downloads, not users. The [daily figures](assets/downloads.json) are published as raw JSON.
+Download totals come from PyPI and npm statistics. The [daily figures](assets/downloads.json) are published as raw JSON.
 
 --8<-- "includes/downloads.md"
 
 ## Status
 
-Most packages are at version 0.1.x. A few are newer. The [release history](releases.md) lists every version. Each package states its own limits in its `SECURITY_NOTES.md`.
+The [release history](releases.md) lists every version. Each package documents its scope and threat model in its `SECURITY_NOTES.md`.
 
 ## How to check a package
 
@@ -68,7 +68,7 @@ Packages are grouped in five areas. Each area page lists its packages.
 
 ## Planned work
 
-These items are plans, not releases. None has a date.
+Next on the roadmap:
 
 - Native SDKs and framework adapters
 - Hosted readiness services
@@ -85,7 +85,7 @@ PQBlocks is maintained in the open in the [PQBlocks GitHub organisation](https:/
 - [Support](https://github.com/PQBlocks/.github/blob/main/SUPPORT.md)
 - [Security policy](https://github.com/PQBlocks/.github/blob/main/SECURITY.md)
 
-To report a vulnerability, use private vulnerability reporting on the affected repository. Do not open a public issue. The targets are an acknowledgement within 3 working days, an initial assessment within 10 working days, and a fix with coordinated disclosure normally within 90 days, agreed with the reporter. During the 0.x series only the latest minor release of each package receives security fixes. See [how to report a vulnerability](security/security-notes.md#reporting-a-vulnerability).
+To report a vulnerability, use private vulnerability reporting on the affected repository. Do not open a public issue. The targets are an acknowledgement within 3 working days, an initial assessment within 10 working days, and a fix with coordinated disclosure normally within 90 days, agreed with the reporter. See [how to report a vulnerability](security/security-notes.md#reporting-a-vulnerability).
 
 ## Where to find us
 
