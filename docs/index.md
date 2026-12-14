@@ -21,13 +21,6 @@ PQBlocks is an open-source engineering organisation for the post-quantum (PQ) er
 [Recipes](recipes/index.md){ .md-button }
 [GitHub](https://github.com/PQBlocks){ .md-button }
 
-<nav class="pqb-profiles" aria-label="PQBlocks profiles" markdown="span">
-[:simple-pypi: PyPI](https://pypi.org/user/pqblocks/){ .pqb-profile--pypi }
-[:simple-npm: npm](https://www.npmjs.com/~pqblocks)
-[![](assets/m8ven.png) M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp)
-[:material-server-network: Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp)
-</nav>
-
 <p class="pqb-standards" markdown>Built on [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) · [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) · [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) · [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748) · [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869) · [CycloneDX 1.6](https://cyclonedx.org/specification/overview/) · [NIST ACVP](https://pages.nist.gov/ACVP/)</p>
 
 </div>
@@ -38,6 +31,14 @@ PQBlocks is an open-source engineering organisation for the post-quantum (PQ) er
 </figure>
 
 </div>
+
+<nav class="pqb-lane" aria-label="Where PQBlocks is listed" markdown="span">
+<span class="pqb-lane__label">Listed on</span>
+[:simple-pypi: PyPI](https://pypi.org/user/pqblocks/)
+[:simple-npm: npm](https://www.npmjs.com/~pqblocks)
+[:material-server-network: Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp)
+[![](assets/m8ven.png) M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp)
+</nav>
 
 ## What is the post-quantum transition?
 
