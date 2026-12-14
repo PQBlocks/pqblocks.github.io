@@ -106,16 +106,15 @@
 .md-typeset .pqb-hero__figure { margin: 0; width: 100%; display: block; }
 .md-typeset .pqb-hero__figure figcaption { font-size: .72rem; color: var(--pqb-muted); margin-top: .2rem; max-width: none; }
 .md-typeset .pqb-figure--hero { float: none; width: 100%; max-width: 30rem; margin: 0 auto; }
-/* home: one quiet lane under the hero naming the places that list the packages */
-.md-typeset .pqb-lane { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.6rem; margin: 0 0 2rem; padding: .7rem 0; border-block: 1px solid var(--pqb-line); }
-.md-typeset .pqb-lane__label { font-size: .8rem; color: var(--pqb-muted); }
-.md-typeset .pqb-lane a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.2rem; font-size: .85rem; font-weight: 600; color: var(--pqb-ink); text-decoration: none; transition: color 150ms cubic-bezier(0.23, 1, 0.32, 1); }
-.md-typeset .pqb-lane a:focus-visible { outline: 2px solid var(--pqb-cyan); outline-offset: 3px; border-radius: 4px; }
-.md-typeset .pqb-lane .twemoji svg { width: 1.1rem; height: 1.1rem; }
-.md-typeset .pqb-lane img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
-@media (hover: hover) and (pointer: fine) { .md-typeset .pqb-lane a:hover { color: var(--pqb-cyan); } }
-@media (prefers-reduced-motion: reduce) { .md-typeset .pqb-lane a { transition: none; } }
-@media screen and (max-width: 44.9375em) { .md-typeset .pqb-lane__label { flex-basis: 100%; } }
+/* home: one centred lane under the hero naming the places that list the packages (spacing on the 8/16/24/32/48px scale) */
+.md-typeset .pqb-lane { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 2.4rem; margin: 0 0 2.4rem; padding: 1.6rem 0; border-block: 1px solid var(--pqb-line); text-align: center; }
+.md-typeset .pqb-lane__label { flex-basis: 100%; font-size: .85rem; color: var(--pqb-muted); }
+.md-typeset .pqb-lane a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.4rem; font-size: 1rem; font-weight: 600; color: var(--pqb-ink); text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: rgba(8, 145, 178, .15); }
+.md-typeset .pqb-lane a:focus-visible { outline: 2px solid var(--pqb-cyan); outline-offset: 4px; border-radius: 4px; }
+.md-typeset .pqb-lane .twemoji svg { width: 1.6rem; height: 1.6rem; }
+.md-typeset .pqb-lane img { width: 1.6rem; height: 1.6rem; object-fit: contain; }
+@media (hover: hover) and (pointer: fine) { .md-typeset .pqb-lane a:hover { text-decoration: underline; text-decoration-color: var(--pqb-cyan); text-decoration-thickness: 2px; text-underline-offset: .3em; } }
+@media screen and (max-width: 44.9375em) { .md-typeset .pqb-lane { gap: .8rem 1.6rem; padding: 1.2rem 0; } }
 .md-typeset .pqb-standards { font-size: .7rem; color: var(--pqb-muted); margin-top: 1.2rem; }
 .md-typeset .pqb-standards a { color: inherit; text-decoration: underline; text-decoration-color: var(--pqb-line); }
 @media screen and (max-width: 59.9375em) {
