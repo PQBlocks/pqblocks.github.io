@@ -202,3 +202,10 @@
 @media screen and (max-width: 44.9375em) {
   .md-typeset .pqb-about__intro .pqb-figure { max-width: 12rem; }
 }
+
+/* About: Where to find us */
+.md-typeset .pqb-find { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2rem; }
+.md-typeset .pqb-find > div { padding: 1.5rem; border: 1px solid var(--pqb-line); border-top: 3px solid var(--pqb-cyan); border-radius: 8px; }
+.md-typeset .pqb-find h3 { margin: 0 0 .8rem; font-size: 1.05rem; }
+.md-typeset .pqb-find ul { margin: 0; padding-left: 1.1rem; }
+.md-typeset .pqb-find li { margin-bottom: .6rem; }
