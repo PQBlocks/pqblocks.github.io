@@ -203,9 +203,17 @@
   .md-typeset .pqb-about__intro .pqb-figure { max-width: 12rem; }
 }
 
-/* About: Where to find us */
-.md-typeset .pqb-find { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2rem; }
-.md-typeset .pqb-find > div { padding: 1.5rem; border: 1px solid var(--pqb-line); border-top: 3px solid var(--pqb-cyan); border-radius: 8px; }
-.md-typeset .pqb-find h3 { margin: 0 0 .8rem; font-size: 1.05rem; }
-.md-typeset .pqb-find ul { margin: 0; padding-left: 1.1rem; }
-.md-typeset .pqb-find li { margin-bottom: .6rem; }
+/* Find us page */
+.md-typeset .pqb-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
+.md-typeset a.pqb-site { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--pqb-line); border-radius: 8px; color: var(--pqb-ink); text-decoration: none; line-height: 1.35; }
+.md-typeset a.pqb-site strong { display: block; font-size: 1.05rem; }
+.md-typeset a.pqb-site:focus-visible { outline: 2px solid var(--pqb-cyan); outline-offset: 3px; }
+.md-typeset .pqb-site__logo { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; }
+.md-typeset .pqb-site__logo svg { width: 2.4rem; height: 2.4rem; }
+.md-typeset .pqb-site__logo img { width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 6px; }
+@media (hover: hover) and (pointer: fine) { .md-typeset a.pqb-site:hover { border-color: var(--pqb-cyan); } }
+.md-typeset .pqb-repos ul { columns: 2 22rem; column-gap: 2rem; padding-left: 1.1rem; }
+.md-typeset .pqb-repos li { break-inside: avoid; margin-bottom: .5rem; }
+.md-typeset .pqb-sites > p { display: contents; }
+.md-typeset .pqb-site__logo .twemoji { display: inline-flex; height: auto; }
+.md-typeset .pqb-site__logo .twemoji svg { width: 2.4rem; height: 2.4rem; max-height: none; }

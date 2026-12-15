@@ -89,43 +89,7 @@ To report a vulnerability, use private vulnerability reporting on the affected r
 
 ## Where to find us
 
-PQBlocks is published in the open and indexed by independent registries and directories. Each link below goes to a page you can check yourself.
-
-<div class="pqb-find" markdown>
-
-<div markdown>
-
-### Source and packages
-
-- [GitHub organisation](https://github.com/PQBlocks): source code, issues and releases.
-- [PyPI](https://pypi.org/user/pqblocks/): the Python packages.
-- [npm](https://www.npmjs.com/~pqblocks): the JavaScript packages.
-
-</div>
-
-<div markdown>
-
-### MCP server directories
-
-- [Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp): tools, quality score and a live inspector.
-- [M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp): listing and score.
-- [mcpservers.org](https://mcpservers.org/servers/pqblocks/pqblocks-mcp): the Awesome MCP Servers directory.
-- [TensorBlock MCP index](https://www.tensorblock.co/mcp/servers/github-pqblocks-pqblocks-mcp-359610b6): server profile on the TensorBlock site, also in [their GitHub list](https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/developer-productivity--utilities.md).
-
-</div>
-
-<div markdown>
-
-### Package checks by others
-
-- [Socket](https://socket.dev/search?q=pqblocks&e=pypi): supply-chain analysis.
-- [deps.dev](https://deps.dev/search?q=pqblocks): dependency and advisory data.
-- [Snyk](https://security.snyk.io/vuln/pip?search=pqblocks&tab=packages): vulnerability database.
-- [pepy.tech](https://pepy.tech/search?q=pqblocks): download statistics.
-
-</div>
-
-</div>
+PQBlocks is listed on GitHub, PyPI, npm, four MCP directories and four package-check sites. [See every place, with logos and all source repositories](find-us.md){ .md-button }
 
 ## Licence
 
