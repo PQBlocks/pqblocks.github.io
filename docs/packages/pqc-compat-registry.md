@@ -125,7 +125,7 @@ Each row links to where the fact comes from, so you can confirm it yourself. Sta
 |---|---|---|
 | Release | 1.0.0 on npm | [open](https://www.npmjs.com/package/@pqblocks/pqc-compat-registry/v/1.0.0) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/pqc-compat-registry/blob/main/LICENSE) |
-| Quickstart run | 18 | [open](https://github.com/PQBlocks/pqc-compat-registry/blob/main/README.md) |
+| Quickstart run | 18, on 2026-12-15 | [open](https://github.com/PQBlocks/pqc-compat-registry/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/pqc-compat-registry/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/pqc-compat-registry/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/pqc-compat-registry/blob/main/SECURITY_NOTES.md) |
