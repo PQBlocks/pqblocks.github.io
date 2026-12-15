@@ -25,16 +25,14 @@ PQBlocks is published in the open. Every place below has a public page you can o
 
 </div>
 
-Logos belong to their owners and are shown only to identify each site.
-
 ## Community lists that include PQBlocks
 
-These are other people's repositories. Each entry was added by a merged pull request, by the maintainer, or by the list's own indexing, and the link opens the proof.
+Curated MCP server lists maintained by others that carry the PQBlocks MCP server. Each link opens the list entry.
 
 <div class="pqb-sites" markdown>
 
-<a class="pqb-site" href="https://github.com/tolkonepiu/best-of-mcp-servers/pull/1154"><span class="pqb-site__logo">:simple-github:</span><span><strong>best-of-mcp-servers</strong>tolkonepiu: pull request merged.</span></a>
-<a class="pqb-site" href="https://github.com/abordage/awesome-mcp/blob/main/repositories.yaml"><span class="pqb-site__logo">:simple-github:</span><span><strong>awesome-mcp</strong>abordage: entry added by the maintainer.</span></a>
-<a class="pqb-site" href="https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/developer-productivity--utilities.md"><span class="pqb-site__logo"><img src="../assets/sites/tensorblock.png" alt="" width="40" height="40"></span><span><strong>awesome-mcp-servers</strong>TensorBlock: indexed after our submission.</span></a>
+<a class="pqb-site" href="https://github.com/tolkonepiu/best-of-mcp-servers"><span class="pqb-site__logo">:simple-modelcontextprotocol:</span><span><strong>best-of-mcp-servers</strong>tolkonepiu: ranked MCP server list.</span></a>
+<a class="pqb-site" href="https://github.com/abordage/awesome-mcp/blob/main/repositories.yaml"><span class="pqb-site__logo"><img src="../assets/sites/awesome.svg" alt="" width="40" height="40"></span><span><strong>awesome-mcp</strong>abordage: curated MCP list.</span></a>
+<a class="pqb-site" href="https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/developer-productivity--utilities.md"><span class="pqb-site__logo"><img src="../assets/sites/tensorblock.png" alt="" width="40" height="40"></span><span><strong>awesome-mcp-servers</strong>TensorBlock: MCP server index.</span></a>
 
 </div>
