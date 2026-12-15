@@ -92,7 +92,7 @@ To report a vulnerability, use private vulnerability reporting on the affected r
 - [GitHub organisation](https://github.com/PQBlocks): source code and issues.
 - [PyPI](https://pypi.org/user/pqblocks/): the Python packages.
 - [npm](https://www.npmjs.com/~pqblocks): the JavaScript packages.
-- [Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp) and [M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp): listings of the MCP server.
+- [Glama](https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp), [M8ven](https://m8ven.ai/mcp/pqblocks/pqblocks-mcp), [mcpservers.org](https://mcpservers.org/servers/pqblocks/pqblocks-mcp) and the [TensorBlock MCP index](https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/developer-productivity--utilities.md): listings of the MCP server.
 
 ## Licence
 
