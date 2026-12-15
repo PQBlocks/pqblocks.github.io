@@ -212,8 +212,6 @@
 .md-typeset .pqb-site__logo svg { width: 2.4rem; height: 2.4rem; }
 .md-typeset .pqb-site__logo img { width: 2.5rem; height: 2.5rem; object-fit: contain; border-radius: 6px; }
 @media (hover: hover) and (pointer: fine) { .md-typeset a.pqb-site:hover { border-color: var(--pqb-cyan); } }
-.md-typeset .pqb-repos ul { columns: 2 22rem; column-gap: 2rem; padding-left: 1.1rem; }
-.md-typeset .pqb-repos li { break-inside: avoid; margin-bottom: .5rem; }
 .md-typeset .pqb-sites > p { display: contents; }
 .md-typeset .pqb-site__logo .twemoji { display: inline-flex; height: auto; }
 .md-typeset .pqb-site__logo .twemoji svg { width: 2.4rem; height: 2.4rem; max-height: none; }

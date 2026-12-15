@@ -654,12 +654,6 @@ def main():
              for name, slug, icon, scope in AREAS]
     rows.append("| | **All packages** · [catalog](packages/index.md) | **%d** |" % len(pkgs))
     open(os.path.join(DOCS, "includes", "areas-table.md"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
-    # every repository by area, for the Find us page
-    repo_rows = []
-    for name, slug, icon, scope in AREAS:
-        items = ["- [%s](%s): %s" % (p["repo"].split("/")[1], p["url"], p["summary"]) for p in pkgs if p["area"] == name]
-        repo_rows += ["### %s" % name, ""] + items + [""]
-    open(os.path.join(DOCS, "includes", "repos-list.md"), "w", encoding="utf-8").write("\n".join(repo_rows))
     write_nav(pkgs)
     # the home figure draws one block per published package, per area
     counts = [sum(1 for p in pkgs if p["area"] == a[0]) for a in AREAS]

@@ -5,7 +5,7 @@ description: Where to find PQBlocks packages, the MCP server and every source re
 
 # Find PQBlocks
 
-PQBlocks is published in the open. Every place below has a public page you can open and check yourself, and every repository holds its own tests, evidence and security notes.
+PQBlocks is published in the open. Every place below has a public page you can open and check yourself.
 
 ## Where we are listed
 
@@ -27,12 +27,14 @@ PQBlocks is published in the open. Every place below has a public page you can o
 
 Logos belong to their owners and are shown only to identify each site.
 
-## Source repositories
+## Community lists that include PQBlocks
 
-Each package lives in its own repository.
+These are other people's repositories. Each entry was added by a merged pull request, by the maintainer, or by the list's own indexing, and the link opens the proof.
 
-<div class="pqb-repos" markdown>
+<div class="pqb-sites" markdown>
 
---8<-- "includes/repos-list.md"
+<a class="pqb-site" href="https://github.com/tolkonepiu/best-of-mcp-servers/pull/1154"><span class="pqb-site__logo">:simple-github:</span><span><strong>best-of-mcp-servers</strong>tolkonepiu: pull request merged.</span></a>
+<a class="pqb-site" href="https://github.com/abordage/awesome-mcp/blob/main/repositories.yaml"><span class="pqb-site__logo">:simple-github:</span><span><strong>awesome-mcp</strong>abordage: entry added by the maintainer.</span></a>
+<a class="pqb-site" href="https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/developer-productivity--utilities.md"><span class="pqb-site__logo"><img src="../assets/sites/tensorblock.png" alt="" width="40" height="40"></span><span><strong>awesome-mcp-servers</strong>TensorBlock: indexed after our submission.</span></a>
 
 </div>

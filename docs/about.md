@@ -89,7 +89,7 @@ To report a vulnerability, use private vulnerability reporting on the affected r
 
 ## Where to find us
 
-PQBlocks is listed on GitHub, PyPI, npm, four MCP directories and four package-check sites. [See every place, with logos and all source repositories](find-us.md){ .md-button }
+PQBlocks is listed on GitHub, PyPI, npm, four MCP directories and four package-check sites. [See every place, with logos, and the community lists that include us](find-us.md){ .md-button }
 
 ## Licence
 
