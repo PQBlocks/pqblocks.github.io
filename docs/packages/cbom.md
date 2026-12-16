@@ -100,7 +100,7 @@ Each row links to where the fact comes from, so you can confirm it yourself. Sta
 |---|---|---|
 | Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-cbom/0.1.0/) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/cbom-enricher/blob/main/LICENSE) |
-| Quickstart run | Injected properties: ['appliedquantum.algorithm.family', 'appliedquantum.algorithm.classification', 'appliedquantum.algorithm.key_size', 'appliedquantum.algorithm.std_reference'], on 2026-12-15 | [open](https://github.com/PQBlocks/cbom-enricher/blob/main/README.md) |
+| Quickstart run | Injected properties: ['appliedquantum.algorithm.family', 'appliedquantum.algorithm.classification', 'appliedquantum.algorithm.key_size', 'appliedquantum.algorithm.std_reference'], on 2026-12-16 | [open](https://github.com/PQBlocks/cbom-enricher/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/cbom-enricher/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/cbom-enricher/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/cbom-enricher/blob/main/SECURITY_NOTES.md) |
