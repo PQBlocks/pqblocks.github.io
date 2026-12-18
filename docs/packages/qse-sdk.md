@@ -98,7 +98,7 @@ Each row links to where the fact comes from, so you can confirm it yourself. Sta
 |---|---|---|
 | Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-qse-sdk/0.1.0/) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/pqblock-qse-sdk/blob/main/LICENSE) |
-| Quickstart run | Verified output: True, on 2026-12-17 | [open](https://github.com/PQBlocks/pqblock-qse-sdk/blob/main/README.md) |
+| Quickstart run | Verified output: True, on 2026-12-18 | [open](https://github.com/PQBlocks/pqblock-qse-sdk/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/pqblock-qse-sdk/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/pqblock-qse-sdk/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/pqblock-qse-sdk/blob/main/SECURITY_NOTES.md) |
