@@ -28,6 +28,7 @@ description: "Current version, status and install channel of every PQBlocks pack
 | [`pqblocks-core`](packages/core.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-core/) | [CHANGELOG](https://github.com/PQBlocks/hybrid-sdk/blob/main/CHANGELOG.md) |
 | [`pqblocks-crypto-deprecation`](packages/crypto-deprecation.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-crypto-deprecation/) | [CHANGELOG](https://github.com/PQBlocks/crypto-deprecation/blob/main/CHANGELOG.md) |
 | [`pqblocks-csr-pop`](packages/csr-pop.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-csr-pop/) | [CHANGELOG](https://github.com/PQBlocks/mlkem-csr-pop/blob/main/CHANGELOG.md) |
+| [`pqblocks-ct-verify`](packages/ct-verify.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-ct-verify/) | [CHANGELOG](https://github.com/PQBlocks/ct-verify/blob/main/CHANGELOG.md) |
 | [`pqblocks-digital-anneal`](packages/digital-anneal.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-digital-anneal/) | [CHANGELOG](https://github.com/PQBlocks/digital-annealing/blob/main/CHANGELOG.md) |
 | [`pqblocks-files`](packages/files.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-files/) | [CHANGELOG](https://github.com/PQBlocks/hybrid-file-encryption/blob/main/CHANGELOG.md) |
 | [`pqblocks-fips-check`](packages/fips-check.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-fips-check/) | [CHANGELOG](https://github.com/PQBlocks/fips-boundary-validator/blob/main/CHANGELOG.md) |
@@ -37,6 +38,7 @@ description: "Current version, status and install channel of every PQBlocks pack
 | [`pqblocks-jwe`](packages/jwe.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-jwe/) | [CHANGELOG](https://github.com/PQBlocks/hybrid-jwe/blob/main/CHANGELOG.md) |
 | [`pqblocks-jwe-audit`](packages/jwe-audit.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-jwe-audit/) | [CHANGELOG](https://github.com/PQBlocks/jwe-policy-auditor/blob/main/CHANGELOG.md) |
 | [`pqblocks-lint`](packages/lint.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-lint/) | [CHANGELOG](https://github.com/PQBlocks/pqc-lint/blob/main/CHANGELOG.md) |
+| [`pqblocks-openpgp`](packages/openpgp.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-openpgp/) | [CHANGELOG](https://github.com/PQBlocks/openpgp/blob/main/CHANGELOG.md) |
 | [`pqblocks-policy`](packages/policy.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-policy/) | [CHANGELOG](https://github.com/PQBlocks/crypto-policy-engine/blob/main/CHANGELOG.md) |
 | [`pqblocks-population-anneal`](packages/population-anneal.md) | 0.1.0 | Stable | [PyPI](https://pypi.org/project/pqblocks-population-anneal/) | [CHANGELOG](https://github.com/PQBlocks/population-annealing/blob/main/CHANGELOG.md) |
 | [`pqblocks-pqc-acvp-runner`](packages/pqc-acvp-runner.md) | 1.0.0 | Stable | [npm](https://www.npmjs.com/package/@pqblocks/pqc-acvp-runner) | [CHANGELOG](https://github.com/PQBlocks/pqc-acvp-runner/blob/main/CHANGELOG.md) |

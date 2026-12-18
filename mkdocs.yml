@@ -158,6 +158,7 @@ nav:
       - pqblocks-fips-check: packages/fips-check.md
     - PQ cryptography:
       - Overview: packages/crypto.md
+      - pqblocks-ct-verify: packages/ct-verify.md
       - pqblocks-files: packages/files.md
       - pqblocks-fips-dualmode: packages/fips-dualmode.md
       - pqblocks-hybrid-cert-validator: packages/hybrid-cert-validator.md
@@ -182,6 +183,7 @@ nav:
       - Overview: packages/interop.md
       - pqblocks-csr-pop: packages/csr-pop.md
       - pqblocks-jwe: packages/jwe.md
+      - pqblocks-openpgp: packages/openpgp.md
       - pqblocks-tls: packages/tls.md
       - pqblocks-tls-interop: packages/tls-interop.md
       - pqblocks-wire: packages/wire.md

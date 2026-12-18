@@ -161,5 +161,6 @@ Every PQBlocks package ships the same evidence set, so each claim can be checked
 
 - [`pqblocks-csr-pop`](csr-pop.md): ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP).
 - [`pqblocks-jwe`](jwe.md): Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style…
+- [`pqblocks-openpgp`](openpgp.md): Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205
 - [`pqblocks-tls-interop`](tls-interop.md): TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator.
 - [`pqblocks-wire`](wire.md): Length-prefixed container format (PQCWF1) for ML-KEM ciphertexts and ML-DSA / SLH-DSA signatures, with thin wrappers…
