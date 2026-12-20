@@ -97,7 +97,7 @@ Each row links to where the fact comes from, so you can confirm it yourself. Sta
 |---|---|---|
 | Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-agility/0.1.0/) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/crypto-agility/blob/main/LICENSE) |
-| Quickstart run | CARS score: 75.0 / 100.0 (Grade A), on 2026-12-19 | [open](https://github.com/PQBlocks/crypto-agility/blob/main/README.md) |
+| Quickstart run | CARS score: 75.0 / 100.0 (Grade A), on 2026-12-20 | [open](https://github.com/PQBlocks/crypto-agility/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/crypto-agility/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/crypto-agility/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/crypto-agility/blob/main/SECURITY_NOTES.md) |
