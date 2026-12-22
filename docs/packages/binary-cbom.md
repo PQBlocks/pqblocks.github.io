@@ -107,7 +107,7 @@ Each row links to where the fact comes from, so you can confirm it yourself. Sta
 |---|---|---|
 | Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-binary-cbom/0.1.0/) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/binary-deadline-cbom/blob/main/LICENSE) |
-| Quickstart run | CBOM format=CycloneDX1.6 version=1.6 components=1, on 2026-12-21 | [open](https://github.com/PQBlocks/binary-deadline-cbom/blob/main/README.md) |
+| Quickstart run | CBOM format=CycloneDX1.6 version=1.6 components=1, on 2026-12-22 | [open](https://github.com/PQBlocks/binary-deadline-cbom/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/binary-deadline-cbom/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/binary-deadline-cbom/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/binary-deadline-cbom/blob/main/SECURITY_NOTES.md) |
