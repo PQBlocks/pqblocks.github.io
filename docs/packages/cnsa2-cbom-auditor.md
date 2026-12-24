@@ -106,7 +106,7 @@ Each row links to where the fact comes from, so you can confirm it yourself. Sta
 |---|---|---|
 | Release | 0.1.0 on npm | [open](https://www.npmjs.com/package/@pqblocks/cnsa2-cbom-auditor/v/0.1.0) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/cnsa2-cbom-auditor/blob/main/LICENSE) |
-| Quickstart run | RSA-2048: deprecated | CBOM: CycloneDX 1.6 | Valid: true, on 2026-12-23 | [open](https://github.com/PQBlocks/cnsa2-cbom-auditor/blob/main/README.md) |
+| Quickstart run | RSA-2048: deprecated | CBOM: CycloneDX 1.6 | Valid: true, on 2026-12-24 | [open](https://github.com/PQBlocks/cnsa2-cbom-auditor/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/cnsa2-cbom-auditor/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/cnsa2-cbom-auditor/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/cnsa2-cbom-auditor/blob/main/SECURITY_NOTES.md) |
