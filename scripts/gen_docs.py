@@ -47,6 +47,14 @@ AREA_TITLES = {
 }
 # search titles: what someone types, in under ~60 characters with the package name
 TITLES = {
+    "pqblocks-aq-cbom-ccf": "Applied Quantum CBOM profile checks",
+    "pqblocks-binary-cbom": "scan binaries for cryptography",
+    "pqblocks-cnsa2-cbom-auditor": "compare CycloneDX CBOMs",
+    "pqblocks-sigstore-ml-dsa": "sign and verify with ML-DSA",
+    "pqblocks-openpgp": "post-quantum OpenPGP SDK",
+    "pqblocks-ct-verify": "verify signed certificate timestamps",
+    "pqblocks-crypto-deprecation": "algorithm retirement dates",
+    "pqblocks-qse-sdk": "ML-KEM, ML-DSA and SLH-DSA",
     "pqblocks-core": "hybrid ML-KEM + X25519 and ML-DSA + Ed25519 SDK",
     "pqblocks-browser-pqc-verifier": "browser & Node.js post-quantum verifier SDK",
     "pqblocks-fips-check": "FIPS 203/204 boundary validation and conformance SDK",
@@ -78,6 +86,17 @@ TITLES = {
     "pqblocks-digital-anneal": "Digital Annealer-style parallel-trial solver",
     "pqblocks-population-anneal": "population annealing Monte Carlo solver",
     "pqblocks-qiea": "quantum-inspired evolutionary algorithm (QIEA)",
+}
+# Complete page summaries where the repository description would be cut off.
+DESCRIPTIONS = {
+    "pqblocks-anneal-schedule": "Generate a simulated annealing schedule from the statistics of an Ising or QUBO problem and run the solver in Python.",
+    "pqblocks-anneal-sqa": "Try simulated quantum annealing on Ising and QUBO problems with a classical Python solver based on path-integral Monte Carlo.",
+    "pqblocks-cnsa2-pki-auditor": "Check X.509 certificates against CNSA 2.0 algorithm rules and export findings as SARIF or a CycloneDX 1.6 cryptographic bill of materials.",
+    "pqblocks-lint": "Trace cryptographic operations through Python source code and export the findings as a CycloneDX 1.6 CBOM or a SARIF 2.1.0 report.",
+    "pqblocks-population-anneal": "Use population annealing Monte Carlo to search for low-energy solutions to Ising and QUBO problems on a classical computer.",
+    "pqblocks-qiea": "Run a quantum-inspired evolutionary algorithm for Ising and QUBO problems using simulated Q-bits and rotation gates on a classical computer.",
+    "pqblocks-scan": "Run a local PQC readiness checker on source code, export CBOM and SARIF reports and review the grade. TLS checks use only the cipher suite name.",
+    "pqblocks-wire": "Encode and parse PQCWF1 binary frames containing ML-KEM ciphertexts, ML-DSA and SLH-DSA signatures and application data.",
 }
 DOC_INFO = {
     "README.md": ("material-book-open-variant", "Overview", "What it does, install, usage and API."),
@@ -128,10 +147,10 @@ def area_of(name):
     return next(a for a in AREAS if a[0] == name)
 
 
-def desc(text, n=155):
+def desc(text, n=None):
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"[*`_]", "", text).strip()
-    return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return text if n is None or len(text) <= n else text[: n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
 def headline(summary, n=48):
@@ -151,14 +170,14 @@ def front(title, description, schema=None):
     return "\n".join(out) + GEN
 
 
-def software_schema(p):
+def software_schema(p, description):
     lang_name = "JavaScript" if p.get("ecosystem") == "npm" else ("C" if p.get("has_c_sdk") and not p.get("python") else "Python")
     platform = "Node.js / Modern Browsers" if p.get("ecosystem") == "npm" else ("Python %s" % (p["python"] or "3"))
     return {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": p["package"],
-        "description": p["summary"],
+        "description": description,
         "codeRepository": p["url"],
         "url": "%s/packages/%s/" % (SITE, short(p)),
         "programmingLanguage": {"@type": "ComputerLanguage", "name": lang_name},
@@ -166,7 +185,7 @@ def software_schema(p):
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "version": p["version"],
         "keywords": ", ".join(sorted(set(p["keywords"] + p["topics"]))),
-        "applicationCategory": p["area"],
+        "genre": p["area"],
         "isAccessibleForFree": True,
         "author": {"@type": "Organization", "name": "PQBlocks", "url": PROJECT},
     }
@@ -336,9 +355,10 @@ def package_page(p, siblings):
     else:
         runtime_row = "    | **Python** | %s |" % (p.get("python") or "3")
 
-    body = [front(title, p["summary"], software_schema(p)),
+    description = DESCRIPTIONS.get(p["package"], p["summary"])
+    body = [front(title, description, software_schema(p, description)),
             "# %s\n" % p["package"],
-            '<p class="pqb-lead" markdown>%s</p>\n' % p["summary"],
+            '<p class="pqb-lead" markdown>%s</p>\n' % description,
             badges(p) + "\n",
             (indexers(p) + "\n") if indexers(p) else "",
             '!!! abstract "At a glance"\n',
@@ -351,6 +371,20 @@ def package_page(p, siblings):
             "    | **Native dependency** | %s |" % ("liboqs" if p["needs_liboqs"] else "none"),
             "    | **Repository** | [%s](%s) |" % (p["repo"], p["url"]),
             "    | **Licence** | Apache-2.0 |\n"]
+    if p["package"] == "pqblocks-scan":
+        intro = [
+            "The scanner uses Python syntax trees and text patterns to flag possible uses of cryptography. "
+            "It can write a CycloneDX 1.6 CBOM, a SARIF 2.1.0 report and an A–F readiness grade. "
+            "Try the [source code audit recipe](../recipes/crypto-audit.md).",
+            "The optional live TLS probe connects to the specified endpoint. It infers algorithms from the "
+            "negotiated cipher suite name alone. It cannot identify the TLS 1.3 key exchange group or "
+            "the certificate signature algorithm from that name.",
+            '!!! warning "Review the results before relying on the grade"\n'
+            "    Comments can produce false positives. Algorithms chosen at runtime or hidden in dependencies "
+            "can produce false negatives. An empty report cannot establish readiness. If the CLI reports scan "
+            "errors, the inventory is incomplete. Resolve the errors and rerun the scan. "
+            "See the [scanner limitations](%s#limitations)." % p["url"],
+        ]
     if intro:
         body += ["## What is %s?\n" % p["package"], "\n\n".join(intro) + "\n"]
     if p["kind"] == "optimizer":
@@ -393,7 +427,7 @@ def answers_pages(pkgs):
     foot = ('!!! info "Source and date"\n    %s. [Read it on nist.gov](%s) or by [DOI](%s).\n\n'
             "    Checked against the source on %s.\n" % (src["title"], src["url"], src["doi"], checked))
     for pg in d["pages"]:
-        body = [front(pg["q"], pg["short"]), "# %s\n" % pg["q"],
+        body = [front(pg["q"], pg["description"]), "# %s\n" % pg["q"],
                 '<p class="pqb-lead">%s</p>\n' % " ".join(pg["short"].split()),
                 ]
         cols = pg.get("cols", ["Algorithm", "Parameters", "Deprecated", "Disallowed", "Where in the source"])

@@ -9,6 +9,7 @@ checked: 2026-12-14
 pages:
   - slug: rsa
     q: When will RSA be deprecated and disallowed?
+    description: NIST plans to deprecate RSA-2048 signatures and key establishment after 2030 and disallow them under its standards after 2035.
     short: >-
       NIST will deprecate RSA after 2030 and disallow it under NIST standards and guidelines after 2035.
       This covers RSA signatures and RSA key establishment with at least 112 bits of classical security
@@ -22,6 +23,7 @@ pages:
       earlier deadlines (see [federal deadlines](federal-deadlines.md)).
   - slug: ecdsa-p256
     q: When will ECDSA, including P-256, be deprecated and disallowed?
+    description: NIST plans to deprecate ECDSA P-256 signatures after 2030 and disallow them after 2035. Compare the ML-DSA and SLH-DSA replacements.
     short: >-
       NIST will deprecate ECDSA after 2030 and disallow it under NIST standards and guidelines after 2035,
       for parameters with at least 112 bits of classical security strength. P-256 is such a parameter set.
@@ -31,6 +33,7 @@ pages:
     next: Organizations may keep using ECDSA while they migrate to the post-quantum signatures in Table 3.
   - slug: ed25519
     q: When will EdDSA, including Ed25519, be deprecated and disallowed?
+    description: NIST plans to deprecate EdDSA signatures, including Ed25519, after 2030 and disallow them under its standards after 2035.
     short: >-
       NIST will deprecate EdDSA after 2030 and disallow it under NIST standards and guidelines after 2035,
       for parameters with at least 128 bits of classical security strength. Ed25519 is an EdDSA scheme.
@@ -40,6 +43,7 @@ pages:
     next: Organizations may keep using EdDSA while they migrate to the post-quantum signatures in Table 3.
   - slug: diffie-hellman
     q: When will Diffie-Hellman and elliptic-curve Diffie-Hellman (ECDH) be deprecated and disallowed?
+    description: NIST plans to deprecate approved DH, ECDH and MQV key establishment after 2030 and disallow it after 2035. Some systems must migrate sooner.
     short: >-
       NIST will deprecate finite-field and elliptic-curve Diffie-Hellman and MQV key establishment after
       2030 and disallow it under NIST standards and guidelines after 2035, for parameters with at least
@@ -53,6 +57,7 @@ pages:
       because of harvest now, decrypt later attacks (section 4.1.2).
   - slug: federal-deadlines
     q: Which post-quantum deadlines come before 2030 and 2035?
+    description: High-impact US federal systems must adopt post-quantum key establishment by December 31, 2030, and digital signatures by December 31, 2031.
     short: >-
       For federal high value assets, high impact systems and other systems with highly sensitive data,
       NIST IR 8547 states that Executive Order 14412 and OMB Memorandum M-26-15 require post-quantum key
@@ -69,6 +74,7 @@ pages:
       themselves, which this page does not reproduce.
   - slug: what-replaces-rsa-and-ecc
     q: What replaces RSA and elliptic-curve cryptography?
+    description: Compare NIST post-quantum replacements for RSA and ECC. ML-KEM establishes shared secrets, while ML-DSA and SLH-DSA provide digital signatures.
     short: >-
       NIST names ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for
       digital signatures. NIST recommends ML-KEM-768 as the default parameter set.

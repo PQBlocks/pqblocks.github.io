@@ -56,4 +56,8 @@ hide:
 
 [Download the catalog as JSON](catalog.json) · [Read the text index](llms.txt)
 
-[PQBlocks](https://pqblocks.org/) · The Open Quantum Technology Ecosystem · [Post-quantum transition map](https://pqblocks.org/transition-map/)
+## Explore PQBlocks
+
+Look up [cryptographic algorithms](https://pqblocks.org/algorithms/), browse [quantum software](https://pqblocks.org/quantum-software/) or follow the [post-quantum transition map](https://pqblocks.org/transition-map/).
+
+[PQBlocks](https://pqblocks.org/) · The Open Quantum Technology Ecosystem
