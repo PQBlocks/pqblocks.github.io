@@ -1,6 +1,6 @@
 ---
-title: "Package guides and recipes"
-description: "Choose a PQBlocks package, follow a Python or JavaScript recipe, and check installation requirements, release versions and verification reports."
+title: "Post-quantum cryptography and optimization"
+description: "Find post-quantum cryptography libraries, check migration readiness and try quantum-inspired optimization with PQBlocks package guides and recipes."
 hide:
   - navigation
   - toc
@@ -8,7 +8,7 @@ hide:
 
 # PQBlocks documentation
 
-<p class="pqb-lead">Choose a package, run an example and check what the package has been tested against.</p>
+<p class="pqb-lead">Explore post-quantum cryptography and quantum-inspired optimization with package guides, examples and verification reports.</p>
 
 <div class="grid cards" markdown>
 
@@ -16,13 +16,13 @@ hide:
 
     ---
 
-    Start with a task, such as finding RSA in source code or adding hybrid key exchange. Get the package name and install command.
+    Find a library for your task or run [`pqblocks-scan`](packages/scan.md) locally to check your code for RSA and elliptic-curve cryptography.
 
 -   :material-code-tags:{ .lg .middle } __[Follow a recipe](recipes/index.md)__
 
     ---
 
-    [Encrypt a file in Python](recipes/encrypt-files.md) or [verify a certificate chain in JavaScript](recipes/browser-verification.md).
+    [Encrypt a file](recipes/encrypt-files.md), [verify a certificate chain](recipes/browser-verification.md) or [solve Max-Cut in Python](recipes/qubo-maxcut.md).
 
 -   :material-shield-check-outline:{ .lg .middle } __[Review security and verification](security/index.md)__
 
@@ -56,4 +56,4 @@ hide:
 
 [Download the catalog as JSON](catalog.json) · [Read the text index](llms.txt)
 
-For an overview of the project and its migration guidance, visit [PQBlocks](https://pqblocks.org/) and the [transition map](https://pqblocks.org/transition-map/).
+[PQBlocks](https://pqblocks.org/) · The Open Quantum Technology Ecosystem · [Post-quantum transition map](https://pqblocks.org/transition-map/)

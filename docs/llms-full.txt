@@ -1,8 +1,10 @@
 # PQBlocks
 
-> PQBlocks is an open-source engineering organisation for the post-quantum (PQ) era: verified building blocks for post-quantum cryptography, migration and readiness, protocol interoperability, conformance testing and quantum-inspired optimisation. Apache-2.0.
+> PQBlocks · The Open Quantum Technology Ecosystem
 
-Install lines below are the ones that work today. Use the documented API only; every quickstart was executed against the package source. Never hand-roll ML-KEM or ML-DSA; prefer hybrid modes during the transition; never log private keys.
+These guides cover open-source post-quantum cryptography libraries, migration and readiness tools, interoperability, conformance testing and quantum-inspired optimization on classical computers.
+
+Check the package page for installation requirements, supported APIs and limitations. Use established cryptographic implementations and never log private keys.
 
 ## Start here
 
@@ -21,7 +23,7 @@ Install lines below are the ones that work today. Use the documented API only; e
 
 ## PQ cryptography
 
-ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establishment and signatures, and safe defaults for files and tokens.
+Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore hybrid schemes, file encryption and signed tokens.
 
 - [pqblocks-core](https://docs.pqblocks.org/packages/core/): Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement. Install: `pip install pqblocks-core`. Import: `pqblocks_core`.
 
@@ -243,7 +245,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
 
 ## Migration & readiness
 
-Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI with policy-as-code and assemble compliance evidence.
+Scan source code for cryptography, generate a cryptographic bill of materials (CBOM) and check migration policies in continuous integration.
 
 - [pqblocks-agility](https://docs.pqblocks.org/packages/agility/): Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM inventories. Install: `pip install pqblocks-agility`. Import: `pqblocks_agility`.
 
@@ -529,7 +531,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
 
 ## Interoperability
 
-Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quantum keys, ciphertexts and signatures through real protocols.
+Explore hybrid TLS key exchange, build certificate requests and work with post-quantum keys and signatures in wire formats.
 
 - [pqblocks-csr-pop](https://docs.pqblocks.org/packages/csr-pop/): ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP). Install: `pip install pqblocks-csr-pop`. Import: `pqblocks_csr_pop`.
 
@@ -691,7 +693,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
 
 ## Conformance
 
-Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an implementation and a migration are correct.
+Check ML-KEM and ML-DSA implementations against NIST ACVP test vectors, verify certificate chains and compare CBOMs with published profiles.
 
 - [pqblocks-acvp](https://docs.pqblocks.org/packages/acvp/): Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Install: `pip install pqblocks-acvp`. Import: `pqblocks_acvp`.
 
@@ -891,7 +893,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
 
 ## Quantum-inspired
 
-Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept separate from security: no cryptographic claims.
+Model QUBO and Ising problems, run solvers such as simulated bifurcation on a CPU and compare results with classical baselines.
 
 - [pqblocks-anneal-sa](https://docs.pqblocks.org/packages/anneal-sa/): Simulated Annealing heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-sa`. Import: `pqblocks_anneal_sa`.
 
@@ -1112,27 +1114,27 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
 
 ### What is PQBlocks?
 
-PQBlocks is an open-source engineering organisation that builds the components of a post-quantum migration as independent packages: post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA and hybrid modes), migration tooling (crypto inventory, CBOMs, readiness scoring, policy gates, CNSA 2.0 evidence), interoperability (TLS, JOSE, wire formats, certificate requests), conformance testing against NIST ACVP vectors, and quantum-inspired optimisation. Each package lives in its own repository under github.com/PQBlocks, is licensed Apache-2.0, and ships its tests, benchmarks, primary sources and a verification report.
+PQBlocks is an open-source ecosystem for quantum technology. Its package catalog includes post-quantum cryptography libraries, tools for planning and testing a migration, and quantum-inspired optimization software that runs on classical computers. Use the Crypto Atlas to look up algorithms or the quantum-inspired index to compare methods.
 
 ### Which PQBlocks package should I start with?
 
-Start by finding the cryptography you already run. pqblocks-scan inventories RSA, elliptic curves, weak hashes and post-quantum algorithms in source code and TLS endpoints, and writes a CycloneDX 1.6 CBOM and a SARIF report. For new code, use pqblocks-primitives for ML-KEM, ML-DSA and SLH-DSA, pqblocks-jose for post-quantum JWS and JWE tokens, and pqblocks-files for file encryption. The recipes are complete, tested programs for the common tasks.
+For a migration, run pqblocks-scan locally to find uses of RSA and elliptic-curve cryptography in source code. For key establishment or signatures, start with pqblocks-primitives. For optimization, try the Max-Cut example with pqblocks-bifurcation.
 
 ### How do I install PQBlocks packages?
 
-Each package installs on its own through its native ecosystem: npm for JavaScript and TypeScript packages (npm i @pqblocks/<name> or npm i git+https://github.com/PQBlocks/<repo>), pip or uv for Python packages (pip install pqblocks-<name> or pip install git+https://github.com/PQBlocks/<repo>), and CMake for native C SDKs. Every package page shows the exact command across npm, pnpm, yarn, bun, pip and uv that works today. Packages wrapping post-quantum primitives in Python link against liboqs, while browser/Node.js packages use pure JavaScript implementations, which do not guarantee constant-time execution.
+Choose a package in the catalog and follow its installation instructions. Python packages use pip or uv, and JavaScript and TypeScript packages use npm or another compatible package manager. Check the package page for native dependencies such as liboqs.
 
 ### Does PQBlocks support JavaScript, TypeScript, and web browsers?
 
-Yes. In addition to Python, PQBlocks delivers first-class JavaScript and TypeScript components such as @pqblocks/browser-pqc-verifier, providing pure-JS post-quantum X.509 certificate validation, CBOM generation, and hybrid Express authentication middleware that run in web browsers, Edge workers, and Node.js without native C compilation dependencies.
+Yes. @pqblocks/browser-pqc-verifier verifies post-quantum X.509 certificate chains in browsers and Node.js. See the JavaScript example and check each package for its supported runtimes.
 
 ### Are PQBlocks packages stable and ready to use?
 
-Yes. PQBlocks packages are verified, thoroughly tested, and stable for post-quantum migrations and modern cryptographic workflows. Every package is strictly implemented against official NIST standards (FIPS 203, 204, 205, CNSA 2.0), validated against official KAT/ACVP test vectors, and ships with comprehensive test suites, benchmarks, and verification reports. Packages maintain high test coverage, strict memory bounds, and dependable API stability.
+Assess the specific package and version for your application. Check the release history, review the verification report and test the package in your environment. A passing test suite covers the cases it exercises. It cannot establish security for every deployment.
 
 ### Are PQBlocks packages FIPS validated?
 
-No. PQBlocks packages implement or wire to the NIST standards FIPS 203, 204 and 205 and test against official vectors where those exist, but none of them is a FIPS 140-3 / CMVP validated cryptographic module, and none claims to be. If you need a validated module, use one, and treat PQBlocks components as the integration, inventory and verification layer around it.
+No. PQBlocks does not claim FIPS 140-3 validation for any package. Passing algorithm test vectors does not validate a cryptographic module. Read the security notes for the scope and limits of testing.
 
 ### What licence are PQBlocks packages under?
 
@@ -1148,7 +1150,7 @@ It is the attack in which encrypted traffic or files are recorded today and decr
 
 ### When do we need to migrate to post-quantum cryptography?
 
-Now, for planning and inventory. NIST's transition guidance (NIST IR 8547, final since October 2026) deprecates quantum-vulnerable public-key algorithms such as RSA-2048 and P-256 after 2030 and disallows them under NIST standards after 2035. Federal systems with the most sensitive data have earlier deadlines. The NSA's CNSA 2.0 asks national security systems to prefer post-quantum algorithms from 2025 for software signing and web services and to use them exclusively between 2030 and 2033 depending on the system type. See the transition map for the dates and sources.
+Start by inventorying where you use cryptography and how long the data must remain confidential. Prioritize systems that protect long-lived data or take years to upgrade. Deadlines depend on the algorithm and the requirements that apply to your systems. See the transition map for dates and sources.
 
 ### What are ML-KEM, ML-DSA and SLH-DSA?
 
@@ -1156,11 +1158,11 @@ They are the three NIST post-quantum standards published in August 2024. ML-KEM 
 
 ### Should I use hybrid or pure post-quantum cryptography?
 
-During the transition, hybrid is the safer default: combine ML-KEM with X25519 for key establishment and pair ML-DSA with Ed25519 for signatures. An attacker then has to break both the lattice scheme and the classical one, which protects you if either has an implementation flaw or an unexpected cryptanalytic result. TLS 1.3 already uses the hybrid group X25519MLKEM768. Requirements such as CNSA 2.0 eventually call for post-quantum algorithms on their own, so prefer designs where a policy setting moves you from hybrid to pure.
+Follow the requirements of your protocol and deployment. A hybrid scheme combines a classical algorithm with a post-quantum one, as in the X25519 and ML-KEM example. Check that both peers support the chosen mode and test how they handle negotiation failures.
 
 ### Does TLS already support post-quantum key exchange?
 
-Yes. TLS 1.3 negotiates the hybrid group X25519MLKEM768, which combines X25519 with ML-KEM-768, and major browsers, CDNs and recent OpenSSL releases support it. Whether your own endpoints use it depends on your TLS library and configuration. pqblocks-tls-interop probes an endpoint, reports the negotiated group and flags downgrades to classical key exchange.
+Yes. TLS 1.3 peers that support X25519MLKEM768 can combine X25519 with ML-KEM-768 for key exchange. The group negotiated for a connection depends on both peers and their settings. See pqblocks-tls-interop for endpoint checks and limitations.
 
 ### What is a CBOM?
 
@@ -1172,11 +1174,11 @@ Use pqblocks-jose: generate a composite ML-DSA-65 + Ed25519 key pair, define a p
 
 ### How do I find RSA and elliptic-curve cryptography in my code?
 
-Run pqblocks-scan over the source tree. It parses Python by syntax tree and other languages by pattern, marks each algorithm as quantum-vulnerable or not with its file and line, grades readiness from A to F and writes a CycloneDX 1.6 CBOM and a SARIF report for code scanning. For Python data flow, pqblocks-lint follows keys from where they are made to where they are used. See the audit recipe.
+Run pqblocks-scan locally and review the file and line for each match. Comments can trigger a match, and code that selects an algorithm at runtime can escape detection. Resolve scan errors before interpreting the readiness grade. The audit recipe shows how to generate a CycloneDX 1.6 CBOM.
 
 ### Is the quantum-inspired work cryptography?
 
-No. The quantum-inspired packages are classical optimisation algorithms (simulated bifurcation, simulated and simulated-quantum annealing, population annealing, digital-annealer-style search and quantum-inspired evolutionary algorithms) for QUBO and Ising problems such as Max-Cut, scheduling and portfolio selection. They run on ordinary CPUs, make no security claims and are kept in their own area so they are never mistaken for cryptography.
+No. Quantum-inspired optimization uses classical algorithms to search for solutions to problems expressed as QUBO or Ising models. The Max-Cut recipe shows how to partition a graph on a CPU and check the result against an exhaustive search.
 
 ### How do AI coding assistants use PQBlocks?
 
@@ -1196,7 +1198,7 @@ Yes. Every package is released under the Apache License 2.0, which allows commer
 
 ### Which languages and platforms does PQBlocks support?
 
-Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js, browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and extended language targets are on the roadmap.
+The catalog includes Python and JavaScript or TypeScript packages. pqblocks-core also provides native C libraries. Supported runtimes, versions and build requirements vary by package.
 
 ### How long does a post-quantum migration take?
 

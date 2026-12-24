@@ -1,14 +1,12 @@
 ---
 title: "Software Development Kits (SDKs)"
-description: "End-to-end post-quantum software development kits providing unified APIs, client runtimes, native acceleration, and policy enforcement across backends, browsers, and endpoints."
-schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "PQBlocks: Software Development Kits (SDKs)", "description": "End-to-end post-quantum software development kits providing unified APIs, client runtimes, native acceleration, and policy enforcement across backends, browsers, and endpoints.", "url": "https://docs.pqblocks.org/packages/sdks/", "hasPart": [{"@type": "SoftwareSourceCode", "name": "pqblocks-core", "codeRepository": "https://github.com/PQBlocks/hybrid-sdk"}, {"@type": "SoftwareSourceCode", "name": "pqblocks-qse-sdk", "codeRepository": "https://github.com/PQBlocks/pqblock-qse-sdk"}, {"@type": "SoftwareSourceCode", "name": "pqblocks-browser-pqc-verifier", "codeRepository": "https://github.com/PQBlocks/browser-pqc-verifier"}, {"@type": "SoftwareSourceCode", "name": "pqblocks-fips-check", "codeRepository": "https://github.com/PQBlocks/fips-boundary-validator"}]}
+description: "Compare post-quantum SDKs for hybrid key exchange, signatures, certificate verification and conformance checks across Python, C and JavaScript."
+schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "PQBlocks: Software Development Kits (SDKs)", "description": "Compare post-quantum SDKs for hybrid key exchange, signatures, certificate verification and conformance checks across Python, C and JavaScript.", "url": "https://docs.pqblocks.org/packages/sdks/", "hasPart": [{"@type": "SoftwareSourceCode", "name": "pqblocks-core", "codeRepository": "https://github.com/PQBlocks/hybrid-sdk"}, {"@type": "SoftwareSourceCode", "name": "pqblocks-qse-sdk", "codeRepository": "https://github.com/PQBlocks/pqblock-qse-sdk"}, {"@type": "SoftwareSourceCode", "name": "pqblocks-browser-pqc-verifier", "codeRepository": "https://github.com/PQBlocks/browser-pqc-verifier"}, {"@type": "SoftwareSourceCode", "name": "pqblocks-fips-check", "codeRepository": "https://github.com/PQBlocks/fips-boundary-validator"}]}
 ---
 
 # :material-cube-scan: Software Development Kits (SDKs)
 
-<p class="pqb-lead">End-to-end developer kits bundling native acceleration, client-side runtimes, multi-language interfaces, and policy governance across backend, browser, and endpoint environments.</p>
-
-While individual PQBlocks libraries provide narrow building blocks (such as parsing algorithm OIDs or executing isolated ACVP test vectors), **PQBlocks SDKs** provide complete developer toolkits. Each SDK targets a specific architectural tier—backend services, web browsers, security boundaries, and edge endpoints—ensuring developers can implement quantum safety without assembling disparate low-level primitives by hand.
+<p class="pqb-lead">Choose a post-quantum SDK for your runtime and task, from hybrid key exchange in a backend service to certificate verification in a browser.</p>
 
 ---
 
@@ -225,7 +223,7 @@ pip install git+https://github.com/PQBlocks/pqblock-qse-sdk
 
 ## Upcoming SDK Roadmap
 
-PQBlocks is actively expanding its SDK portfolio to cover additional enterprise application surfaces:
+These proposals describe intended capabilities. See the [package catalog](index.md) for available SDKs.
 
 ### 1. `pqc-cbom-cyclonedx-cli-sdk` (CycloneDX CBOM & Governance SDK)
 * **Target Environment:** Node.js / TypeScript & Python CLI for continuous integration (CI) and build pipelines.
@@ -239,8 +237,4 @@ PQBlocks is actively expanding its SDK portfolio to cover additional enterprise 
 
 ## Extensibility & Contribution
 
-All PQBlocks SDKs adhere to rigorous engineering standards:
-
-* **Dual Verification:** Each SDK ships full Known Answer Tests (KAT), regression suites, and automated quickstart verification.
-* **Zero Secret Leakage:** Designed with strict memory hygiene, constant-time execution paths, and memory zeroization.
-* **Permissive Licensing:** Released under the Apache-2.0 license for unrestricted commercial and open-source adoption.
+Review the [verification reports](../security/verification-reports.md) and [security limits](../security/security-notes.md) for the SDK you plan to use or extend. Include a reproducible test when proposing a change in the SDK repository.

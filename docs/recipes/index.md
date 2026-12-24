@@ -1,13 +1,13 @@
 ---
-title: "Post-quantum recipes"
-description: "Tested post-quantum recipes in JavaScript, TypeScript and Python: certificate chains, hybrid key exchange, ML-DSA JWTs, file encryption and Max-Cut."
+title: "Cryptography and optimization recipes"
+description: "Follow Python and JavaScript examples for post-quantum cryptography, migration readiness and quantum-inspired optimization with Max-Cut."
 ---
 
 # Recipes
 
 <div class="pqb-figure" data-figure="terminal" data-label="A terminal with its history in rows: the pointer's height scrolls back through it."></div>
 
-<p class="pqb-lead">One page per question developers actually ask. Every recipe is a complete program that was executed against the package source before this site was published, and each page shows the output it printed.</p>
+<p class="pqb-lead">Run a Python or JavaScript example and compare your results with the sample output. Each recipe includes setup instructions and a walkthrough of the code.</p>
 
 <div class="grid cards" markdown>
 
@@ -62,4 +62,4 @@ description: "Tested post-quantum recipes in JavaScript, TypeScript and Python: 
 </div>
 
 !!! tip "How these recipes stay correct"
-    The code on each page is included verbatim from [`docs/recipes/code/`](https://github.com/PQBlocks/pqblocks.github.io/tree/main/docs/recipes/code), and `scripts/check_recipes.py` runs every file before a release of the site. If a package API changes, the check fails before the page can go wrong.
+    The examples come from [`docs/recipes/code/`](https://github.com/PQBlocks/pqblocks.github.io/tree/main/docs/recipes/code). The scheduled catalog build runs `scripts/check_recipes.py` against the package sources.

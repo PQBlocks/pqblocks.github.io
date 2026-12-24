@@ -5,11 +5,11 @@ description: Find quantum-vulnerable RSA and elliptic-curve cryptography in sour
 
 # How to check if my app still uses RSA or ECC
 
-<p class="pqb-lead">Inventory the cryptography in your code, mark what a quantum computer would break, score readiness and produce a CycloneDX 1.6 CBOM, the starting point of every migration. Uses <code>pqblocks-scan</code>.</p>
+<p class="pqb-lead">Run <code>pqblocks-scan</code> as a local PQC readiness checker. This Python example finds RSA and elliptic-curve cryptography in source code, calculates a readiness grade and generates a CycloneDX 1.6 CBOM.</p>
 
 ## The problem
 
-You cannot migrate cryptography you have not found. RSA and ECC hide in key generation, TLS settings, JWT libraries and vendored code. Regulators and customers increasingly ask for a Cryptography Bill of Materials (CBOM), and NIST IR 8547 and CNSA 2.0 put dates on retiring these algorithms.
+An application can use RSA or ECC in several places, including key generation, TLS settings and token libraries. A cryptographic bill of materials (CBOM) gives you an inventory to review before choosing what to migrate.
 
 ## Install
 
@@ -45,8 +45,9 @@ The package also ships a command-line scanner that writes CBOM and SARIF for a d
 
 ## Things to know
 
-- Static scanning finds algorithms named in code. Algorithms chosen at runtime or hidden behind library defaults need a TLS probe ([`pqblocks-tls-interop`](../packages/tls-interop.md)) or data-flow analysis ([`pqblocks-lint`](../packages/lint.md)).
-- Strict audit mode: files the scanner cannot parse are reported as scan errors, never silently skipped.
+- Review the matches. Comments can trigger false positives, and the scanner can miss algorithms selected at runtime or hidden behind library defaults.
+- If the CLI reports scan errors, treat the inventory as incomplete. Resolve the errors and rerun the scan before interpreting the grade.
+- Use [`pqblocks-lint`](../packages/lint.md) for Python data flow or [`pqblocks-tls-interop`](../packages/tls-interop.md) to check a TLS endpoint.
 
 ## Next steps
 

@@ -1,8 +1,8 @@
 site_name: PQBlocks Docs
 site_url: https://docs.pqblocks.org/
 site_description: >-
-  Package guides, recipes, release versions and verification reports for PQBlocks
-  post-quantum cryptography, migration and quantum-inspired optimisation tools.
+  PQBlocks guides, recipes and verification reports for post-quantum cryptography,
+  migration readiness and quantum-inspired optimization.
 site_author: PQBlocks
 copyright: >-
   Copyright &copy; 2026 PQBlocks · Code under Apache-2.0 ·

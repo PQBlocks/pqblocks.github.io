@@ -1,6 +1,6 @@
 ---
-title: "Post-quantum package catalog: open-source libraries and tools"
-description: "Every PQBlocks package across post-quantum cryptography, migration, interoperability, conformance and quantum-inspired optimisation, with install lines\u2026"
+title: "Post-quantum libraries and optimization tools"
+description: "Compare PQBlocks packages for cryptography, migration, interoperability, conformance testing and quantum-inspired optimization. Find install commands."
 schema: {"@context": "https://schema.org", "@type": "ItemList", "name": "PQBlocks package catalog", "numberOfItems": 43, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://docs.pqblocks.org/packages/core/", "name": "pqblocks-core"}, {"@type": "ListItem", "position": 2, "url": "https://docs.pqblocks.org/packages/ct-verify/", "name": "pqblocks-ct-verify"}, {"@type": "ListItem", "position": 3, "url": "https://docs.pqblocks.org/packages/files/", "name": "pqblocks-files"}, {"@type": "ListItem", "position": 4, "url": "https://docs.pqblocks.org/packages/fips-dualmode/", "name": "pqblocks-fips-dualmode"}, {"@type": "ListItem", "position": 5, "url": "https://docs.pqblocks.org/packages/hybrid-cert-validator/", "name": "pqblocks-hybrid-cert-validator"}, {"@type": "ListItem", "position": 6, "url": "https://docs.pqblocks.org/packages/jose/", "name": "pqblocks-jose"}, {"@type": "ListItem", "position": 7, "url": "https://docs.pqblocks.org/packages/primitives/", "name": "pqblocks-primitives"}, {"@type": "ListItem", "position": 8, "url": "https://docs.pqblocks.org/packages/qse-sdk/", "name": "pqblocks-qse-sdk"}, {"@type": "ListItem", "position": 9, "url": "https://docs.pqblocks.org/packages/sigstore-ml-dsa/", "name": "pqblocks-sigstore-ml-dsa"}, {"@type": "ListItem", "position": 10, "url": "https://docs.pqblocks.org/packages/agility/", "name": "pqblocks-agility"}, {"@type": "ListItem", "position": 11, "url": "https://docs.pqblocks.org/packages/binary-cbom/", "name": "pqblocks-binary-cbom"}, {"@type": "ListItem", "position": 12, "url": "https://docs.pqblocks.org/packages/cbom/", "name": "pqblocks-cbom"}, {"@type": "ListItem", "position": 13, "url": "https://docs.pqblocks.org/packages/cnsa-evidence/", "name": "pqblocks-cnsa-evidence"}, {"@type": "ListItem", "position": 14, "url": "https://docs.pqblocks.org/packages/cnsa2-cbom-auditor/", "name": "pqblocks-cnsa2-cbom-auditor"}, {"@type": "ListItem", "position": 15, "url": "https://docs.pqblocks.org/packages/cnsa2-pki-auditor/", "name": "pqblocks-cnsa2-pki-auditor"}, {"@type": "ListItem", "position": 16, "url": "https://docs.pqblocks.org/packages/crypto-deprecation/", "name": "pqblocks-crypto-deprecation"}, {"@type": "ListItem", "position": 17, "url": "https://docs.pqblocks.org/packages/jwe-audit/", "name": "pqblocks-jwe-audit"}, {"@type": "ListItem", "position": 18, "url": "https://docs.pqblocks.org/packages/lint/", "name": "pqblocks-lint"}, {"@type": "ListItem", "position": 19, "url": "https://docs.pqblocks.org/packages/policy/", "name": "pqblocks-policy"}, {"@type": "ListItem", "position": 20, "url": "https://docs.pqblocks.org/packages/pqc-compat-registry/", "name": "pqblocks-pqc-compat-registry"}, {"@type": "ListItem", "position": 21, "url": "https://docs.pqblocks.org/packages/scan/", "name": "pqblocks-scan"}, {"@type": "ListItem", "position": 22, "url": "https://docs.pqblocks.org/packages/csr-pop/", "name": "pqblocks-csr-pop"}, {"@type": "ListItem", "position": 23, "url": "https://docs.pqblocks.org/packages/jwe/", "name": "pqblocks-jwe"}, {"@type": "ListItem", "position": 24, "url": "https://docs.pqblocks.org/packages/openpgp/", "name": "pqblocks-openpgp"}, {"@type": "ListItem", "position": 25, "url": "https://docs.pqblocks.org/packages/tls/", "name": "pqblocks-tls"}, {"@type": "ListItem", "position": 26, "url": "https://docs.pqblocks.org/packages/tls-interop/", "name": "pqblocks-tls-interop"}, {"@type": "ListItem", "position": 27, "url": "https://docs.pqblocks.org/packages/wire/", "name": "pqblocks-wire"}, {"@type": "ListItem", "position": 28, "url": "https://docs.pqblocks.org/packages/acvp/", "name": "pqblocks-acvp"}, {"@type": "ListItem", "position": 29, "url": "https://docs.pqblocks.org/packages/aq-cbom-ccf/", "name": "pqblocks-aq-cbom-ccf"}, {"@type": "ListItem", "position": 30, "url": "https://docs.pqblocks.org/packages/browser-pqc-verifier/", "name": "pqblocks-browser-pqc-verifier"}, {"@type": "ListItem", "position": 31, "url": "https://docs.pqblocks.org/packages/cbom-ccf/", "name": "pqblocks-cbom-ccf"}, {"@type": "ListItem", "position": 32, "url": "https://docs.pqblocks.org/packages/fips-check/", "name": "pqblocks-fips-check"}, {"@type": "ListItem", "position": 33, "url": "https://docs.pqblocks.org/packages/pqc-acvp-runner/", "name": "pqblocks-pqc-acvp-runner"}, {"@type": "ListItem", "position": 34, "url": "https://docs.pqblocks.org/packages/anneal-sa/", "name": "pqblocks-anneal-sa"}, {"@type": "ListItem", "position": 35, "url": "https://docs.pqblocks.org/packages/anneal-schedule/", "name": "pqblocks-anneal-schedule"}, {"@type": "ListItem", "position": 36, "url": "https://docs.pqblocks.org/packages/anneal-sqa/", "name": "pqblocks-anneal-sqa"}, {"@type": "ListItem", "position": 37, "url": "https://docs.pqblocks.org/packages/bifurcation/", "name": "pqblocks-bifurcation"}, {"@type": "ListItem", "position": 38, "url": "https://docs.pqblocks.org/packages/digital-anneal/", "name": "pqblocks-digital-anneal"}, {"@type": "ListItem", "position": 39, "url": "https://docs.pqblocks.org/packages/population-anneal/", "name": "pqblocks-population-anneal"}, {"@type": "ListItem", "position": 40, "url": "https://docs.pqblocks.org/packages/qiea/", "name": "pqblocks-qiea"}, {"@type": "ListItem", "position": 41, "url": "https://docs.pqblocks.org/packages/qubo/", "name": "pqblocks-qubo"}, {"@type": "ListItem", "position": 42, "url": "https://docs.pqblocks.org/packages/qubo-bench/", "name": "pqblocks-qubo-bench"}, {"@type": "ListItem", "position": 43, "url": "https://docs.pqblocks.org/packages/sparse-bifurcation/", "name": "pqblocks-sparse-bifurcation"}]}
 ---
 <!-- GENERATED by scripts/gen_docs.py from data/catalog.json - do not edit by hand -->
@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "ItemList", "name": "PQBlock
 
 <div class="pqb-figure pqb-figure--large" data-figure="assemble" data-label="A core block and one loose block per package: as the pointer nears they slide into one branch per area."></div>
 
-<p class="pqb-lead">43 packages across five areas of the post-quantum transition. Each one installs on its own, ships its own tests and evidence, and states what it does not do.</p>
+<p class="pqb-lead">Browse 43 packages for post-quantum cryptography and quantum-inspired optimization. Choose a package to see installation steps, examples and limitations.</p>
 
 <div class="grid cards" markdown>
 
@@ -18,43 +18,43 @@ schema: {"@context": "https://schema.org", "@type": "ItemList", "name": "PQBlock
 
     ---
 
-    End-to-end development kits bundling native C acceleration, client runtimes, and policy governance.
+    Compare SDKs for hybrid cryptography, certificate verification and conformance checks.
 
 -   :material-shield-key-outline:{ .lg .middle } __[PQ cryptography](crypto.md)__ · 9 packages
 
     ---
 
-    ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establishment and signatures, and safe defaults for files and tokens.
+    Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore hybrid schemes, file encryption and signed tokens.
 
 -   :material-radar:{ .lg .middle } __[Migration & readiness](migration.md)__ · 12 packages
 
     ---
 
-    Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI with policy-as-code and assemble compliance evidence.
+    Scan source code for cryptography, generate a cryptographic bill of materials (CBOM) and check migration policies in continuous integration.
 
 -   :material-transit-connection-variant:{ .lg .middle } __[Interoperability](interop.md)__ · 6 packages
 
     ---
 
-    Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quantum keys, ciphertexts and signatures through real protocols.
+    Explore hybrid TLS key exchange, build certificate requests and work with post-quantum keys and signatures in wire formats.
 
 -   :material-check-decagram-outline:{ .lg .middle } __[Conformance](conformance.md)__ · 6 packages
 
     ---
 
-    Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an implementation and a migration are correct.
+    Check ML-KEM and ML-DSA implementations against NIST ACVP test vectors, verify certificate chains and compare CBOMs with published profiles.
 
 -   :material-chart-bell-curve-cumulative:{ .lg .middle } __[Quantum-inspired](optimization.md)__ · 10 packages
 
     ---
 
-    Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept separate from security: no cryptographic claims.
+    Model QUBO and Ising problems, run solvers such as simulated bifurcation on a CPU and compare results with classical baselines.
 
 </div>
 
 ## :material-cube-scan: Software Development Kits (SDKs)
 
-Full-featured development kits providing high-level APIs, client runtimes, and policy enforcement across environments:
+Choose an SDK by task and runtime.
 
 | SDK | What it provides | Language & Runtime | Install |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Full-featured development kits providing high-level APIs, client runtimes, and p
 
 ### Upcoming SDK Roadmap
 
-The following end-to-end SDKs are in active development across endpoint, governance, and confidential computing tiers:
+These proposed SDKs are outside the published package count.
 
 | Upcoming SDK | Target Runtime | Primary Role | Status |
 |---|---|---|:---:|
