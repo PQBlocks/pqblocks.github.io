@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator.</p>
 
-[![PyPI](https://img.shields.io/pypi/v/pqblocks-tls-interop?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-tls-interop/) ![Area](https://img.shields.io/badge/area-Interoperability-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-tls--hybrid--interop-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/tls-hybrid-interop)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-tls-interop?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-tls-interop/) ![Area](https://img.shields.io/badge/area-Interoperability-0e7490?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.11-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-tls--hybrid--interop-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/tls-hybrid-interop)
 
 Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-tls-interop) · [deps.dev](https://deps.dev/pypi/pqblocks-tls-interop) · [Snyk](https://security.snyk.io/package/pip/pqblocks-tls-interop)
 
@@ -21,7 +21,7 @@ Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-tls-interop) 
     | **Area** | :material-transit-connection-variant: [Interoperability](interop.md) |
     | **Import** | `import pqblocks_tls_interop` |
     | **Command line** | `pqblocks-tls-interop` |
-    | **Version** | 0.1.0 (Stable) |
+    | **Version** | 0.1.0 |
     | **Python** | >=3.11 |
     | **Native dependency** | none |
     | **Repository** | [PQBlocks/tls-hybrid-interop](https://github.com/PQBlocks/tls-hybrid-interop) |
@@ -97,7 +97,7 @@ Runnable scripts in the repository:
 
 ## Proof you can check
 
-Each row links to where the fact comes from, so you can confirm it yourself. Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change between minor releases; every change is listed in the release history.
+The quickstart result covers the example shown above. Check the linked repository for test coverage, supported environments and limitations before selecting a release.
 
 | Fact | Value | Source |
 |---|---|---|

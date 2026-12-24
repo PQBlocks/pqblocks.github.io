@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205</p>
 
-[![PyPI](https://img.shields.io/pypi/v/pqblocks-openpgp?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-openpgp/) ![Area](https://img.shields.io/badge/area-Interoperability-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-openpgp-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/openpgp)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-openpgp?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-openpgp/) ![Area](https://img.shields.io/badge/area-Interoperability-0e7490?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-openpgp-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/openpgp)
 
 Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-openpgp) · [deps.dev](https://deps.dev/pypi/pqblocks-openpgp) · [Snyk](https://security.snyk.io/package/pip/pqblocks-openpgp)
 
@@ -21,7 +21,7 @@ Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-openpgp) · [
     | **Area** | :material-transit-connection-variant: [Interoperability](interop.md) |
     | **Import** | `import pqblocks_openpgp` |
     | **Command line** | `pqblocks-openpgp` |
-    | **Version** | 0.1.0 (Stable) |
+    | **Version** | 0.1.0 |
     | **Python** | >=3.10 |
     | **Native dependency** | liboqs |
     | **Repository** | [PQBlocks/openpgp](https://github.com/PQBlocks/openpgp) |
@@ -117,7 +117,7 @@ Runnable scripts in the repository:
 
 ## Proof you can check
 
-Each row links to where the fact comes from, so you can confirm it yourself. Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change between minor releases; every change is listed in the release history.
+The quickstart result covers the example shown above. Check the linked repository for test coverage, supported environments and limitations before selecting a release.
 
 | Fact | Value | Source |
 |---|---|---|

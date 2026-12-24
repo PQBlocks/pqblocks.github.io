@@ -204,7 +204,6 @@ def badges(p):
     else:
         b.append("![Install from GitHub](https://img.shields.io/badge/install-GitHub-334155?style=flat-square)")
     b.append("![Area](https://img.shields.io/badge/area-%s-0e7490?style=flat-square)" % q(p["area"]))
-    b.append("![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square)")
     if p.get("ecosystem") == "npm":
         b.append("![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square)")
     elif p.get("python"):
@@ -306,9 +305,8 @@ def proof_card(p):
     rows.append(("Tests and CI runs", "workflow runs", "%s/actions" % p["url"]))
     rows.append(("OpenSSF Scorecard", "published result, if one exists", "https://scorecard.dev/viewer/?uri=github.com/%s" % repo))
     lines = ["## Proof you can check\n",
-             "Each row links to where the fact comes from, so you can confirm it yourself. "
-             "Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change "
-             "between minor releases; every change is listed in the release history.\n",
+             "The quickstart result covers the example shown above. Check the linked repository for "
+             "test coverage, supported environments and limitations before selecting a release.\n",
              "| Fact | Value | Source |", "|---|---|---|"]
     lines += ["| %s | %s | [open](%s) |" % r for r in rows]
     return "\n".join(lines) + "\n"
@@ -366,7 +364,7 @@ def package_page(p, siblings):
             "    | **Area** | :%s: [%s](%s.md) |" % (a[2], a[0], a[1]),
             "    | **Import** | %s |" % import_spec,
             "    | **Command line** | %s |" % (", ".join("`%s`" % c for c in p.get("cli", [])) or "library only"),
-            "    | **Version** | %s (Stable) |" % p["version"],
+            "    | **Version** | %s |" % p["version"],
             runtime_row,
             "    | **Native dependency** | %s |" % ("liboqs" if p["needs_liboqs"] else "none"),
             "    | **Repository** | [%s](%s) |" % (p["repo"], p["url"]),
@@ -547,7 +545,7 @@ def llms(pkgs, full):
             "- [AI assistants](%s/ai/): MCP server, Claude skill and Cursor rules" % SITE,
             "- [FAQ](%s/faq/): direct answers about the post-quantum transition and PQBlocks" % SITE,
             "- [Glossary](%s/glossary/): ML-KEM, ML-DSA, SLH-DSA, CBOM, CNSA 2.0 and related terms" % SITE,
-            "- [Releases](%s/releases/): current version and status of every package" % SITE, ""]
+            "- [Releases](%s/releases/): package versions and recorded quickstart dates" % SITE, ""]
     for name, slug, _, scope in AREAS:
         head += ["## %s" % name, "", scope, ""]
         for p in (q for q in pkgs if q["area"] == name):
@@ -625,11 +623,12 @@ def glossary_page():
 
 
 def releases_page(pkgs):
-    out = [front("Releases and versions", "Current version, status and install channel of every PQBlocks package, "
-                 "with links to each changelog, plus the versioning and deprecation policy."),
+    out = [front("Package releases and quickstart checks", "Look up PQBlocks versions, registry links, "
+                 "changelogs and the dates when package examples ran successfully against the source."),
            "# Releases\n",
-           '<p class="pqb-lead">The current release of every package. All packages are verified and tested against NIST standards with stable APIs, following strict semantic versioning, with every release catalogued in its changelog.</p>\n',
-           "| Package | Version | Status | Install from | Changelog |", "|---|---|---|---|---|"]
+           '<p class="pqb-lead">Find the version recorded in the catalog and the last successful run of '
+           'its quickstart. The date describes the example run, not the release date or an independent security audit.</p>\n',
+           "| Package | Version | Quickstart passed | Install from | Changelog |", "|---|---|---|---|---|"]
     for p in sorted(pkgs, key=lambda p: p["package"]):
         if p.get("on_pypi"):
             inst = "[PyPI](https://pypi.org/project/%s/)" % p["package"]
@@ -638,15 +637,14 @@ def releases_page(pkgs):
         else:
             inst = "GitHub"
         out.append("| [`%s`](packages/%s.md) | %s | %s | %s | [CHANGELOG](%s) |" % (
-            p["package"], short(p), p["version"], "Stable",
+            p["package"], short(p), p["version"],
+            p["verified_on"] if p.get("verified") is True and p.get("verified_on") else "No recorded pass",
             inst,
             p["docs"].get("CHANGELOG.md", p["url"])))
-    out += ["", "## Versioning and quality guarantees\n",
-            "- **Semantic versioning.** All packages adhere to strict SemVer with API stability guarantees across public releases.",
-            "- **Standards verified.** Rigorously tested against official NIST standards (FIPS 203, 204, 205, CNSA 2.0) and ACVP test vectors, ready for v1 integration.",
-            "- **Deprecation policy.** Any API deprecation is announced for at least one minor release, with migration warnings and changelog entries, before removal.",
-            "- **Security maintenance.** All active packages receive continuous security maintenance and updates ([policy](security/security-notes.md#supported-versions)).",
-            "- **This page** is regenerated from the package repositories, so new releases appear here automatically.", ""]
+    out += ["", "## Before upgrading { #versioning-and-quality-guarantees }\n",
+            "1. Compare your installed version with the registry and review the package changelog for breaking changes.",
+            "2. Read the [verification report](security/verification-reports.md) and [security notes](security/security-notes.md) for your use case.",
+            "3. Test the upgrade in your environment. A passing quickstart only covers the example that ran.", ""]
     open(os.path.join(DOCS, "releases.md"), "w", encoding="utf-8").write("\n".join(out))
 
 

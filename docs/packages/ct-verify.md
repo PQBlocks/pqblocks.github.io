@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>Post-quantum Certificate Transparency SCT verification SDK supporting ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205).</p>
 
-[![PyPI](https://img.shields.io/pypi/v/pqblocks-ct-verify?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-ct-verify/) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-ct--verify-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/ct-verify)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-ct-verify?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/pqblocks-ct-verify/) ![Area](https://img.shields.io/badge/area-PQ%20cryptography-0e7490?style=flat-square) ![Python](https://img.shields.io/badge/python-%3E%3D3.10-1e40af?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-ct--verify-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/ct-verify)
 
 Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-ct-verify) · [deps.dev](https://deps.dev/pypi/pqblocks-ct-verify) · [Snyk](https://security.snyk.io/package/pip/pqblocks-ct-verify)
 
@@ -21,7 +21,7 @@ Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-ct-verify) ·
     | **Area** | :material-shield-key-outline: [PQ cryptography](crypto.md) |
     | **Import** | `import pqblocks_ct_verify` |
     | **Command line** | `pqblocks-ct-verify`, `verify-sct` |
-    | **Version** | 0.1.0 (Stable) |
+    | **Version** | 0.1.0 |
     | **Python** | >=3.10 |
     | **Native dependency** | none |
     | **Repository** | [PQBlocks/ct-verify](https://github.com/PQBlocks/ct-verify) |
@@ -104,7 +104,7 @@ Runnable scripts in the repository:
 
 ## Proof you can check
 
-Each row links to where the fact comes from, so you can confirm it yourself. Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change between minor releases; every change is listed in the release history.
+The quickstart result covers the example shown above. Check the linked repository for test coverage, supported environments and limitations before selecting a release.
 
 | Fact | Value | Source |
 |---|---|---|

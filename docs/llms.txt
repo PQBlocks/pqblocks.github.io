@@ -19,7 +19,7 @@ Check the package page for installation requirements, supported APIs and limitat
 - [AI assistants](https://docs.pqblocks.org/ai/): MCP server, Claude skill and Cursor rules
 - [FAQ](https://docs.pqblocks.org/faq/): direct answers about the post-quantum transition and PQBlocks
 - [Glossary](https://docs.pqblocks.org/glossary/): ML-KEM, ML-DSA, SLH-DSA, CBOM, CNSA 2.0 and related terms
-- [Releases](https://docs.pqblocks.org/releases/): current version and status of every package
+- [Releases](https://docs.pqblocks.org/releases/): package versions and recorded quickstart dates
 
 ## PQ cryptography
 

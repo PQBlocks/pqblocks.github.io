@@ -10,7 +10,7 @@ schema: {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name"
 
 <p class="pqb-lead" markdown>Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement</p>
 
-[![npm](https://img.shields.io/npm/v/@pqblocks/aq-cbom-ccf?style=flat-square&label=npm&color=0f766e)](https://www.npmjs.com/package/@pqblocks/aq-cbom-ccf) ![Area](https://img.shields.io/badge/area-Conformance-0e7490?style=flat-square) ![Status](https://img.shields.io/badge/status-Stable-059669?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-aq--cbom--ccf-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/aq-cbom-ccf)
+[![npm](https://img.shields.io/npm/v/@pqblocks/aq-cbom-ccf?style=flat-square&label=npm&color=0f766e)](https://www.npmjs.com/package/@pqblocks/aq-cbom-ccf) ![Area](https://img.shields.io/badge/area-Conformance-0e7490?style=flat-square) ![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square) ![Licence](https://img.shields.io/badge/licence-Apache--2.0-334155?style=flat-square) [![Source](https://img.shields.io/badge/source-aq--cbom--ccf-111827?style=flat-square&logo=github)](https://github.com/PQBlocks/aq-cbom-ccf)
 
 Also indexed on: [Socket](https://socket.dev/npm/package/@pqblocks/aq-cbom-ccf) · [deps.dev](https://deps.dev/npm/%40pqblocks%2Faq-cbom-ccf) · [Snyk](https://security.snyk.io/package/npm/%40pqblocks%2Faq-cbom-ccf)
 
@@ -21,7 +21,7 @@ Also indexed on: [Socket](https://socket.dev/npm/package/@pqblocks/aq-cbom-ccf) 
     | **Area** | :material-check-decagram-outline: [Conformance](conformance.md) |
     | **Import** | `import ... from '@pqblocks/aq-cbom-ccf'` |
     | **Command line** | `aq-cbom-ccf` |
-    | **Version** | 0.1.0 (Stable) |
+    | **Version** | 0.1.0 |
     | **Runtime** | Node.js >=18 / Browser |
     | **Native dependency** | none |
     | **Repository** | [PQBlocks/aq-cbom-ccf](https://github.com/PQBlocks/aq-cbom-ccf) |
@@ -125,7 +125,7 @@ Runnable scripts in the repository:
 
 ## Proof you can check
 
-Each row links to where the fact comes from, so you can confirm it yourself. Stable means the documented behaviour is tested and ready to use. Versions below 1.0 may change between minor releases; every change is listed in the release history.
+The quickstart result covers the example shown above. Check the linked repository for test coverage, supported environments and limitations before selecting a release.
 
 | Fact | Value | Source |
 |---|---|---|
