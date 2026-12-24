@@ -486,7 +486,7 @@ def main(argv):
         OUT = argv[argv.index("--out") + 1]
     cat = build(argv[0], "--verify" in argv)
     with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump({"org": ORG, "site": "https://pqblocks.github.io", "packages": cat}, fh, indent=1,
+        json.dump({"org": ORG, "site": "https://pqblocks.org", "packages": cat}, fh, indent=1,
                   ensure_ascii=False)
         fh.write("\n")
     held = [p for p in cat if p.get("held")]

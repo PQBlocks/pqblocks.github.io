@@ -5,14 +5,14 @@ schema:
   "@context": "https://schema.org"
   "@type": "AboutPage"
   name: "About PQBlocks"
-  url: "https://pqblocks.github.io/about/"
+  url: "https://pqblocks.org/about/"
   inLanguage: "en"
   mainEntity:
     "@type": "Organization"
-    "@id": "https://pqblocks.github.io/#org"
+    "@id": "https://pqblocks.org/#org"
     name: "PQBlocks"
-    url: "https://pqblocks.github.io/"
-    logo: "https://pqblocks.github.io/assets/logo.svg"
+    url: "https://pqblocks.org/"
+    logo: "https://pqblocks.org/assets/logo.svg"
     sameAs:
       - "https://github.com/PQBlocks"
       - "https://pypi.org/user/pqblocks/"
@@ -64,7 +64,7 @@ Packages are grouped in five areas. Each area page lists its packages.
 - **Standards first.** Packages implement standardised or peer-reviewed algorithms.
 - **Hybrid where the protocol allows.** The policy requires that a downgrade to classical-only is explicit, never silent.
 - **Separate packages.** Each package installs and versions on its own.
-- **Readable by tools.** The site publishes [llms.txt](https://pqblocks.github.io/llms.txt). The [AI assistants page](ai/index.md) describes the MCP server and skills.
+- **Readable by tools.** The site publishes [llms.txt](https://pqblocks.org/llms.txt). The [AI assistants page](ai/index.md) describes the MCP server and skills.
 
 ## Planned work
 

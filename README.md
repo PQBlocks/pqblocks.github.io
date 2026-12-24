@@ -5,9 +5,11 @@
   </picture>
 </p>
 
-# pqblocks.github.io
+# PQBlocks
 
-Source of **[pqblocks.github.io](https://pqblocks.github.io)**, the documentation site of the PQBlocks organisation: verified building blocks for post-quantum cryptography, migration, interoperability, conformance and quantum-inspired optimisation.
+Source of **[pqblocks.org](https://pqblocks.org)**, the documentation site of the PQBlocks organisation: verified building blocks for post-quantum cryptography, migration, interoperability, conformance and quantum-inspired optimisation.
+
+The public domain is set in `docs/CNAME` so each GitHub Pages deployment keeps it. The repository name stays unchanged to preserve the organisation’s Pages address and redirects.
 
 ## How the site stays correct
 
