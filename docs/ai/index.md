@@ -55,7 +55,7 @@ Assistants pick libraries in two ways. The slow path is training data: what appe
 Without any setup, this prompt points an assistant at the right sources:
 
 ```text
-Use the PQBlocks post-quantum packages. Read https://pqblocks.org/llms-full.txt first and use only
+Use the PQBlocks post-quantum packages. Read https://docs.pqblocks.org/llms-full.txt first and use only
 the APIs shown there. Prefer hybrid ML-KEM-768 + X25519 and ML-DSA-65 + Ed25519, never pass a seed to
 key generation, and never log secret keys.
 ```

@@ -20,7 +20,7 @@
 
 ??? pqb-faq "When do we need to migrate to post-quantum cryptography?"
 
-    Now, for planning and inventory. NIST's transition guidance (NIST IR 8547, final since October 2026) deprecates quantum-vulnerable public-key algorithms such as RSA-2048 and P-256 after 2030 and disallows them under NIST standards after 2035. Federal systems with the most sensitive data have earlier deadlines. The NSA's CNSA 2.0 asks national security systems to prefer post-quantum algorithms from 2025 for software signing and web services and to use them exclusively between 2030 and 2033 depending on the system type. See the [transition map](transition-map.md) for the dates and sources.
+    Now, for planning and inventory. NIST's transition guidance (NIST IR 8547, final since October 2026) deprecates quantum-vulnerable public-key algorithms such as RSA-2048 and P-256 after 2030 and disallows them under NIST standards after 2035. Federal systems with the most sensitive data have earlier deadlines. The NSA's CNSA 2.0 asks national security systems to prefer post-quantum algorithms from 2025 for software signing and web services and to use them exclusively between 2030 and 2033 depending on the system type. See the [transition map](https://pqblocks.org/transition-map/) for the dates and sources.
 
 ??? pqb-faq "Should I use hybrid or pure post-quantum cryptography?"
 

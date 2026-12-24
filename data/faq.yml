@@ -83,7 +83,7 @@
         under NIST standards after 2035. Federal systems with the most sensitive data have earlier deadlines. The NSA's CNSA 2.0 asks national security
         systems to prefer post-quantum algorithms from 2025 for software signing and web services and to
         use them exclusively between 2030 and 2033 depending on the system type. See the
-        [transition map](transition-map.md) for the dates and sources.
+        [transition map](https://pqblocks.org/transition-map/) for the dates and sources.
     - q: What are ML-KEM, ML-DSA and SLH-DSA?
       a: >-
         They are the three NIST post-quantum standards published in August 2024. ML-KEM (FIPS 203,
@@ -168,7 +168,7 @@
       a: >-
         Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js,
         browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and
-        extended language targets are on the [roadmap](about.md#planned-work).
+        extended language targets are on the [roadmap](https://pqblocks.org/about/#planned-work).
     - q: How long does a post-quantum migration take?
       a: >-
         For a large organisation, years. Inventory alone can take months, because cryptography hides in libraries,

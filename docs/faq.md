@@ -118,7 +118,7 @@ It is the attack in which encrypted traffic or files are recorded today and decr
 
 <div class="pqb-answer" markdown>
 
-Now, for planning and inventory. NIST's transition guidance (NIST IR 8547, final since October 2026) deprecates quantum-vulnerable public-key algorithms such as RSA-2048 and P-256 after 2030 and disallows them under NIST standards after 2035. Federal systems with the most sensitive data have earlier deadlines. The NSA's CNSA 2.0 asks national security systems to prefer post-quantum algorithms from 2025 for software signing and web services and to use them exclusively between 2030 and 2033 depending on the system type. See the [transition map](transition-map.md) for the dates and sources.
+Now, for planning and inventory. NIST's transition guidance (NIST IR 8547, final since October 2026) deprecates quantum-vulnerable public-key algorithms such as RSA-2048 and P-256 after 2030 and disallows them under NIST standards after 2035. Federal systems with the most sensitive data have earlier deadlines. The NSA's CNSA 2.0 asks national security systems to prefer post-quantum algorithms from 2025 for software signing and web services and to use them exclusively between 2030 and 2033 depending on the system type. See the [transition map](https://pqblocks.org/transition-map/) for the dates and sources.
 
 </div>
 
@@ -218,7 +218,7 @@ Yes. Every package is released under the Apache License 2.0, which allows commer
 
 <div class="pqb-answer" markdown>
 
-Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js, browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and extended language targets are on the [roadmap](about.md#planned-work).
+Today, Python 3.11+ on Linux, macOS, and Windows, and JavaScript / TypeScript across Node.js, browsers, and Edge runtimes, with packages available on PyPI, npm, and GitHub. Native C/C++ SDKs and extended language targets are on the [roadmap](https://pqblocks.org/about/#planned-work).
 
 </div>
 

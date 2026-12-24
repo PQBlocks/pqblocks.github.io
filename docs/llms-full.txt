@@ -6,20 +6,24 @@ Install lines below are the ones that work today. Use the documented API only; e
 
 ## Start here
 
-- [Home](https://pqblocks.org/): what PQBlocks is and how the areas fit together
-- [Package catalog](https://pqblocks.org/packages/): all packages by area
+- [PQBlocks](https://pqblocks.org/): project overview
+- [Documentation](https://docs.pqblocks.org/): guides and reference
+- [Choose a package](https://docs.pqblocks.org/choose/): find a package by task
+- [Security and verification](https://docs.pqblocks.org/security/): reports and limitations
+- [Answers](https://docs.pqblocks.org/answers/): migration deadlines and sources
+- [Package catalog](https://docs.pqblocks.org/packages/): all packages by area
 - [Transition map](https://pqblocks.org/transition-map/): which package for which migration phase
-- [Recipes](https://pqblocks.org/recipes/): complete, tested solutions to common tasks
-- [AI assistants](https://pqblocks.org/ai/): MCP server, Claude skill and Cursor rules
-- [FAQ](https://pqblocks.org/faq/): direct answers about the post-quantum transition and PQBlocks
-- [Glossary](https://pqblocks.org/glossary/): ML-KEM, ML-DSA, SLH-DSA, CBOM, CNSA 2.0 and related terms
-- [Releases](https://pqblocks.org/releases/): current version and status of every package
+- [Recipes](https://docs.pqblocks.org/recipes/): complete, tested solutions to common tasks
+- [AI assistants](https://docs.pqblocks.org/ai/): MCP server, Claude skill and Cursor rules
+- [FAQ](https://docs.pqblocks.org/faq/): direct answers about the post-quantum transition and PQBlocks
+- [Glossary](https://docs.pqblocks.org/glossary/): ML-KEM, ML-DSA, SLH-DSA, CBOM, CNSA 2.0 and related terms
+- [Releases](https://docs.pqblocks.org/releases/): current version and status of every package
 
 ## PQ cryptography
 
 ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establishment and signatures, and safe defaults for files and tokens.
 
-- [pqblocks-core](https://pqblocks.org/packages/core/): Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement. Install: `pip install pqblocks-core`. Import: `pqblocks_core`.
+- [pqblocks-core](https://docs.pqblocks.org/packages/core/): Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement. Install: `pip install pqblocks-core`. Import: `pqblocks_core`.
 
   ```python
   import ctypes, os
@@ -36,7 +40,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print("PQBlocks hybrid core initialized successfully.")
   ```
 
-- [pqblocks-ct-verify](https://pqblocks.org/packages/ct-verify/): Post-quantum Certificate Transparency SCT verification SDK supporting ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205). Install: `pip install pqblocks-ct-verify`. Import: `pqblocks_ct_verify`.
+- [pqblocks-ct-verify](https://docs.pqblocks.org/packages/ct-verify/): Post-quantum Certificate Transparency SCT verification SDK supporting ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205). Install: `pip install pqblocks-ct-verify`. Import: `pqblocks_ct_verify`.
 
   ```python
   from dilithium_py.ml_dsa import ML_DSA_65
@@ -69,7 +73,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print(f"ML-DSA-65 SCT verified: status={ok.status}, tampered={bad.error_code}")
   ```
 
-- [pqblocks-files](https://pqblocks.org/packages/files/): Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305 in the pfsh v1 format. Install: `pip install pqblocks-files`. Import: `pqblocks_files`.
+- [pqblocks-files](https://docs.pqblocks.org/packages/files/): Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305 in the pfsh v1 format. Install: `pip install pqblocks-files`. Import: `pqblocks_files`.
 
   ```python
   from pqblocks_files.encrypt import encrypt, decrypt
@@ -80,7 +84,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   assert decrypt(blob, keypair) == b"quarterly numbers"   # refuses classical-only files by default
   ```
 
-- [pqblocks-fips-dualmode](https://pqblocks.org/packages/fips-dualmode/): Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum crypto (ML-KEM/ML-DSA). Install: `pip install pqblocks-fips-dualmode`. Import: `pqblocks_fips_dualmode`.
+- [pqblocks-fips-dualmode](https://docs.pqblocks.org/packages/fips-dualmode/): Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum crypto (ML-KEM/ML-DSA). Install: `pip install pqblocks-fips-dualmode`. Import: `pqblocks_fips_dualmode`.
 
   ```python
   from pqblocks_fips_dualmode import CryptoEnvelope
@@ -102,7 +106,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print("FIPS Mode decryption successful!")
   ```
 
-- [pqblocks-hybrid-cert-validator](https://pqblocks.org/packages/hybrid-cert-validator/): Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys. Install: `pip install pqblocks-hybrid-cert-validator`. Import: `pqblocks.hybrid_cert_validator`.
+- [pqblocks-hybrid-cert-validator](https://docs.pqblocks.org/packages/hybrid-cert-validator/): Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys. Install: `pip install pqblocks-hybrid-cert-validator`. Import: `pqblocks.hybrid_cert_validator`.
 
   ```python
   from pqblocks.hybrid_cert_validator import (
@@ -123,7 +127,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
       pass  # Fail-safe rejection of invalid inputs
   ```
 
-- [pqblocks-jose](https://pqblocks.org/packages/jose/): Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens. Install: `pip install pqblocks-jose`. Import: `pqblocks_jose`.
+- [pqblocks-jose](https://docs.pqblocks.org/packages/jose/): Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens. Install: `pip install pqblocks-jose`. Import: `pqblocks_jose`.
 
   ```python
   from pqblocks_jose import Policy, generate_keypair, encode_jws, decode_jws, encrypt_jwe, decrypt_jwe
@@ -169,7 +173,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print(f"JWE decrypted matches: {decryption.plaintext == plaintext}")
   ```
 
-- [pqblocks-primitives](https://pqblocks.org/packages/primitives/): Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes). Install: `pip install pqblocks-primitives`. Import: `pqblocks_primitives`.
+- [pqblocks-primitives](https://docs.pqblocks.org/packages/primitives/): Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes). Install: `pip install pqblocks-primitives`. Import: `pqblocks_primitives`.
 
   ```python
   from pqblocks_primitives import kem_keygen, kem_encaps, kem_decaps
@@ -186,7 +190,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   assert shared_secret_sender == shared_secret_receiver
   ```
 
-- [pqblocks-qse-sdk](https://pqblocks.org/packages/qse-sdk/): Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205) Install: `pip install pqblocks-qse-sdk`. Import: `pqblocks_qse_sdk`.
+- [pqblocks-qse-sdk](https://docs.pqblocks.org/packages/qse-sdk/): Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205) Install: `pip install pqblocks-qse-sdk`. Import: `pqblocks_qse_sdk`.
 
   ```python
   from pqblocks_qse_sdk import keypair, encapsulate, decapsulate, sign, verify
@@ -205,7 +209,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
   print("Verified output:", valid)
   ```
 
-- [pqblocks-sigstore-ml-dsa](https://pqblocks.org/packages/sigstore-ml-dsa/): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore Install: `pip install pqblocks-sigstore-ml-dsa`. Import: `pqblocks_sigstore_ml_dsa`.
+- [pqblocks-sigstore-ml-dsa](https://docs.pqblocks.org/packages/sigstore-ml-dsa/): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore Install: `pip install pqblocks-sigstore-ml-dsa`. Import: `pqblocks_sigstore_ml_dsa`.
 
   ```python
   from pqblocks_sigstore_ml_dsa import (
@@ -241,7 +245,7 @@ ML-KEM, ML-DSA and SLH-DSA through maintained implementations, hybrid key establ
 
 Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI with policy-as-code and assemble compliance evidence.
 
-- [pqblocks-agility](https://pqblocks.org/packages/agility/): Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM inventories. Install: `pip install pqblocks-agility`. Import: `pqblocks_agility`.
+- [pqblocks-agility](https://docs.pqblocks.org/packages/agility/): Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM inventories. Install: `pip install pqblocks-agility`. Import: `pqblocks_agility`.
 
   ```python
   import json
@@ -259,7 +263,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(f"CARS score: {score:.1f} / 100.0 (Grade A)")
   ```
 
-- [pqblocks-binary-cbom](https://pqblocks.org/packages/binary-cbom/): Binary Deadline Cryptographic Bill of Materials (CBOM) SDK Install: `pip install pqblocks-binary-cbom`. Import: `pqblocks_binary_cbom`.
+- [pqblocks-binary-cbom](https://docs.pqblocks.org/packages/binary-cbom/): Binary Deadline Cryptographic Bill of Materials (CBOM) SDK Install: `pip install pqblocks-binary-cbom`. Import: `pqblocks_binary_cbom`.
 
   ```python
   import json
@@ -296,7 +300,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
           os.remove(tmp_bin)
   ```
 
-- [pqblocks-cbom](https://pqblocks.org/packages/cbom/): CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties. Install: `pip install pqblocks-cbom`. Import: `pqblocks_cbom`.
+- [pqblocks-cbom](https://docs.pqblocks.org/packages/cbom/): CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties. Install: `pip install pqblocks-cbom`. Import: `pqblocks_cbom`.
 
   ```python
   from pqblocks_cbom import CBOMEnricher, CBOMProfile
@@ -318,7 +322,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print("Injected properties:", [p["name"] for p in cbom["components"][0]["properties"]])
   ```
 
-- [pqblocks-cnsa-evidence](https://pqblocks.org/packages/cnsa-evidence/): CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling. Install: `pip install pqblocks-cnsa-evidence`. Import: `pqblocks_cnsa_evidence`.
+- [pqblocks-cnsa-evidence](https://docs.pqblocks.org/packages/cnsa-evidence/): CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling. Install: `pip install pqblocks-cnsa-evidence`. Import: `pqblocks_cnsa_evidence`.
 
   ```python
   import hashlib
@@ -381,7 +385,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(f"Compliance Status: {matrix.get('status', 'complete')}")
   ```
 
-- [pqblocks-cnsa2-cbom-auditor](https://pqblocks.org/packages/cnsa2-cbom-auditor/): CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards. Install: `npm install @pqblocks/cnsa2-cbom-auditor`. Import: `@pqblocks/cnsa2-cbom-auditor`.
+- [pqblocks-cnsa2-cbom-auditor](https://docs.pqblocks.org/packages/cnsa2-cbom-auditor/): CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards. Install: `npm install @pqblocks/cnsa2-cbom-auditor`. Import: `@pqblocks/cnsa2-cbom-auditor`.
 
   ```python
   import pkg from '@pqblocks/cnsa2-cbom-auditor';
@@ -401,7 +405,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   console.log('RSA-2048:', verdict.verdict, '| CBOM:', bom.bomFormat, bom.specVersion, '| Valid:', check.valid);
   ```
 
-- [pqblocks-cnsa2-pki-auditor](https://pqblocks.org/packages/cnsa2-pki-auditor/): X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output. Install: `npm install @pqblocks/cnsa2-pki-auditor`. Import: `@pqblocks/cnsa2-pki-auditor`.
+- [pqblocks-cnsa2-pki-auditor](https://docs.pqblocks.org/packages/cnsa2-pki-auditor/): X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output. Install: `npm install @pqblocks/cnsa2-pki-auditor`. Import: `@pqblocks/cnsa2-pki-auditor`.
 
   ```python
   import { auditEstate, verifyCertificate } from '@pqblocks/cnsa2-pki-auditor';
@@ -417,7 +421,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   console.log('Errors:', result.summary.errors);
   ```
 
-- [pqblocks-crypto-deprecation](https://pqblocks.org/packages/crypto-deprecation/): Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. Install: `pip install pqblocks-crypto-deprecation`. Import: `pqblocks_crypto_deprecation`.
+- [pqblocks-crypto-deprecation](https://docs.pqblocks.org/packages/crypto-deprecation/): Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. Install: `pip install pqblocks-crypto-deprecation`. Import: `pqblocks_crypto_deprecation`.
 
   ```python
   from pqblocks_crypto_deprecation import check_algorithm
@@ -430,7 +434,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(f"{future.algorithm} @ {future.date}: {future.status} ({future.source_citation})")
   ```
 
-- [pqblocks-jwe-audit](https://pqblocks.org/packages/jwe-audit/): High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC standards. Install: `pip install pqblocks-jwe-audit`. Import: `pqblocks_jwe_audit`.
+- [pqblocks-jwe-audit](https://docs.pqblocks.org/packages/jwe-audit/): High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC standards. Install: `pip install pqblocks-jwe-audit`. Import: `pqblocks_jwe_audit`.
 
   ```python
   from pqblocks_jwe_audit import audit_jwe, ComplianceStandard
@@ -446,7 +450,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   # Flagged Algorithms: ['RSA-OAEP-256']
   ```
 
-- [pqblocks-lint](https://pqblocks.org/packages/lint/): Static analysis for Python source that finds classical and post-quantum cryptographic primitives with a source-to-sink taint pass and reports them as a CycloneDX 1.6 CBOM or a SARIF 2.1.0 log. Install: `pip install pqblocks-lint`. Import: `pqblocks_lint`.
+- [pqblocks-lint](https://docs.pqblocks.org/packages/lint/): Static analysis for Python source that finds classical and post-quantum cryptographic primitives with a source-to-sink taint pass and reports them as a CycloneDX 1.6 CBOM or a SARIF 2.1.0 log. Install: `pip install pqblocks-lint`. Import: `pqblocks_lint`.
 
   ```python
   import pathlib, tempfile
@@ -461,7 +465,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(code)   # 1: quantum-vulnerable cryptography found (RSA-2048)
   ```
 
-- [pqblocks-policy](https://pqblocks.org/packages/policy/): Policy-as-code engine for post-quantum cryptography compliance and CBOM verification. Install: `pip install pqblocks-policy`. Import: `pqblocks_policy`.
+- [pqblocks-policy](https://docs.pqblocks.org/packages/policy/): Policy-as-code engine for post-quantum cryptography compliance and CBOM verification. Install: `pip install pqblocks-policy`. Import: `pqblocks_policy`.
 
   ```python
   from pqblocks_policy import PolicyEngine, cnsa20_default, Asset, UsageClass
@@ -478,7 +482,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   print(f"Verdict: {report.verdict.value} | Assets: {report.asset_count} | Violations: {report.violation_count}")
   ```
 
-- [pqblocks-pqc-compat-registry](https://pqblocks.org/packages/pqc-compat-registry/): A machine-readable registry of NIST post-quantum algorithm identifiers (FIPS 203/204/205 OIDs) for compliance tooling. Install: `npm install @pqblocks/pqc-compat-registry`. Import: `@pqblocks/pqc-compat-registry`.
+- [pqblocks-pqc-compat-registry](https://docs.pqblocks.org/packages/pqc-compat-registry/): A machine-readable registry of NIST post-quantum algorithm identifiers (FIPS 203/204/205 OIDs) for compliance tooling. Install: `npm install @pqblocks/pqc-compat-registry`. Import: `@pqblocks/pqc-compat-registry`.
 
   ```python
   import { algorithms, parse_oid, validate_oid, get_oid_by_algorithm,
@@ -506,7 +510,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
   console.log(ALL_ALGORITHMS.length);                              // 18
   ```
 
-- [pqblocks-scan](https://pqblocks.org/packages/scan/): Cryptography inventory scanner: finds classical and post-quantum algorithms in source code or a TLS endpoint and writes a CycloneDX 1.6 CBOM, a SARIF 2.1.0 report and a readiness grade. Install: `pip install pqblocks-scan`. Import: `pqblocks_scan`.
+- [pqblocks-scan](https://docs.pqblocks.org/packages/scan/): Cryptography inventory scanner: finds classical and post-quantum algorithms in source code or a TLS endpoint and writes a CycloneDX 1.6 CBOM, a SARIF 2.1.0 report and a readiness grade. Install: `pip install pqblocks-scan`. Import: `pqblocks_scan`.
 
   ```python
   from pqblocks_scan.discovery import Discovery
@@ -527,7 +531,7 @@ Find cryptography in code and on the wire, emit CBOMs, score readiness, gate CI 
 
 Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quantum keys, ciphertexts and signatures through real protocols.
 
-- [pqblocks-csr-pop](https://pqblocks.org/packages/csr-pop/): ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP). Install: `pip install pqblocks-csr-pop`. Import: `pqblocks_csr_pop`.
+- [pqblocks-csr-pop](https://docs.pqblocks.org/packages/csr-pop/): ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP). Install: `pip install pqblocks-csr-pop`. Import: `pqblocks_csr_pop`.
 
   ```python
   import datetime
@@ -566,7 +570,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
   print(f"CSR verified successfully: {len(csr_der)} bytes DER")
   ```
 
-- [pqblocks-jwe](https://pqblocks.org/packages/jwe/): Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style tokens; it performs no encryption itself. Install: `pip install pqblocks-jwe`. Import: `pqblocks_jwe`.
+- [pqblocks-jwe](https://docs.pqblocks.org/packages/jwe/): Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style tokens; it performs no encryption itself. Install: `pip install pqblocks-jwe`. Import: `pqblocks_jwe`.
 
   ```python
   from pqblocks_jwe import ALG_HYBRID, ENC_A256GCM, parse_jwe, serialize_jwe
@@ -581,7 +585,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
   print(len(token), parsed["aad"], len(parsed["kem_ct"]))   # 1697 b'settlement-v1' 1120
   ```
 
-- [pqblocks-openpgp](https://pqblocks.org/packages/openpgp/): Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205 Install: `pip install pqblocks-openpgp`. Import: `pqblocks_openpgp`.
+- [pqblocks-openpgp](https://docs.pqblocks.org/packages/openpgp/): Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205 Install: `pip install pqblocks-openpgp`. Import: `pqblocks_openpgp`.
 
   ```python
   from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -624,7 +628,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
   print(f"pqblocks-openpgp OK: pkesk={len(pkesk)}B sig={len(sig)}B components={len(cbom['components'])}")
   ```
 
-- [pqblocks-tls](https://pqblocks.org/packages/tls/): Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768). Install: `pip install pqblocks-tls`. Import: `pqblocks_tls`.
+- [pqblocks-tls](https://docs.pqblocks.org/packages/tls/): Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768). Install: `pip install pqblocks-tls`. Import: `pqblocks_tls`.
 
   ```python
   from pqblocks_tls import fuzz_tls_handshake, FuzzResults
@@ -642,7 +646,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
   assert results.all_passed()
   ```
 
-- [pqblocks-tls-interop](https://pqblocks.org/packages/tls-interop/): TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator. Install: `pip install pqblocks-tls-interop`. Import: `pqblocks_tls_interop`.
+- [pqblocks-tls-interop](https://docs.pqblocks.org/packages/tls-interop/): TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator. Install: `pip install pqblocks-tls-interop`. Import: `pqblocks_tls_interop`.
 
   ```python
   from pqblocks_tls_interop import derive_shared_secret_10024, derive_key_material_rfc9954
@@ -670,7 +674,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
       print(f"Warning: Endpoint downgraded to classical ({result.error_reason})")
   ```
 
-- [pqblocks-wire](https://pqblocks.org/packages/wire/): Length-prefixed container format (PQCWF1) for ML-KEM ciphertexts and ML-DSA / SLH-DSA signatures, with thin wrappers over liboqs-python and pyca/cryptography; it implements no primitive itself. Install: `pip install pqblocks-wire`. Import: `pqblocks_wire`.
+- [pqblocks-wire](https://docs.pqblocks.org/packages/wire/): Length-prefixed container format (PQCWF1) for ML-KEM ciphertexts and ML-DSA / SLH-DSA signatures, with thin wrappers over liboqs-python and pyca/cryptography; it implements no primitive itself. Install: `pip install pqblocks-wire`. Import: `pqblocks_wire`.
 
   ```python
   from pqblocks_wire import (generate_mlkem_keypair, encapsulate_mlkem, decapsulate_mlkem,
@@ -689,7 +693,7 @@ Wire formats, JOSE, X.509/CSR and TLS hybrid groups that carry larger post-quant
 
 Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an implementation and a migration are correct.
 
-- [pqblocks-acvp](https://pqblocks.org/packages/acvp/): Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Install: `pip install pqblocks-acvp`. Import: `pqblocks_acvp`.
+- [pqblocks-acvp](https://docs.pqblocks.org/packages/acvp/): Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). Install: `pip install pqblocks-acvp`. Import: `pqblocks_acvp`.
 
   ```python
   from pqblocks_acvp.runner import build_golden_session
@@ -703,7 +707,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   print(f"Executed {rep.total_attempted} cases: {rep.passed} passed (denominator verified: {rep.denominator_verified})")
   ```
 
-- [pqblocks-aq-cbom-ccf](https://pqblocks.org/packages/aq-cbom-ccf/): Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement Install: `npm install @pqblocks/aq-cbom-ccf`. Import: `@pqblocks/aq-cbom-ccf`.
+- [pqblocks-aq-cbom-ccf](https://docs.pqblocks.org/packages/aq-cbom-ccf/): Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement Install: `npm install @pqblocks/aq-cbom-ccf`. Import: `@pqblocks/aq-cbom-ccf`.
 
   ```python
   import { validateCcbom } from '@pqblocks/aq-cbom-ccf';
@@ -738,7 +742,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   }
   ```
 
-- [pqblocks-browser-pqc-verifier](https://pqblocks.org/packages/browser-pqc-verifier/): Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum. Install: `npm install @pqblocks/browser-pqc-verifier`. Import: `@pqblocks/browser-pqc-verifier`.
+- [pqblocks-browser-pqc-verifier](https://docs.pqblocks.org/packages/browser-pqc-verifier/): Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum. Install: `npm install @pqblocks/browser-pqc-verifier`. Import: `@pqblocks/browser-pqc-verifier`.
 
   ```python
   import {
@@ -809,7 +813,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   }
   ```
 
-- [pqblocks-cbom-ccf](https://pqblocks.org/packages/cbom-ccf/): CycloneDX CBOM CCF conformance validator Install: `pip install pqblocks-cbom-ccf`. Import: `pqblocks_cbom_ccf`.
+- [pqblocks-cbom-ccf](https://docs.pqblocks.org/packages/cbom-ccf/): CycloneDX CBOM CCF conformance validator Install: `pip install pqblocks-cbom-ccf`. Import: `pqblocks_cbom_ccf`.
 
   ```python
   from pqblocks_cbom_ccf import validate_bom
@@ -833,7 +837,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   print(result["conformanceClaim"])
   ```
 
-- [pqblocks-fips-check](https://pqblocks.org/packages/fips-check/): FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM reporting. Install: `pip install pqblocks-fips-check`. Import: `pqblocks_fips_check`.
+- [pqblocks-fips-check](https://docs.pqblocks.org/packages/fips-check/): FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM reporting. Install: `pip install pqblocks-fips-check`. Import: `pqblocks_fips_check`.
 
   ```python
   from pqblocks_fips_check import (
@@ -866,7 +870,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
   assert "ML-KEM-768" in cbom_json and "ML-DSA-65" in cbom_json
   ```
 
-- [pqblocks-pqc-acvp-runner](https://pqblocks.org/packages/pqc-acvp-runner/): NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js. Install: `npm install @pqblocks/pqc-acvp-runner`. Import: `@pqblocks/pqc-acvp-runner`.
+- [pqblocks-pqc-acvp-runner](https://docs.pqblocks.org/packages/pqc-acvp-runner/): NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js. Install: `npm install @pqblocks/pqc-acvp-runner`. Import: `@pqblocks/pqc-acvp-runner`.
 
   ```python
   import {
@@ -889,7 +893,7 @@ Official NIST ACVP vectors and strict FIPS 203/204 boundary checks that prove an
 
 Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept separate from security: no cryptographic claims.
 
-- [pqblocks-anneal-sa](https://pqblocks.org/packages/anneal-sa/): Simulated Annealing heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-sa`. Import: `pqblocks_anneal_sa`.
+- [pqblocks-anneal-sa](https://docs.pqblocks.org/packages/anneal-sa/): Simulated Annealing heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-sa`. Import: `pqblocks_anneal_sa`.
 
   ```python
   import numpy as np
@@ -913,7 +917,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(f"Sample: {result['samples'][best_idx].tolist()}")
   ```
 
-- [pqblocks-anneal-schedule](https://pqblocks.org/packages/anneal-schedule/): Quantum-inspired instance-adaptive simulated annealing with statistics-driven schedule generation for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-schedule`. Import: `pqblocks_anneal_schedule`.
+- [pqblocks-anneal-schedule](https://docs.pqblocks.org/packages/anneal-schedule/): Quantum-inspired instance-adaptive simulated annealing with statistics-driven schedule generation for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-schedule`. Import: `pqblocks_anneal_schedule`.
 
   ```python
   import numpy as np
@@ -943,7 +947,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print("Best Config:", result.best_config)
   ```
 
-- [pqblocks-anneal-sqa](https://pqblocks.org/packages/anneal-sqa/): Simulated Quantum Annealing (Path-Integral Monte Carlo via Suzuki-Trotter decomposition) heuristic solver for Ising and QUBO optimization. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-sqa`. Import: `pqblocks_anneal_sqa`.
+- [pqblocks-anneal-sqa](https://docs.pqblocks.org/packages/anneal-sqa/): Simulated Quantum Annealing (Path-Integral Monte Carlo via Suzuki-Trotter decomposition) heuristic solver for Ising and QUBO optimization. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-anneal-sqa`. Import: `pqblocks_anneal_sqa`.
 
   ```python
   from pqblocks_anneal_sqa import SimulatedQuantumAnnealingSampler
@@ -967,7 +971,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(f"Best Energy: {energies[0]:.6f}")
   ```
 
-- [pqblocks-bifurcation](https://pqblocks.org/packages/bifurcation/): Simulated Bifurcation (ballistic and discrete) heuristic solver for Ising and QUBO problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-bifurcation`. Import: `pqblocks_bifurcation`.
+- [pqblocks-bifurcation](https://docs.pqblocks.org/packages/bifurcation/): Simulated Bifurcation (ballistic and discrete) heuristic solver for Ising and QUBO problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-bifurcation`. Import: `pqblocks_bifurcation`.
 
   ```python
   import numpy as np
@@ -980,7 +984,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(spins, energy)                        # [1 1] -1.0
   ```
 
-- [pqblocks-digital-anneal](https://pqblocks.org/packages/digital-anneal/): Digital Annealer-style parallel-trial heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-digital-anneal`. Import: `pqblocks_digital_anneal`.
+- [pqblocks-digital-anneal](https://docs.pqblocks.org/packages/digital-anneal/): Digital Annealer-style parallel-trial heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-digital-anneal`. Import: `pqblocks_digital_anneal`.
 
   ```python
   import numpy as np
@@ -1004,7 +1008,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print("Spin State:", best["sample"].tolist())
   ```
 
-- [pqblocks-population-anneal](https://pqblocks.org/packages/population-anneal/): Population Annealing Monte Carlo heuristic solver for Ising models and QUBO combinatorial optimization. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-population-anneal`. Import: `pqblocks_population_anneal`.
+- [pqblocks-population-anneal](https://docs.pqblocks.org/packages/population-anneal/): Population Annealing Monte Carlo heuristic solver for Ising models and QUBO combinatorial optimization. Quantum-inspired classical optimization, not cryptography. Install: `pip install pqblocks-population-anneal`. Import: `pqblocks_population_anneal`.
 
   ```python
   import numpy as np
@@ -1028,7 +1032,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(f"Estimated Free Energy: {free_energy:.6f}")
   ```
 
-- [pqblocks-qiea](https://pqblocks.org/packages/qiea/): Quantum-Inspired Evolutionary Algorithm (QIEA) with Q-bit representations and quantum rotation gates for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not… Install: `pip install pqblocks-qiea`. Import: `pqblocks_qiea`.
+- [pqblocks-qiea](https://docs.pqblocks.org/packages/qiea/): Quantum-Inspired Evolutionary Algorithm (QIEA) with Q-bit representations and quantum rotation gates for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not… Install: `pip install pqblocks-qiea`. Import: `pqblocks_qiea`.
 
   ```python
   import numpy as np
@@ -1054,7 +1058,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(f"Best Energy: {best_energy:.6f}")
   ```
 
-- [pqblocks-qubo](https://pqblocks.org/packages/qubo/): Unified mathematical representation and converter library for Quadratic Unconstrained Binary Optimization (QUBO) and Ising formulations. Install: `pip install pqblocks-qubo`. Import: `pqblocks_qubo`.
+- [pqblocks-qubo](https://docs.pqblocks.org/packages/qubo/): Unified mathematical representation and converter library for Quadratic Unconstrained Binary Optimization (QUBO) and Ising formulations. Install: `pip install pqblocks-qubo`. Import: `pqblocks_qubo`.
 
   ```python
   import networkx as nx
@@ -1072,7 +1076,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(f"QUBO Energy: {bqm_qubo.energy(sample)}")
   ```
 
-- [pqblocks-qubo-bench](https://pqblocks.org/packages/qubo-bench/): Benchmarking harness and standard instance loaders for quantum-inspired optimization algorithms against classical baselines. Install: `pip install pqblocks-qubo-bench`. Import: `pqblocks_qubo_bench`.
+- [pqblocks-qubo-bench](https://docs.pqblocks.org/packages/qubo-bench/): Benchmarking harness and standard instance loaders for quantum-inspired optimization algorithms against classical baselines. Install: `pip install pqblocks-qubo-bench`. Import: `pqblocks_qubo_bench`.
 
   ```python
   from pqblocks_qubo_bench.tts_engine import calculate_tts
@@ -1085,7 +1089,7 @@ Classical solvers modelled on quantum dynamics for Ising and QUBO problems. Kept
   print(f"Calculated TTS (99% target): {tts:.4f}s")
   ```
 
-- [pqblocks-sparse-bifurcation](https://pqblocks.org/packages/sparse-bifurcation/): Sparse Discrete Simulated Bifurcation (dSB) heuristic solver for large-scale Ising and QUBO combinatorial optimization. Install: `pip install pqblocks-sparse-bifurcation`. Import: `pqblocks_sparse_bifurcation`.
+- [pqblocks-sparse-bifurcation](https://docs.pqblocks.org/packages/sparse-bifurcation/): Sparse Discrete Simulated Bifurcation (dSB) heuristic solver for large-scale Ising and QUBO combinatorial optimization. Install: `pip install pqblocks-sparse-bifurcation`. Import: `pqblocks_sparse_bifurcation`.
 
   ```python
   import numpy as np

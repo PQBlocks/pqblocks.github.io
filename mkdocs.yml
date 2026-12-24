@@ -1,11 +1,12 @@
-site_name: PQBlocks
-site_url: https://pqblocks.org/
+site_name: PQBlocks Docs
+site_url: https://docs.pqblocks.org/
 site_description: >-
-  PQBlocks is an open engineering organisation for the post-quantum era: verified building blocks for
-  post-quantum cryptography, migration, interoperability, conformance and quantum-inspired optimisation.
+  Package guides, recipes, release versions and verification reports for PQBlocks
+  post-quantum cryptography, migration and quantum-inspired optimisation tools.
 site_author: PQBlocks
 copyright: >-
   Copyright &copy; 2026 PQBlocks · Code under Apache-2.0 ·
+  <a href="https://pqblocks.org/">pqblocks.org</a> ·
   <a href="https://github.com/PQBlocks">github.com/PQBlocks</a>
 repo_url: https://github.com/PQBlocks
 repo_name: PQBlocks
@@ -144,9 +145,13 @@ markdown_extensions:
 exclude_docs: |
   includes/
 
+validation:
+  links:
+    anchors: warn
+
 nav:
-  - Home: index.md
-  - Transition map: transition-map.md
+  - Documentation: index.md
+  - Transition map: https://pqblocks.org/transition-map/
   - Packages:
     - packages/index.md
     - Which package do I need?: choose.md
@@ -228,5 +233,6 @@ nav:
     - FAQ: faq.md
     - Glossary: glossary.md
     - Releases: releases.md
-  - About: about.md
-  - Find us: find-us.md
+  - About: https://pqblocks.org/about/
+  - Find us: https://pqblocks.org/find-us/
+  - PQBlocks.org: https://pqblocks.org/

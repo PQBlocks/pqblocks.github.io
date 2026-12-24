@@ -27,7 +27,7 @@ description: "Pick the job you need to do and get the right post-quantum package
 - [Move post-quantum keys and signatures through my own wire format](#move-post-quantum-keys-and-signatures-through-my-own-wire-format)
 - [Verify software signatures made with ML-DSA (Sigstore)](#verify-software-signatures-made-with-ml-dsa-sigstore)
 - [Prove an implementation matches the NIST test vectors](#prove-an-implementation-matches-the-nist-test-vectors)
-- [Assemble compliance evidence for CNSA 2.0](#assemble-compliance-evidence-for-cnsa-2-0)
+- [Assemble compliance evidence for CNSA 2.0](#assemble-compliance-evidence-for-cnsa-20)
 - [Solve Ising or QUBO optimisation problems (not cryptography)](#solve-ising-or-qubo-optimisation-problems-not-cryptography)
 
 ## Add ML-KEM, ML-DSA or SLH-DSA to my application
