@@ -88,7 +88,7 @@ The quickstart result covers the example shown above. Check the linked repositor
 |---|---|---|
 | Release | 0.2.0 on PyPI | [open](https://pypi.org/project/pqblocks-tls/0.2.0/) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/LICENSE) |
-| Quickstart run | Elapsed: 7064 ms, on 2026-12-24 | [open](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/README.md) |
+| Quickstart run | Elapsed: 7064 ms, on 2026-12-25 | [open](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/SECURITY_NOTES.md) |
