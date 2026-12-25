@@ -1,63 +1,124 @@
 ---
-title: "Post-quantum cryptography and optimization"
-description: "Find post-quantum cryptography libraries, check migration readiness and try quantum-inspired optimization with PQBlocks package guides and recipes."
+title: "Post-quantum cryptography and QUBO examples"
+description: "Run ML-KEM in Python, scan code for cryptography or model Max-Cut as a QUBO. Find PQBlocks packages, integration recipes and reproducible verification reports."
 hide:
   - navigation
   - toc
 ---
 
+<div class="pqb-home" markdown>
+
+<div class="pqb-hero" markdown>
+<div class="pqb-hero__text" markdown>
+
 # PQBlocks documentation
 
-<p class="pqb-lead">Explore post-quantum cryptography and quantum-inspired optimization with package guides, examples and verification reports.</p>
+Use post-quantum cryptography in an application, inventory the algorithms in your code or try quantum-inspired optimization on a CPU.
 
-<div class="grid cards" markdown>
+[Choose a package :material-arrow-right:](choose.md){ .md-button .md-button--primary }
+[Browse recipes](recipes/index.md)
 
--   :material-compass-outline:{ .lg .middle } __[Choose a package](choose.md)__
+</div>
+<div class="pqb-example" markdown>
 
-    ---
+## Try it in Python 3.11+ { #python-examples }
 
-    Find a library for your task or run [`pqblocks-scan`](packages/scan.md) locally to check your code for RSA and elliptic-curve cryptography.
+=== "ML-KEM"
 
--   :material-code-tags:{ .lg .middle } __[Follow a recipe](recipes/index.md)__
+    Establish a shared secret with ML-KEM-768. This example requires [liboqs](packages/primitives.md#install).
 
-    ---
+    ```bash
+    pip install pqblocks-primitives
+    ```
 
-    [Encrypt a file](recipes/encrypt-files.md), [verify a certificate chain](recipes/browser-verification.md) or [solve Max-Cut in Python](recipes/qubo-maxcut.md).
+    ```python
+    import pqblocks_primitives as pq
 
--   :material-shield-check-outline:{ .lg .middle } __[Review security and verification](security/index.md)__
+    pk, sk = pq.kem_keygen("768")
+    ct, sent = pq.kem_encaps(pk, "768")
+    received = pq.kem_decaps(sk, ct, "768")
+    print(sent == received, len(received))
+    ```
 
-    ---
+    Expect `True 32`. Both sides derived the same 32-byte secret. [Add X25519](recipes/hybrid-kem.md)
 
-    Learn how to [reproduce a verification report](security/verification-reports.md) and review the [security limits](security/security-notes.md) before deployment.
+=== "Source scan"
 
--   :material-package-variant-closed:{ .lg .middle } __[Browse the package catalog](packages/index.md)__
+    Look for an algorithm in a Python snippet without executing the snippet.
 
-    ---
+    ```bash
+    pip install pqblocks-scan
+    ```
 
-    Compare libraries and [SDKs](packages/sdks.md), then check [release versions and changelogs](releases.md).
+    ```python
+    from pqblocks_scan.discovery import Discovery
 
--   :material-robot-outline:{ .lg .middle } __[Set up an AI assistant](ai/index.md)__
+    src = "from pqcrypto.kem import ml_kem_768"
+    scan = Discovery().discover_source(src, "demo.py")
+    for asset in scan.assets:
+        print(asset.algorithm, asset.line_number)
+    ```
 
-    ---
+    Expect `ML-KEM-768 1`. Try prefixing the import with `#`. Even comments can match. [Review scan limits](packages/scan.md)
 
-    Connect the [MCP server](ai/mcp.md) or give an assistant the [catalog and quickstarts](llms-full.txt).
+=== "Max-Cut"
 
--   :material-book-open-variant:{ .lg .middle } __[Look up a term](glossary.md)__
+    Score an alternating partition of a four-node cycle using a QUBO model.
 
-    ---
+    ```bash
+    pip install pqblocks-qubo
+    ```
 
-    Find definitions, read the [FAQ](faq.md) or check the sources for [migration deadlines](answers/index.md).
+    ```python
+    import networkx as nx
+    from pqblocks_qubo import load_maxcut, to_qubo
 
+    graph = nx.cycle_graph(4)
+    model = to_qubo(load_maxcut(graph))
+    print(model.energy({0: 0, 1: 1, 2: 0, 3: 1}))
+    ```
+
+    Expect `-2.0` for the model energy. All four edges cross the cut. [Compare a solver with brute force](recipes/qubo-maxcut.md)
+
+</div>
+</div>
+
+<div class="pqb-paths" markdown>
+<div markdown>
+
+## :material-key-outline: Integrate cryptography
+
+[Encrypt a file](recipes/encrypt-files.md), [sign a token in Python](recipes/jwt-ml-dsa.md) or [verify a certificate chain in JavaScript](recipes/browser-verification.md). Compare [SDKs](packages/sdks.md) by runtime and native dependencies.
+
+</div>
+<div markdown>
+
+## :material-radar: Plan a migration
+
+[Find RSA and ECC in source](recipes/crypto-audit.md) and build a cryptographic bill of materials. Review matches and resolve scan errors before [applying a policy in CI](packages/policy.md). A scan can miss algorithms chosen at runtime.
+
+</div>
+<div markdown>
+
+## :material-flask-outline: Reproduce a result
+
+Pick a [release](releases.md), follow the [verification procedure](security/verification-reports.md#reproduce-it-yourself) and compare your output with the package report. Project tests do not establish certification. Check [security limits](security/security-notes.md) before deployment.
+
+</div>
 </div>
 
 ## Packages by area
 
 --8<-- "includes/areas-table.md"
 
-[Download the catalog as JSON](catalog.json) · [Read the text index](llms.txt)
+[Full catalog](packages/index.md) · [Download JSON](catalog.json) · [Text index](llms.txt) · [Quickstarts for AI assistants](llms-full.txt) · [MCP server](ai/mcp.md)
 
 ## Explore PQBlocks
 
-Look up [cryptographic algorithms](https://pqblocks.org/algorithms/), browse [quantum software](https://pqblocks.org/quantum-software/) or follow the [post-quantum transition map](https://pqblocks.org/transition-map/).
+- **Algorithm guides.** Use the [algorithm reference](https://pqblocks.org/algorithms/) to look up [ML-KEM](https://pqblocks.org/algorithms/ml-kem/) for key establishment or compare [ML-DSA](https://pqblocks.org/algorithms/ml-dsa/) and [SLH-DSA](https://pqblocks.org/algorithms/slh-dsa/) for signatures.
+- **Migration timelines.** Follow the [transition map](https://pqblocks.org/transition-map/) and check [deadlines and primary sources](answers/index.md) for the policy that applies to your system.
+- **Optimization research.** Explore [quantum software](https://pqblocks.org/quantum-software/) and [benchmark QUBO and Ising solvers](packages/qubo-bench.md) against classical baselines.
 
-[PQBlocks](https://pqblocks.org/) · The Open Quantum Technology Ecosystem
+[Glossary](glossary.md) · [FAQ](faq.md) · [Security and verification](security/index.md) · [AI assistant setup](ai/index.md)
+
+</div>

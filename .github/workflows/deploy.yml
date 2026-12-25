@@ -92,8 +92,13 @@ jobs:
 
       - name: Refresh the download count (public PyPI and npm statistics, no keys)
         if: github.event_name != 'push'
+        id: downloads
         continue-on-error: true      # a statistics outage must never block publishing; the last count stays
         run: python3 scripts/update_downloads.py
+
+      - name: Report an unavailable statistics refresh
+        if: steps.downloads.outcome == 'failure'
+        run: echo "::warning::Could not refresh registry statistics. Check the last published download date."
 
       - name: Public-text gate
         run: python3 scripts/leak_check.py docs data mkdocs.yml README.md overrides figures

@@ -156,7 +156,7 @@ def topics():
     if token:
         env["GH_TOKEN"] = token
     try:
-        res = subprocess.run(["gh", "repo", "list", ORG, "--limit", "200", "--json", "name,repositoryTopics"],
+        res = subprocess.run(["gh", "repo", "list", ORG, "--topic", "pqblocks", "--no-archived", "--limit", "300", "--json", "name,repositoryTopics"],
                              capture_output=True, text=True, env=env)
         if res.returncode == 0 and res.stdout.strip():
             return {r["name"]: [t["name"] for t in (r.get("repositoryTopics") or [])] for r in json.loads(res.stdout)}

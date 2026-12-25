@@ -5,7 +5,7 @@ How the number stays real and never drops
 - PyPI's API only reaches back about 180 days, so a ledger (data/downloads.json) keeps one number per registry
   per day. Each run adds the days it can see; a stored day is never lowered, so days that later fall out of
   PyPI's window stay counted. The total is the sum of the ledger.
-- The count is "with mirrors" for PyPI, as in the figure the owner verified; the page says only "downloads".
+- PyPI includes mirrors. Counts represent downloads, not unique installations.
 - Only complete UTC days are counted (today is still partial).
 - Safety: the run aborts and writes nothing if any request fails, if a registry returns no data, or if the
   total would go down. A package with no statistics yet (HTTP 404) counts as zero.
@@ -42,6 +42,7 @@ def get(url):
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404:
+                print(f"::warning::No download data for {url} (HTTP 404)")
                 return None
             if e.code not in (429, 500, 502, 503, 504) or attempt == 3:
                 raise
@@ -51,8 +52,12 @@ def get(url):
 def packages():
     cat = json.loads((ROOT / "data" / "catalog.json").read_text())
     pkgs = cat["packages"] if isinstance(cat, dict) else cat
-    pypi = [p["package"] for p in pkgs if p.get("on_pypi")]
-    npm = [p.get("import_npm", p["package"]) for p in pkgs if not p.get("on_pypi") and p.get("on_npm")]
+    return registry_names(pkgs)
+
+
+def registry_names(pkgs):
+    pypi = sorted({p["package"] for p in pkgs if p.get("on_pypi")})
+    npm = sorted({p.get("import_npm") or p["package"] for p in pkgs if p.get("on_npm")})
     return pypi, npm
 
 
@@ -115,6 +120,8 @@ def update(ledger, fresh, last_day):
 
 
 def selftest():
+    dual = {"package": "pqblocks-example", "import_npm": "@pqblocks/example", "on_pypi": True, "on_npm": True}
+    assert registry_names([dual, dual, {"held": "missing topic"}]) == (["pqblocks-example"], ["@pqblocks/example"])
     # a stored day is never lowered, later days are added, partial days are ignored
     assert merge({"2026-01-01": 10}, {"2026-01-01": 4, "2026-01-02": 7, "2026-01-03": 9}, "2026-01-02") == \
         {"2026-01-01": 10, "2026-01-02": 7}
@@ -148,7 +155,7 @@ def main():
     through = max(max(new["pypi"]), max(new["npm"]))
     LEDGER.write_text(json.dumps(new, indent=0, sort_keys=True) + "\n")
     BLOCK.write_text(render(count, through))
-    PUBLIC.write_text(json.dumps({"total": count, "through": through, "note": "downloads on PyPI and npm, per day",
+    PUBLIC.write_text(json.dumps({"total": count, "through": through, "note": "Daily PyPI downloads including mirrors and npm downloads. Each registry retains its highest observed daily count. Recent days may be revised.",
                                   "pypi": new["pypi"], "npm": new["npm"]}, indent=0, sort_keys=True) + "\n")
     print(f"total {count:,} through {through} ({len(pypi_names)} PyPI + {len(npm_names)} npm packages)")
 

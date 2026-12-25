@@ -30,6 +30,15 @@ flowchart LR
 | `docs/recipes/code/*.py` | Recipe programs, included verbatim in the recipe pages | Yes, then run `check_recipes.py` |
 | `docs/index.md`, `docs/packages/sdks.md`, `docs/security/`, `docs/ai/` | Hand-written guides and landing pages | Yes |
 
+## Add a package
+
+1. Use a public, active repository in PQBlocks. Set the GitHub topic `pqblocks` and one area topic from `pq-crypto`, `pq-migration`, `pq-interop`, `pq-conformance` or `quantum-inspired`.
+2. Put `pyproject.toml` or `package.json` at the root with the distribution name, version and repository URL. Use the existing `pqblocks-…` Python or `@pqblocks/…` npm naming convention. Keep the first fenced Python or JavaScript example in the README runnable from a clean checkout. The verifier prefers Python if both are present.
+3. Publish the distribution to its registry. Discovery starts from GitHub topics, so a registry upload alone cannot add a page.
+4. Wait for the six-hourly **Publish site** job or run it manually from Actions. Look for held packages in the run log if a quickstart, area check or public-text check fails. Verify the package in [catalog.json](https://docs.pqblocks.org/catalog.json) and open its generated page.
+
+Pushes here rebuild the committed catalog. Scheduled runs, manual runs and `package-released` repository dispatches rediscover packages and refresh downloads. The main website imports shared counts in its own build. Editorial directory entries and separate index repositories have their own review process.
+
 ## Work on it locally
 
 ```bash
