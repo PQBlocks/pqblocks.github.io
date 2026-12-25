@@ -13,15 +13,59 @@ hide:
 
 # PQBlocks documentation
 
-Use post-quantum cryptography in an application, inventory the algorithms in your code or try quantum-inspired optimization on a CPU.
+Use PQBlocks libraries to exchange keys, find cryptography in your code or solve an optimization problem on a CPU. These guides show what to install, what to expect and how to check the result.
 
-[Choose a package :material-arrow-right:](choose.md){ .md-button .md-button--primary }
-[Browse recipes](recipes/index.md)
+[Find a package :material-arrow-down:](#packages-by-area){ .md-button .md-button--primary }
+[Python examples](#python-examples)
+
+</div>
+
+<div class="pqb-exchange">
+<div class="exchange-title">
+<strong>How ML-KEM shares a secret</strong>
+<select aria-label="ML-KEM parameter set" disabled>
+<option data-key="800" data-ct="768">ML-KEM-512</option>
+<option data-key="1184" data-ct="1088" selected>ML-KEM-768</option>
+<option data-key="1568" data-ct="1568">ML-KEM-1024</option>
+</select>
+</div>
+<div class="exchange-plot" aria-live="polite">
+<div class="exchange-peers"><b>Recipient</b><b>Sender</b></div>
+<div class="exchange-leg">Public key <b>1,184 bytes</b><i aria-hidden="true"></i></div>
+<div class="exchange-leg exchange-return">Ciphertext <b>1,088 bytes</b><i aria-hidden="true"></i></div>
+<div class="exchange-peers"><span>Derives 32 bytes</span><span>Derives 32 bytes</span></div>
+<div class="exchange-sum"><strong>2,272 bytes</strong> exchanged before framing</div>
+</div>
+<p>The secret stays local. The recipient uses a private key to recover the same 32 bytes that the sender derived.</p>
+<a href="https://pqblocks.org/algorithms/ml-kem/">See the FIPS 203 sizes and TLS example</a>
+</div>
+</div>
+
+## Find a package by task { #packages-by-area }
+
+--8<-- "includes/home-finder.md"
+
+[Choose by use case](choose.md) · [Full catalog](packages/index.md) · [Compare SDKs](packages/sdks.md) · [Download JSON](catalog.json)
+
+## Run an example in Python { #python-examples }
+
+<div class="pqb-workbench" markdown>
+<div markdown>
+
+### What should I see?
+
+Use Python 3.11 or newer in a virtual environment. Run the install command in a terminal, then run the Python block locally.
+
+- **ML-KEM** checks that two parties derived identical secrets. Install [liboqs](packages/primitives.md#install) first.
+- **Source scan** identifies a cryptographic import and reports its line number. Review each match in context.
+- **Max-Cut** splits four nodes into two groups. The goal is to put as many connected pairs as possible in different groups.
+
+[See all Python and JavaScript recipes](recipes/index.md)
 
 </div>
 <div class="pqb-example" markdown>
 
-## Try it in Python 3.11+ { #python-examples }
+### Install and run
 
 === "ML-KEM"
 
@@ -70,48 +114,71 @@ Use post-quantum cryptography in an application, inventory the algorithms in you
     ```
 
     ```python
-    import networkx as nx
     from pqblocks_qubo import load_maxcut, to_qubo
 
-    graph = nx.cycle_graph(4)
-    model = to_qubo(load_maxcut(graph))
+    edges = [(0, 1), (1, 2), (2, 3), (3, 0)]
+    model = to_qubo(load_maxcut(edges))
     print(model.energy({0: 0, 1: 1, 2: 0, 3: 1}))
     ```
 
-    Expect `-2.0` for the model energy. All four edges cross the cut. [Compare a solver with brute force](recipes/qubo-maxcut.md)
+    Expect `-4.0`. Each edge that crosses the cut contributes −1 to this model’s energy. [Compare a solver with brute force](recipes/qubo-maxcut.md)
 
+</div>
+</div>
+
+<div class="pqb-cut" markdown>
+<div markdown>
+
+## Can you cut all four edges?
+
+Select a node to switch it between group A and group B. An edge counts when its endpoints belong to different groups. The solid lines show which edges count.
+
+For this four-edge cycle, energy equals the negative of the cut size. The browser calculates the score directly. You can check it with [pqblocks-qubo](packages/qubo.md) on a CPU.
+
+[Try the six-node solver recipe](recipes/qubo-maxcut.md)
+
+</div>
+<div class="cut-demo">
+<div class="cut-stage" role="group" aria-label="Four-node cycle. Select a node to switch groups.">
+<svg viewBox="0 0 240 120" aria-hidden="true">
+<path d="M0 0H240"/><path class="crosses" d="M240 0V120"/><path d="M240 120H0"/><path class="crosses" d="M0 120V0"/>
+</svg>
+<button type="button" disabled data-side="A" aria-label="0 · A, node 0 in group A">0 · A</button>
+<button type="button" disabled data-side="A" aria-label="1 · A, node 1 in group A">1 · A</button>
+<button type="button" disabled data-side="B" aria-label="2 · B, node 2 in group B">2 · B</button>
+<button type="button" disabled data-side="B" aria-label="3 · B, node 3 in group B">3 · B</button>
+</div>
+<div class="cut-readout"><output>2 of 4 edges · Energy −2</output><button type="button" hidden>Reset</button></div>
 </div>
 </div>
 
 <div class="pqb-paths" markdown>
 <div markdown>
 
-## :material-key-outline: Integrate cryptography
+## Integrate cryptography { #integrate-cryptography }
 
 [Encrypt a file](recipes/encrypt-files.md), [sign a token in Python](recipes/jwt-ml-dsa.md) or [verify a certificate chain in JavaScript](recipes/browser-verification.md). Compare [SDKs](packages/sdks.md) by runtime and native dependencies.
 
 </div>
 <div markdown>
 
-## :material-radar: Plan a migration
+## Plan a migration { #plan-a-migration }
 
 [Find RSA and ECC in source](recipes/crypto-audit.md) and build a cryptographic bill of materials. Review matches and resolve scan errors before [applying a policy in CI](packages/policy.md). A scan can miss algorithms chosen at runtime.
 
 </div>
 <div markdown>
 
-## :material-flask-outline: Reproduce a result
+## Reproduce a result { #reproduce-a-result }
 
 Pick a [release](releases.md), follow the [verification procedure](security/verification-reports.md#reproduce-it-yourself) and compare your output with the package report. Project tests do not establish certification. Check [security limits](security/security-notes.md) before deployment.
 
 </div>
 </div>
 
-## Packages by area
+## Reuse the data
 
---8<-- "includes/areas-table.md"
-
-[Full catalog](packages/index.md) · [Download JSON](catalog.json) · [Text index](llms.txt) · [Quickstarts for AI assistants](llms-full.txt) · [MCP server](ai/mcp.md)
+Use the [package catalog](catalog.json) to inspect names, versions, example code and source links. For an assistant, start with the [text index](llms.txt), [quickstart collection](llms-full.txt) or [MCP server](ai/mcp.md).
 
 ## Explore PQBlocks
 

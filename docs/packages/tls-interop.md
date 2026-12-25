@@ -103,7 +103,7 @@ The quickstart result covers the example shown above. Check the linked repositor
 |---|---|---|
 | Release | 0.1.0 on PyPI | [open](https://pypi.org/project/pqblocks-tls-interop/0.1.0/) |
 | Licence | Apache-2.0 | [open](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/LICENSE) |
-| Quickstart run | 4588, on 2026-12-25 | [open](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/README.md) |
+| Quickstart run | Passed on 2026-12-25 | [open](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/README.md) |
 | Evidence file | EVIDENCE.md | [open](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/EVIDENCE.md) |
 | Verification report | VERIFICATION_REPORT.md | [open](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/VERIFICATION_REPORT.md) |
 | Security notes | SECURITY_NOTES.md | [open](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/SECURITY_NOTES.md) |

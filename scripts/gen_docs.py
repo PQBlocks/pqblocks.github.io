@@ -9,6 +9,7 @@ facts out as pages, so a page can never describe an API the package does not hav
 Generated files carry a GENERATED marker; edit this script, not them.
 """
 import json
+from html import escape
 import os
 import re
 
@@ -172,7 +173,7 @@ def front(title, description, schema=None):
 
 def software_schema(p, description):
     lang_name = "JavaScript" if p.get("ecosystem") == "npm" else ("C" if p.get("has_c_sdk") and not p.get("python") else "Python")
-    platform = "Node.js / Modern Browsers" if p.get("ecosystem") == "npm" else ("Python %s" % (p["python"] or "3"))
+    platform = ("Node.js " + p.get("node", "")).strip() if p.get("ecosystem") == "npm" else ("Python %s" % (p["python"] or "3"))
     return {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
@@ -205,7 +206,7 @@ def badges(p):
         b.append("![Install from GitHub](https://img.shields.io/badge/install-GitHub-334155?style=flat-square)")
     b.append("![Area](https://img.shields.io/badge/area-%s-0e7490?style=flat-square)" % q(p["area"]))
     if p.get("ecosystem") == "npm":
-        b.append("![Runtime](https://img.shields.io/badge/runtime-Node.js%20%7C%20Browser-0284c7?style=flat-square)")
+        b.append("![Runtime](https://img.shields.io/badge/runtime-Node.js-0284c7?style=flat-square)")
     elif p.get("python"):
         b.append("![Python](https://img.shields.io/badge/python-%s-1e40af?style=flat-square)" % q(p["python"] or "3"))
     elif p.get("has_c_sdk"):
@@ -295,9 +296,9 @@ def proof_card(p):
     if p.get("on_npm") and p.get("import_npm"):
         rows.append(("Release", "%s on npm" % p["on_npm"], "https://www.npmjs.com/package/%s/v/%s" % (p["import_npm"], p["on_npm"])))
     rows.append(("Licence", "Apache-2.0", "%s/blob/main/LICENSE" % p["url"]))
-    out = p.get("verify_output") or "quickstart ran"
+    out = "Passed" if p.get("verified") is True else "Unverified"
     when = p.get("verified_on")
-    rows.append(("Quickstart run", "%s%s" % (out.rstrip("."), (", on %s" % when) if when else ""), "%s/blob/main/README.md" % p["url"]))
+    rows.append(("Quickstart run", out + (" on %s" % when if when else ""), "%s/blob/main/README.md" % p["url"]))
     for f, label in (("EVIDENCE.md", "Evidence file"), ("VERIFICATION_REPORT.md", "Verification report"),
                      ("SECURITY_NOTES.md", "Security notes")):
         if f in p["docs"]:
@@ -310,6 +311,35 @@ def proof_card(p):
              "| Fact | Value | Source |", "|---|---|---|"]
     lines += ["| %s | %s | [open](%s) |" % r for r in rows]
     return "\n".join(lines) + "\n"
+
+
+def home_finder(pkgs):
+    """Build an accessible task index from the same visible packages as the catalog."""
+    tasks = {
+        "crypto": "Encrypt and sign",
+        "migration": "Inventory a codebase",
+        "interop": "Connect systems",
+        "conformance": "Verify an implementation",
+        "optimization": "Model and solve a problem",
+    }
+    rows = [GEN, '<div class="pqb-finder">',
+            f'<p>Explore {len(pkgs)} packages. Each guide includes installation steps, an example and links to the source.</p>',
+            '<label hidden>Filter packages<input type="search" placeholder="Try ML-KEM, CBOM, npm or QUBO" autocomplete="off"></label>',
+            '<span role="status"></span>']
+    for area, slug, _, intro in AREAS:
+        group = [p for p in pkgs if p["area"] == area]
+        rows.append(f'<details{" open" if slug == "crypto" else ""}>'
+                    f'<summary>{tasks[slug]}<span>{len(group)}</span></summary>'
+                    f'<p><a href="packages/{slug}/">{escape(area)}</a> · {escape(intro)}</p>')
+        for p in group:
+            title = TITLES.get(p["package"]) or headline(p["summary"])
+            name = p.get("import_npm") or p["package"]
+            registry = "npm" if p.get("import_npm") else "PyPI"
+            rows.append(f'<a class="finder-row" href="packages/{short(p)}/">'
+                        f'<strong>{escape(name)}</strong><span>{escape(title)}</span>'
+                        f'<small>{registry} · {escape(p["version"])}</small></a>')
+        rows.append('</details>')
+    return "\n".join(rows + ['</div>', ''])
 
 
 def chooser_page(pkgs):
@@ -345,7 +375,9 @@ def package_page(p, siblings):
         import_spec = "n/a"
 
     if p.get("ecosystem") == "npm":
-        runtime_row = "    | **Runtime** | Node.js >=18 / Browser |"
+        engine = p.get("node")
+        runtime_row = "    | **Runtime** | Node.js %s |" % (
+            ("`%s`" % engine.replace("|", "\\|")) if engine else "(check the package README for version requirements)")
     elif p.get("python"):
         runtime_row = "    | **Python** | %s |" % p["python"]
     elif p.get("has_c_sdk"):
@@ -396,10 +428,10 @@ def package_page(p, siblings):
              '!!! success "Executed, not just written"\n    This is the quickstart from the package README. '
              "It was run against the package source when this page was generated.\n",
              '```%s title="%s"\n%s```\n' % (qs_lang, qs_file, p["quickstart"])]
-    if re.search(r"(?:keypair|keygen)\([^)]*\bseed\s*=", p["quickstart"]):
-        body.append('!!! danger "Remove the seed in production"\n    This quickstart passes `seed=` so its output is '
-                    "reproducible. Production keys must come from the operating system's random source: call the "
-                    "key generator without `seed`.\n")
+    if seeded_key_example(p):
+        body.append('!!! danger "Use fixed seeds only for tests"\n    This example uses a fixed seed for '
+                    "repeatable results. For production keys, use a cryptographic library with fresh "
+                    "randomness from the operating system.\n")
     if p["examples"]:
         body += ["## Examples\n", "Runnable scripts in the repository:\n"]
         body += ["- [`examples/%s`](%s/blob/main/examples/%s)" % (e, p["url"], e) for e in p["examples"]]
@@ -502,7 +534,7 @@ def index_page(pkgs):
             if p.get("has_c_sdk"):
                 bindings = "Python + Native C (`libpqblocks`)"
             elif p.get("ecosystem") == "npm":
-                bindings = "JavaScript / TypeScript (Browser & Node.js)"
+                bindings = "JavaScript (Node.js)"
             else:
                 bindings = "Python (CLI & Library)"
             out += ["| [`%s`](%s.md) | %s | %s | `%s` |" % (p["package"], short(p), desc(p["summary"], 120), bindings, p["install"])]
@@ -526,6 +558,10 @@ def index_page(pkgs):
     return "\n".join(out)
 
 
+def seeded_key_example(p):
+    return re.search(r"(?:keypair|keygen)\([^)]*\bseed\b", p["quickstart"], re.I)
+
+
 def llms(pkgs, full):
     head = ["# PQBlocks", "",
             "> PQBlocks · The Open Quantum Technology Ecosystem", "",
@@ -536,23 +572,43 @@ def llms(pkgs, full):
             "## Start here", "",
             "- [PQBlocks](%s/): project overview" % PROJECT,
             "- [Documentation](%s/): guides and reference" % SITE,
+            "- [Crypto Atlas](%s/algorithms/): identify an algorithm, its purpose and its primary specification" % PROJECT,
+            "- [Atlas text index](%s/algorithms/llms.txt): individual guides, walkthroughs and sources" % PROJECT,
+            "- [Atlas JSON](%s/algorithms/algorithms.json): roles, variants and publication status" % PROJECT,
+            "- [Quantum software directory](%s/quantum-software/): software by task and method" % PROJECT,
+            "- [Package data](%s/catalog.json): release, runtime, import and verification fields" % SITE,
             "- [Choose a package](%s/choose/): find a package by task" % SITE,
             "- [Security and verification](%s/security/): reports and limitations" % SITE,
             "- [Answers](%s/answers/): migration deadlines and sources" % SITE,
             "- [Package catalog](%s/packages/): all packages by area" % SITE,
             "- [Transition map](%s/transition-map/): which package for which migration phase" % PROJECT,
-            "- [Recipes](%s/recipes/): complete, tested solutions to common tasks" % SITE,
+            "- [Recipes](%s/recipes/): examples with dependencies and runnable code" % SITE,
             "- [AI assistants](%s/ai/): MCP server, Claude skill and Cursor rules" % SITE,
             "- [FAQ](%s/faq/): direct answers about the post-quantum transition and PQBlocks" % SITE,
             "- [Glossary](%s/glossary/): ML-KEM, ML-DSA, SLH-DSA, CBOM, CNSA 2.0 and related terms" % SITE,
             "- [Releases](%s/releases/): package versions and recorded quickstart dates" % SITE, ""]
+    head += ["Quickstart dates refer to examples run against source checkouts. They do not establish security certification or compatibility with every release.", ""]
     for name, slug, _, scope in AREAS:
         head += ["## %s" % name, "", scope, ""]
         for p in (q for q in pkgs if q["area"] == name):
-            head.append("- [%s](%s/packages/%s/): %s Install: `%s`. Import: `%s`." % (
-                p["package"], SITE, short(p), desc(p["summary"], 200), p["install"], p["import"]))
+            description = DESCRIPTIONS.get(p["package"], p["summary"])
+            requirements = []
+            if p.get("python"):
+                requirements.append("Python " + p["python"])
+            if p.get("node"):
+                requirements.append("Node.js " + p["node"])
+            if p.get("needs_liboqs"):
+                requirements.append("liboqs")
+            head.append("- [%s](%s/packages/%s/) — %s" % (p["package"], SITE, short(p), desc(description)))
+            if requirements:
+                head.append("  Requires " + ", ".join(requirements) + ".")
+            head.append("  Install `%s`. Import `%s`. [Source](%s)." % (p["install"], p["import"], p["url"]))
+            if p.get("verified_on"):
+                head.append("  Quickstart passed on %s." % p["verified_on"])
             if full:
-                head += ["", "  ```python"] + ["  " + l if l else "" for l in p["quickstart"].rstrip().splitlines()] + ["  ```", ""]
+                if seeded_key_example(p):
+                    head.append("  This fixed seed is for tests. Production keys require fresh cryptographic randomness.")
+                head += ["", "  ```" + p["quickstart_lang"]] + ["  " + l if l else "" for l in p["quickstart"].rstrip().splitlines()] + ["  ```", ""]
         head.append("")
     if full:
         head += ["## Frequently asked questions", ""]
@@ -564,7 +620,8 @@ def llms(pkgs, full):
         for f in sorted(os.listdir(rdir)):
             if f.endswith((".py", ".mjs", ".js", ".ts")):
                 lang = "javascript" if f.endswith((".mjs", ".js", ".ts")) else "python"
-                head += ["### %s" % f, "", "```%s" % lang, open(os.path.join(rdir, f)).read().rstrip(), "```", ""]
+                guide = os.path.splitext(f)[0].replace("_", "-")
+                head += ["### [%s](%s/recipes/%s/)" % (f, SITE, guide), "", "```%s" % lang, open(os.path.join(rdir, f)).read().rstrip(), "```", ""]
     return "\n".join(head).rstrip() + "\n"
 
 
@@ -681,7 +738,9 @@ def main():
         ext = ".js" if qs_lang in ("javascript", "typescript") else (".c" if qs_lang == "c" else ".py")
         open(os.path.join(inc, short(p) + ext), "w", encoding="utf-8").write(p["quickstart"])
     open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8").write(llms(pkgs, False))
-    open(os.path.join(DOCS, "llms-full.txt"), "w", encoding="utf-8").write(llms(pkgs, True))
+    full = llms(pkgs, True)
+    assert re.findall(r"^  ```(\w+)$", full, re.M) == [p["quickstart_lang"] for p in pkgs]
+    open(os.path.join(DOCS, "llms-full.txt"), "w", encoding="utf-8").write(full)
     # the published catalog: what the MCP server and the skills repository sync from
     public = [{k: v for k, v in p.items() if k not in ("verify_output", "held")} for p in pkgs]
     json.dump({"org": cat["org"], "site": cat["site"], "packages": public},
@@ -692,6 +751,7 @@ def main():
              for name, slug, icon, scope in AREAS]
     rows.append("| | **All packages** · [catalog](packages/index.md) | **%d** |" % len(pkgs))
     open(os.path.join(DOCS, "includes", "areas-table.md"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
+    open(os.path.join(DOCS, "includes", "home-finder.md"), "w", encoding="utf-8").write(home_finder(pkgs))
     write_nav(pkgs)
     # the home figure draws one block per published package, per area
     counts = [sum(1 for p in pkgs if p["area"] == a[0]) for a in AREAS]

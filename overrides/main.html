@@ -7,7 +7,9 @@
   <link rel="icon" href="{{ config.site_url }}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ config.site_url }}assets/logo/favicon-32.png">
   <link rel="apple-touch-icon" href="{{ config.site_url }}apple-touch-icon.png">
-  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ config.site_url }}llms.txt">
+  <link rel="help" type="text/plain" title="llms.txt" href="{{ config.site_url }}llms.txt">
+  <link rel="help" type="text/plain" title="Examples and recipes" href="{{ config.site_url }}llms-full.txt">
+  <link rel="help" type="application/json" title="Package catalog" href="{{ config.site_url }}catalog.json">
   {%- if page %}
   {%- set page_url = config.site_url ~ page.url %}
   {%- set page_name = page.meta.title or page.title %}

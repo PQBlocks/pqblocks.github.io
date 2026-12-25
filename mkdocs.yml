@@ -95,6 +95,8 @@ extra_javascript:
   - assets/figures/construct.js
   - assets/figures/merkle.js
   - assets/figures/mark.js
+  - path: javascripts/home.js
+    type: module
   - path: javascripts/figures.js
     type: module
 

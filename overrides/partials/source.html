@@ -1,0 +1,7 @@
+{# Link to the organization directly. The stock widget requests live statistics for every new browser session. #}
+<a class="md-source" href="{{ config.repo_url | e }}" title="{{ lang.t('source') }}">
+  <div class="md-source__icon md-icon">
+    {% include ".icons/" ~ config.theme.icon.repo ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">{{ config.repo_name | e }}</div>
+</a>

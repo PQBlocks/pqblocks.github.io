@@ -145,9 +145,11 @@ def on_npm(pkg_name):
         req = urllib.request.Request(url, headers={"User-Agent": "PQBlocks-Catalog-Builder/1.0"})
         with urllib.request.urlopen(req, timeout=10) as r:
             data = json.load(r)
-            return data.get("dist-tags", {}).get("latest")
+            version = data.get("dist-tags", {}).get("latest")
+            manifest = data.get("versions", {}).get(version, {})
+            return version, (manifest.get("engines") or {}).get("node")
     except Exception:
-        return None
+        return None, None
 
 
 def topics():
@@ -354,7 +356,7 @@ def build(pkg_root, run_verify):
 
         # PyPI / npm presence
         live_py = on_pypi(dist_py) if dist_py else None
-        live_npm = on_npm(dist_npm) if dist_npm else None
+        live_npm, node = on_npm(dist_npm) if dist_npm else (None, None)
 
         # Determine area
         repo_topics = tops.get(repo, [])
@@ -418,7 +420,7 @@ def build(pkg_root, run_verify):
             "topics": repo_topics,
             "python": proj.get("requires-python"),
             "cli": cli_list,
-            "status": "Stable",
+            "status": "Unchecked",
             "on_pypi": live_py,
             "on_npm": live_npm,
             "install": install,
@@ -437,6 +439,8 @@ def build(pkg_root, run_verify):
             "sections": heads,
         }
 
+        if node:
+            entry["node"] = node
         today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         if run_verify:
             entry["verified"], entry["verify_output"] = verify(d, quick, lang=lang)
@@ -451,6 +455,8 @@ def build(pkg_root, run_verify):
             entry["verified"], entry["verify_output"] = verify(d, quick, lang=lang)
             entry["verified_on"] = today
 
+        if entry.get("verified") is True:
+            entry["status"] = "Quickstart passed"
         public = "\n".join([entry["summary"], quick] + intro)
         found = leak_check.leaks(public)
         entry["held"] = ("no area topic (add one of: %s)" % ", ".join(AREAS) if not area else
