@@ -2,16 +2,17 @@
 
 
 <div class="pqb-finder">
-<p>Explore 43 packages. Each guide includes installation steps, an example and links to the source.</p>
+<p>Explore 44 packages. Each guide includes installation steps, an example and links to the source.</p>
 <label hidden>Filter packages<input type="search" placeholder="Try ML-KEM, CBOM, npm or QUBO" autocomplete="off"></label>
 <span role="status"></span>
-<details open><summary>Encrypt and sign<span>9</span></summary><p><a href="packages/crypto/">PQ cryptography</a> · Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore hybrid schemes, file encryption and signed tokens.</p>
+<details open><summary>Encrypt and sign<span>10</span></summary><p><a href="packages/crypto/">PQ cryptography</a> · Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore hybrid schemes, file encryption and signed tokens.</p>
 <a class="finder-row" href="packages/core/"><strong>pqblocks-core</strong><span>hybrid ML-KEM + X25519 and ML-DSA + Ed25519 SDK</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/ct-verify/"><strong>pqblocks-ct-verify</strong><span>verify signed certificate timestamps</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/files/"><strong>pqblocks-files</strong><span>post-quantum file encryption (ML-KEM + X25519)</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/fips-dualmode/"><strong>pqblocks-fips-dualmode</strong><span>dual-mode FIPS 140-3 and post-quantum crypto envelope</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/hybrid-cert-validator/"><strong>pqblocks-hybrid-cert-validator</strong><span>Composite X.509 hybrid certificate validator</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/jose/"><strong>pqblocks-jose</strong><span>post-quantum JWS and JWE (ML-DSA, ML-KEM)</span><small>PyPI · 0.1.0</small></a>
+<a class="finder-row" href="packages/post-quantum-verify/"><strong>@pqblocks/post-quantum-verify</strong><span>Verify ML-DSA signatures and dual-signed DSSE</span><small>npm · 0.1.0</small></a>
 <a class="finder-row" href="packages/primitives/"><strong>pqblocks-primitives</strong><span>ML-KEM, ML-DSA and SLH-DSA in Python</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/qse-sdk/"><strong>pqblocks-qse-sdk</strong><span>ML-KEM, ML-DSA and SLH-DSA</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/sigstore-ml-dsa/"><strong>pqblocks-sigstore-ml-dsa</strong><span>sign and verify with ML-DSA</span><small>PyPI · 0.1.0</small></a>

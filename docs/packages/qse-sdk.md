@@ -175,5 +175,6 @@ Every PQBlocks package ships the same evidence set, so each claim can be checked
 - [`pqblocks-fips-dualmode`](fips-dualmode.md): Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum…
 - [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md): Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per…
 - [`pqblocks-jose`](jose.md): Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens.
+- [`pqblocks-post-quantum-verify`](post-quantum-verify.md): Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.
 - [`pqblocks-primitives`](primitives.md): Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).
 - [`pqblocks-sigstore-ml-dsa`](sigstore-ml-dsa.md): FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore

@@ -170,6 +170,7 @@ nav:
       - pqblocks-fips-dualmode: packages/fips-dualmode.md
       - pqblocks-hybrid-cert-validator: packages/hybrid-cert-validator.md
       - pqblocks-jose: packages/jose.md
+      - pqblocks-post-quantum-verify: packages/post-quantum-verify.md
       - pqblocks-primitives: packages/primitives.md
       - pqblocks-sigstore-ml-dsa: packages/sigstore-ml-dsa.md
     - Migration & readiness:

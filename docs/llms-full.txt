@@ -201,6 +201,29 @@ Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore h
   print(f"JWE decrypted matches: {decryption.plaintext == plaintext}")
   ```
 
+- [pqblocks-post-quantum-verify](https://docs.pqblocks.org/packages/post-quantum-verify/) — Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.
+  Install `npm install @pqblocks/post-quantum-verify`. Import `@pqblocks/post-quantum-verify`. [Source](https://github.com/PQBlocks/post-quantum-verify).
+  Quickstart passed on 2026-12-27.
+
+  ```javascript
+  import { verifyArtifact } from '@pqblocks/post-quantum-verify';
+
+  export async function acceptRelease(download, signatures, trustedKeys) {
+    // Keep the exact bytes being verified private until acceptance.
+    const payload = new Uint8Array(download);
+    const ok = await verifyArtifact({
+      algorithm: 'ML-DSA-65',
+      publicKey: trustedKeys.mlDsa,
+      ed25519PublicKey: trustedKeys.ed25519,
+      payloadType: 'application/vnd.example.release.v1',
+      payload,
+      signatures
+    });
+    if (!ok) throw new Error('Release verification failed');
+    return payload;
+  }
+  ```
+
 - [pqblocks-primitives](https://docs.pqblocks.org/packages/primitives/) — Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).
   Requires Python >=3.11, liboqs.
   Install `pip install pqblocks-primitives`. Import `pqblocks_primitives`. [Source](https://github.com/PQBlocks/fips-pqc-primitives).
