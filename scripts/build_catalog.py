@@ -439,6 +439,8 @@ def build(pkg_root, run_verify):
             "sections": heads,
         }
 
+        if live_npm and not node and live_npm == pkg_json.get("version"):
+            node = (pkg_json.get("engines") or {}).get("node")
         if node:
             entry["node"] = node
         today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()

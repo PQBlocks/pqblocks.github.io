@@ -57,6 +57,7 @@ Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore h
   Install `pip install pqblocks-jose`. Import `pqblocks_jose`. [Source](https://github.com/PQBlocks/hybrid-jose).
   Quickstart passed on 2026-12-27.
 - [pqblocks-post-quantum-verify](https://docs.pqblocks.org/packages/post-quantum-verify/) — Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.
+  Requires Node.js >=24.7.0.
   Install `npm install @pqblocks/post-quantum-verify`. Import `@pqblocks/post-quantum-verify`. [Source](https://github.com/PQBlocks/post-quantum-verify).
   Quickstart passed on 2026-12-27.
 - [pqblocks-primitives](https://docs.pqblocks.org/packages/primitives/) — Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).
