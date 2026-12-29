@@ -10,47 +10,89 @@ schema: {"@context": "https://schema.org", "@type": "ItemList", "name": "PQBlock
 
 <div class="pqb-figure pqb-figure--large" data-figure="assemble" data-label="A core block and one loose block per package: as the pointer nears they slide into one branch per area."></div>
 
-<p class="pqb-lead">Browse 44 packages for post-quantum cryptography and quantum-inspired optimization. Choose a package to see installation steps, examples and limitations.</p>
+<p class="pqb-lead">Explore 44 published packages and 3 Rust guides. Search by task or filter by runtime and product type.</p>
 
-<div class="grid cards" markdown>
-
--   :material-cube-scan:{ .lg .middle } __[Software Development Kits](sdks.md)__ · 4 SDKs
-
-    ---
-
-    Compare SDKs for hybrid cryptography, certificate verification and conformance checks.
-
--   :material-shield-key-outline:{ .lg .middle } __[PQ cryptography](crypto.md)__ · 10 packages
-
-    ---
-
-    Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore hybrid schemes, file encryption and signed tokens.
-
--   :material-radar:{ .lg .middle } __[Migration & readiness](migration.md)__ · 12 packages
-
-    ---
-
-    Scan source code for cryptography, generate a cryptographic bill of materials (CBOM) and check migration policies in continuous integration.
-
--   :material-transit-connection-variant:{ .lg .middle } __[Interoperability](interop.md)__ · 6 packages
-
-    ---
-
-    Explore hybrid TLS key exchange, build certificate requests and work with post-quantum keys and signatures in wire formats.
-
--   :material-check-decagram-outline:{ .lg .middle } __[Conformance](conformance.md)__ · 6 packages
-
-    ---
-
-    Check ML-KEM and ML-DSA implementations against NIST ACVP test vectors, verify certificate chains and compare CBOMs with published profiles.
-
--   :material-chart-bell-curve-cumulative:{ .lg .middle } __[Quantum-inspired](optimization.md)__ · 10 packages
-
-    ---
-
-    Model QUBO and Ising problems, run solvers such as simulated bifurcation on a CPU and compare results with classical baselines.
-
+<div class="pkg-browser">
+<div class="pkg-controls" hidden>
+<label>Find a package<input type="search" placeholder="Search by name or task" autocomplete="off"></label>
+<div role="group" aria-label="Filter packages">
+<button type="button" data-filter="All" aria-pressed="true">All <small>47</small></button>
+<button type="button" data-filter="SDK" aria-pressed="false">SDK <small>4</small></button>
+<button type="button" data-filter="Python" aria-pressed="false">Python <small>37</small></button>
+<button type="button" data-filter="npm" aria-pressed="false">npm <small>7</small></button>
+<button type="button" data-filter="Nim" aria-pressed="false">Nim <small>0</small></button>
+<button type="button" data-filter="Rust" aria-pressed="false">Rust <small>3</small></button>
+<button type="button" data-filter="Quantum-inspired" aria-pressed="false">Quantum-inspired <small>10</small></button>
+<button type="button" data-filter="C" aria-pressed="false">C <small>1</small></button>
+</div><p role="status"></p><button type="button" data-reset>Clear filters</button></div>
+<section><h2 id="pkg-rust">Rust</h2>
+<p>These developer previews use local source checkouts. Registry releases are tracked separately.</p>
+<article data-tags="Rust"><a href="rust/verify/">pqblocks-verify</a><div><span>Rust</span></div><p>Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest.</p><strong>Developer preview</strong></article>
+<article data-tags="Rust"><a href="rust/spki/">pqblocks-spki</a><div><span>Rust</span></div><p>Identify the algorithm and intended role of a public key in a certificate.</p><strong>Developer preview</strong></article>
+<article data-tags="Rust"><a href="rust/tls-evidence/">pqblocks-tls-evidence</a><div><span>Rust</span></div><p>Record which key exchange a Rust TLS connection actually negotiated.</p><strong>Developer preview</strong></article>
+</section>
+<section><h2 id="pkg-pq-cryptography">PQ cryptography</h2>
+<a href="crypto/">Explore the PQ cryptography guide →</a>
+<article data-tags="Python SDK C"><a href="core/">pqblocks-core</a><div><span>Python</span><span>SDK</span><span>C</span></div><p>Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement.</p><code>pip install pqblocks-core</code></article>
+<article data-tags="Python"><a href="ct-verify/">pqblocks-ct-verify</a><div><span>Python</span></div><p>Post-quantum Certificate Transparency SCT verification SDK supporting ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205).</p><code>pip install pqblocks-ct-verify</code></article>
+<article data-tags="Python"><a href="files/">pqblocks-files</a><div><span>Python</span></div><p>Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305 in the pfsh v1 format.</p><code>pip install pqblocks-files</code></article>
+<article data-tags="Python"><a href="fips-dualmode/">pqblocks-fips-dualmode</a><div><span>Python</span></div><p>Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum crypto (ML-KEM/ML-DSA).</p><code>pip install pqblocks-fips-dualmode</code></article>
+<article data-tags="Python"><a href="hybrid-cert-validator/">pqblocks-hybrid-cert-validator</a><div><span>Python</span></div><p>Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys.</p><code>pip install pqblocks-hybrid-cert-validator</code></article>
+<article data-tags="Python"><a href="jose/">pqblocks-jose</a><div><span>Python</span></div><p>Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens.</p><code>pip install pqblocks-jose</code></article>
+<article data-tags="npm"><a href="post-quantum-verify/">pqblocks-post-quantum-verify</a><div><span>npm</span></div><p>Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.</p><code>npm install @pqblocks/post-quantum-verify</code></article>
+<article data-tags="Python"><a href="primitives/">pqblocks-primitives</a><div><span>Python</span></div><p>Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).</p><code>pip install pqblocks-primitives</code></article>
+<article data-tags="Python SDK"><a href="qse-sdk/">pqblocks-qse-sdk</a><div><span>Python</span><span>SDK</span></div><p>Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205)</p><code>pip install pqblocks-qse-sdk</code></article>
+<article data-tags="Python"><a href="sigstore-ml-dsa/">pqblocks-sigstore-ml-dsa</a><div><span>Python</span></div><p>FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore</p><code>pip install pqblocks-sigstore-ml-dsa</code></article>
+</section>
+<section><h2 id="pkg-migration-readiness">Migration &amp; readiness</h2>
+<a href="migration/">Explore the Migration &amp; readiness guide →</a>
+<article data-tags="Python"><a href="agility/">pqblocks-agility</a><div><span>Python</span></div><p>Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM inventories.</p><code>pip install pqblocks-agility</code></article>
+<article data-tags="Python"><a href="binary-cbom/">pqblocks-binary-cbom</a><div><span>Python</span></div><p>Binary Deadline Cryptographic Bill of Materials (CBOM) SDK</p><code>pip install pqblocks-binary-cbom</code></article>
+<article data-tags="Python"><a href="cbom/">pqblocks-cbom</a><div><span>Python</span></div><p>CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties.</p><code>pip install pqblocks-cbom</code></article>
+<article data-tags="Python"><a href="cnsa-evidence/">pqblocks-cnsa-evidence</a><div><span>Python</span></div><p>CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling.</p><code>pip install pqblocks-cnsa-evidence</code></article>
+<article data-tags="npm"><a href="cnsa2-cbom-auditor/">pqblocks-cnsa2-cbom-auditor</a><div><span>npm</span></div><p>CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards.</p><code>npm install @pqblocks/cnsa2-cbom-auditor</code></article>
+<article data-tags="npm"><a href="cnsa2-pki-auditor/">pqblocks-cnsa2-pki-auditor</a><div><span>npm</span></div><p>X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards with SARIF and CycloneDX 1.6 CBOM output.</p><code>npm install @pqblocks/cnsa2-pki-auditor</code></article>
+<article data-tags="Python"><a href="crypto-deprecation/">pqblocks-crypto-deprecation</a><div><span>Python</span></div><p>Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1.</p><code>pip install pqblocks-crypto-deprecation</code></article>
+<article data-tags="Python"><a href="jwe-audit/">pqblocks-jwe-audit</a><div><span>Python</span></div><p>High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC standards.</p><code>pip install pqblocks-jwe-audit</code></article>
+<article data-tags="Python"><a href="lint/">pqblocks-lint</a><div><span>Python</span></div><p>Static analysis for Python source that finds classical and post-quantum cryptographic primitives with a source-to-sink taint pass and reports them as a CycloneDX 1.6 CBOM or a SARIF 2.1.0 log.</p><code>pip install pqblocks-lint</code></article>
+<article data-tags="Python"><a href="policy/">pqblocks-policy</a><div><span>Python</span></div><p>Policy-as-code engine for post-quantum cryptography compliance and CBOM verification.</p><code>pip install pqblocks-policy</code></article>
+<article data-tags="npm"><a href="pqc-compat-registry/">pqblocks-pqc-compat-registry</a><div><span>npm</span></div><p>A machine-readable registry of NIST post-quantum algorithm identifiers (FIPS 203/204/205 OIDs) for compliance tooling.</p><code>npm install @pqblocks/pqc-compat-registry</code></article>
+<article data-tags="Python"><a href="scan/">pqblocks-scan</a><div><span>Python</span></div><p>Cryptography inventory scanner: finds classical and post-quantum algorithms in source code or a TLS endpoint and writes a CycloneDX 1.6 CBOM, a SARIF 2.1.0 report and a readiness grade.</p><code>pip install pqblocks-scan</code></article>
+</section>
+<section><h2 id="pkg-interoperability">Interoperability</h2>
+<a href="interop/">Explore the Interoperability guide →</a>
+<article data-tags="Python"><a href="csr-pop/">pqblocks-csr-pop</a><div><span>Python</span></div><p>ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP).</p><code>pip install pqblocks-csr-pop</code></article>
+<article data-tags="Python"><a href="jwe/">pqblocks-jwe</a><div><span>Python</span></div><p>Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style tokens; it performs no encryption itself.</p><code>pip install pqblocks-jwe</code></article>
+<article data-tags="Python"><a href="openpgp/">pqblocks-openpgp</a><div><span>Python</span></div><p>Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205</p><code>pip install pqblocks-openpgp</code></article>
+<article data-tags="Python"><a href="tls/">pqblocks-tls</a><div><span>Python</span></div><p>Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768).</p><code>pip install pqblocks-tls</code></article>
+<article data-tags="Python"><a href="tls-interop/">pqblocks-tls-interop</a><div><span>Python</span></div><p>TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator.</p><code>pip install pqblocks-tls-interop</code></article>
+<article data-tags="Python"><a href="wire/">pqblocks-wire</a><div><span>Python</span></div><p>Length-prefixed container format (PQCWF1) for ML-KEM ciphertexts and ML-DSA / SLH-DSA signatures, with thin wrappers over liboqs-python and pyca/cryptography; it implements no primitive itself.</p><code>pip install pqblocks-wire</code></article>
+</section>
+<section><h2 id="pkg-conformance">Conformance</h2>
+<a href="conformance/">Explore the Conformance guide →</a>
+<article data-tags="Python"><a href="acvp/">pqblocks-acvp</a><div><span>Python</span></div><p>Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).</p><code>pip install pqblocks-acvp</code></article>
+<article data-tags="npm"><a href="aq-cbom-ccf/">pqblocks-aq-cbom-ccf</a><div><span>npm</span></div><p>Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement</p><code>npm install @pqblocks/aq-cbom-ccf</code></article>
+<article data-tags="npm SDK"><a href="browser-pqc-verifier/">pqblocks-browser-pqc-verifier</a><div><span>npm</span><span>SDK</span></div><p>Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum.</p><code>npm install @pqblocks/browser-pqc-verifier</code></article>
+<article data-tags="Python"><a href="cbom-ccf/">pqblocks-cbom-ccf</a><div><span>Python</span></div><p>CycloneDX CBOM CCF conformance validator</p><code>pip install pqblocks-cbom-ccf</code></article>
+<article data-tags="Python SDK"><a href="fips-check/">pqblocks-fips-check</a><div><span>Python</span><span>SDK</span></div><p>FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM reporting.</p><code>pip install pqblocks-fips-check</code></article>
+<article data-tags="npm"><a href="pqc-acvp-runner/">pqblocks-pqc-acvp-runner</a><div><span>npm</span></div><p>NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js.</p><code>npm install @pqblocks/pqc-acvp-runner</code></article>
+</section>
+<section><h2 id="pkg-quantum-inspired">Quantum-inspired</h2>
+<a href="optimization/">Explore the Quantum-inspired guide →</a>
+<article data-tags="Python Quantum-inspired"><a href="anneal-sa/">pqblocks-anneal-sa</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Simulated Annealing heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-anneal-sa</code></article>
+<article data-tags="Python Quantum-inspired"><a href="anneal-schedule/">pqblocks-anneal-schedule</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Quantum-inspired instance-adaptive simulated annealing with statistics-driven schedule generation for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-anneal-schedule</code></article>
+<article data-tags="Python Quantum-inspired"><a href="anneal-sqa/">pqblocks-anneal-sqa</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Simulated Quantum Annealing (Path-Integral Monte Carlo via Suzuki-Trotter decomposition) heuristic solver for Ising and QUBO optimization. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-anneal-sqa</code></article>
+<article data-tags="Python Quantum-inspired"><a href="bifurcation/">pqblocks-bifurcation</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Simulated Bifurcation (ballistic and discrete) heuristic solver for Ising and QUBO problems. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-bifurcation</code></article>
+<article data-tags="Python Quantum-inspired"><a href="digital-anneal/">pqblocks-digital-anneal</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Digital Annealer-style parallel-trial heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-digital-anneal</code></article>
+<article data-tags="Python Quantum-inspired"><a href="population-anneal/">pqblocks-population-anneal</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Population Annealing Monte Carlo heuristic solver for Ising models and QUBO combinatorial optimization. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-population-anneal</code></article>
+<article data-tags="Python Quantum-inspired"><a href="qiea/">pqblocks-qiea</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Quantum-Inspired Evolutionary Algorithm (QIEA) with Q-bit representations and quantum rotation gates for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography.</p><code>pip install pqblocks-qiea</code></article>
+<article data-tags="Python Quantum-inspired"><a href="qubo/">pqblocks-qubo</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Unified mathematical representation and converter library for Quadratic Unconstrained Binary Optimization (QUBO) and Ising formulations.</p><code>pip install pqblocks-qubo</code></article>
+<article data-tags="Python Quantum-inspired"><a href="qubo-bench/">pqblocks-qubo-bench</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Benchmarking harness and standard instance loaders for quantum-inspired optimization algorithms against classical baselines.</p><code>pip install pqblocks-qubo-bench</code></article>
+<article data-tags="Python Quantum-inspired"><a href="sparse-bifurcation/">pqblocks-sparse-bifurcation</a><div><span>Python</span><span>Quantum-inspired</span></div><p>Sparse Discrete Simulated Bifurcation (dSB) heuristic solver for large-scale Ising and QUBO combinatorial optimization.</p><code>pip install pqblocks-sparse-bifurcation</code></article>
+</section>
 </div>
+
+<div class="pkg-comparison" markdown>
 
 ## :material-cube-scan: Software Development Kits (SDKs)
 
@@ -74,73 +116,4 @@ These proposed SDKs are outside the published package count.
 
 [Explore the complete SDK portfolio, architecture, and guides →](sdks.md){ .md-button }
 
-## :material-view-grid-outline: Modular Building Blocks by Area
-
-### :material-shield-key-outline: PQ cryptography
-
-| Package | What it does | Install |
-|---|---|---|
-| [`pqblocks-core`](core.md) | Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement. | `pip install pqblocks-core` |
-| [`pqblocks-ct-verify`](ct-verify.md) | Post-quantum Certificate Transparency SCT verification SDK supporting ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS… | `pip install pqblocks-ct-verify` |
-| [`pqblocks-files`](files.md) | Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305 in the… | `pip install pqblocks-files` |
-| [`pqblocks-fips-dualmode`](fips-dualmode.md) | Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum… | `pip install pqblocks-fips-dualmode` |
-| [`pqblocks-hybrid-cert-validator`](hybrid-cert-validator.md) | Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per… | `pip install pqblocks-hybrid-cert-validator` |
-| [`pqblocks-jose`](jose.md) | Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens. | `pip install pqblocks-jose` |
-| [`pqblocks-post-quantum-verify`](post-quantum-verify.md) | Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys. | `npm install @pqblocks/post-quantum-verify` |
-| [`pqblocks-primitives`](primitives.md) | Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes). | `pip install pqblocks-primitives` |
-| [`pqblocks-qse-sdk`](qse-sdk.md) | Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205) | `pip install pqblocks-qse-sdk` |
-| [`pqblocks-sigstore-ml-dsa`](sigstore-ml-dsa.md) | FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore | `pip install pqblocks-sigstore-ml-dsa` |
-
-### :material-radar: Migration & readiness
-
-| Package | What it does | Install |
-|---|---|---|
-| [`pqblocks-agility`](agility.md) | Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM inventories. | `pip install pqblocks-agility` |
-| [`pqblocks-binary-cbom`](binary-cbom.md) | Binary Deadline Cryptographic Bill of Materials (CBOM) SDK | `pip install pqblocks-binary-cbom` |
-| [`pqblocks-cbom`](cbom.md) | CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties. | `pip install pqblocks-cbom` |
-| [`pqblocks-cnsa-evidence`](cnsa-evidence.md) | CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling. | `pip install pqblocks-cnsa-evidence` |
-| [`pqblocks-cnsa2-cbom-auditor`](cnsa2-cbom-auditor.md) | CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST… | `npm install @pqblocks/cnsa2-cbom-auditor` |
-| [`pqblocks-cnsa2-pki-auditor`](cnsa2-pki-auditor.md) | X.509 certificate estate compliance auditor enforcing NSA CNSA 2.0 and NIST FIPS 203/204/205 post-quantum standards… | `npm install @pqblocks/cnsa2-pki-auditor` |
-| [`pqblocks-crypto-deprecation`](crypto-deprecation.md) | Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1. | `pip install pqblocks-crypto-deprecation` |
-| [`pqblocks-jwe-audit`](jwe-audit.md) | High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC… | `pip install pqblocks-jwe-audit` |
-| [`pqblocks-lint`](lint.md) | Static analysis for Python source that finds classical and post-quantum cryptographic primitives with a source-to-sink… | `pip install pqblocks-lint` |
-| [`pqblocks-policy`](policy.md) | Policy-as-code engine for post-quantum cryptography compliance and CBOM verification. | `pip install pqblocks-policy` |
-| [`pqblocks-pqc-compat-registry`](pqc-compat-registry.md) | A machine-readable registry of NIST post-quantum algorithm identifiers (FIPS 203/204/205 OIDs) for compliance tooling. | `npm install @pqblocks/pqc-compat-registry` |
-| [`pqblocks-scan`](scan.md) | Cryptography inventory scanner: finds classical and post-quantum algorithms in source code or a TLS endpoint and… | `pip install pqblocks-scan` |
-
-### :material-transit-connection-variant: Interoperability
-
-| Package | What it does | Install |
-|---|---|---|
-| [`pqblocks-csr-pop`](csr-pop.md) | ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP). | `pip install pqblocks-csr-pop` |
-| [`pqblocks-jwe`](jwe.md) | Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style… | `pip install pqblocks-jwe` |
-| [`pqblocks-openpgp`](openpgp.md) | Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205 | `pip install pqblocks-openpgp` |
-| [`pqblocks-tls`](tls.md) | Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768). | `pip install pqblocks-tls` |
-| [`pqblocks-tls-interop`](tls-interop.md) | TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator. | `pip install pqblocks-tls-interop` |
-| [`pqblocks-wire`](wire.md) | Length-prefixed container format (PQCWF1) for ML-KEM ciphertexts and ML-DSA / SLH-DSA signatures, with thin wrappers… | `pip install pqblocks-wire` |
-
-### :material-check-decagram-outline: Conformance
-
-| Package | What it does | Install |
-|---|---|---|
-| [`pqblocks-acvp`](acvp.md) | Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA). | `pip install pqblocks-acvp` |
-| [`pqblocks-aq-cbom-ccf`](aq-cbom-ccf.md) | Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance… | `npm install @pqblocks/aq-cbom-ccf` |
-| [`pqblocks-browser-pqc-verifier`](browser-pqc-verifier.md) | Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum. | `npm install @pqblocks/browser-pqc-verifier` |
-| [`pqblocks-cbom-ccf`](cbom-ccf.md) | CycloneDX CBOM CCF conformance validator | `pip install pqblocks-cbom-ccf` |
-| [`pqblocks-fips-check`](fips-check.md) | FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM… | `pip install pqblocks-fips-check` |
-| [`pqblocks-pqc-acvp-runner`](pqc-acvp-runner.md) | NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js. | `npm install @pqblocks/pqc-acvp-runner` |
-
-### :material-chart-bell-curve-cumulative: Quantum-inspired
-
-| Package | What it does | Install |
-|---|---|---|
-| [`pqblocks-anneal-sa`](anneal-sa.md) | Simulated Annealing heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical… | `pip install pqblocks-anneal-sa` |
-| [`pqblocks-anneal-schedule`](anneal-schedule.md) | Quantum-inspired instance-adaptive simulated annealing with statistics-driven schedule generation for Ising and QUBO… | `pip install pqblocks-anneal-schedule` |
-| [`pqblocks-anneal-sqa`](anneal-sqa.md) | Simulated Quantum Annealing (Path-Integral Monte Carlo via Suzuki-Trotter decomposition) heuristic solver for Ising… | `pip install pqblocks-anneal-sqa` |
-| [`pqblocks-bifurcation`](bifurcation.md) | Simulated Bifurcation (ballistic and discrete) heuristic solver for Ising and QUBO problems. Quantum-inspired… | `pip install pqblocks-bifurcation` |
-| [`pqblocks-digital-anneal`](digital-anneal.md) | Digital Annealer-style parallel-trial heuristic solver for Ising and QUBO optimization problems. Quantum-inspired… | `pip install pqblocks-digital-anneal` |
-| [`pqblocks-population-anneal`](population-anneal.md) | Population Annealing Monte Carlo heuristic solver for Ising models and QUBO combinatorial optimization.… | `pip install pqblocks-population-anneal` |
-| [`pqblocks-qiea`](qiea.md) | Quantum-Inspired Evolutionary Algorithm (QIEA) with Q-bit representations and quantum rotation gates for Ising and… | `pip install pqblocks-qiea` |
-| [`pqblocks-qubo`](qubo.md) | Unified mathematical representation and converter library for Quadratic Unconstrained Binary Optimization (QUBO) and… | `pip install pqblocks-qubo` |
-| [`pqblocks-qubo-bench`](qubo-bench.md) | Benchmarking harness and standard instance loaders for quantum-inspired optimization algorithms against classical… | `pip install pqblocks-qubo-bench` |
-| [`pqblocks-sparse-bifurcation`](sparse-bifurcation.md) | Sparse Discrete Simulated Bifurcation (dSB) heuristic solver for large-scale Ising and QUBO combinatorial optimization. | `pip install pqblocks-sparse-bifurcation` |
+</div>

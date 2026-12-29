@@ -117,4 +117,5 @@ jobs:
           git push
 
       - run: mkdocs build --strict
+      - run: python3 scripts/check_packages.py site
       - run: mkdocs gh-deploy --force --no-history

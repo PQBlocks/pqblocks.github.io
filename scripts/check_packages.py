@@ -1,0 +1,64 @@
+"""Check the built catalog against its release feed and the Rust guide inventory."""
+import json
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+
+from gen_docs import RUST_GUIDES, SITE, is_sdk, short
+
+
+class Catalog(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.items = {}
+        self.tags = None
+        self.canonical = []
+        self.filters = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "article" and "data-tags" in attrs:
+            self.tags = set(attrs["data-tags"].split())
+        if tag == "button" and "data-filter" in attrs:
+            self.filters.add(attrs["data-filter"])
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical.append(attrs["href"])
+        if tag == "a" and self.tags is not None:
+            href = attrs["href"]
+            assert href not in self.items, href
+            self.items[href] = self.tags
+
+    def handle_endtag(self, tag):
+        if tag == "article":
+            self.tags = None
+
+
+def check(site):
+    released = json.loads((site / "catalog.json").read_text())["packages"]
+    catalog = Catalog()
+    catalog.feed((site / "packages/index.html").read_text())
+    expected = {short(p) + "/" for p in released}
+    rust = {"rust/" + slug + "/" for slug, _, _ in RUST_GUIDES}
+    assert set(catalog.items) == expected | rust
+    assert {"SDK", "Python", "npm", "Nim", "Rust", "Quantum-inspired"} <= catalog.filters
+    for p in released:
+        tags = catalog.items[short(p) + "/"]
+        assert ("SDK" in tags) == is_sdk(p), p["package"]
+        assert ("Quantum-inspired" in tags) == (p["kind"] == "optimizer"), p["package"]
+        assert p["ecosystem"] in {t.lower() for t in tags}, p["package"]
+    urls = [node.text for node in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc")]
+    for href, tags in catalog.items.items():
+        path = site / "packages" / href / "index.html"
+        assert path.is_file(), path
+        if href in rust:
+            assert tags == {"Rust"}
+            page = Catalog()
+            page.feed(path.read_text())
+            url = f"{SITE}/packages/{href}"
+            assert page.canonical == [url] and urls.count(url) == 1, href
+    print(f"Verified {len(released)} catalog entries and {len(rust)} Rust guide routes.")
+
+
+if __name__ == "__main__":
+    check(Path(sys.argv[1] if len(sys.argv) > 1 else "site"))

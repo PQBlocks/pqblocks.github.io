@@ -505,6 +505,54 @@ def area_page(area, pkgs):
     return "\n".join(out) + "\n"
 
 
+# These guides have no public registry entry. Keep them out of release totals.
+RUST_GUIDES = [
+    ("verify", "Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest.", "Developer preview"),
+    ("spki", "Identify the algorithm and intended role of a public key in a certificate.", "Developer preview"),
+    ("tls-evidence", "Record which key exchange a Rust TLS connection actually negotiated.", "Developer preview"),
+]
+
+
+def package_browser(pkgs):
+    rows = []
+    for p in pkgs:
+        tags = [{"python": "Python", "npm": "npm", "nim": "Nim", "rust": "Rust"}[p["ecosystem"]]]
+        if is_sdk(p):
+            tags.append("SDK")
+        if p["kind"] == "optimizer":
+            tags.append("Quantum-inspired")
+        if p.get("has_c_sdk"):
+            tags.append("C")
+        rows.append((short(p), p["summary"], tags, p["install"], p["area"]))
+    rust = [(f"rust/{slug}", summary, ["Rust"], status, "Rust") for slug, summary, status in RUST_GUIDES]
+    filters = ["All", "SDK", "Python", "npm", "Nim", "Rust", "Quantum-inspired", "C"]
+    parts = ['<div class="pkg-browser">',
+             '<div class="pkg-controls" hidden>',
+             '<label>Find a package<input type="search" placeholder="Search by name or task" autocomplete="off"></label>',
+             '<div role="group" aria-label="Filter packages">']
+    for tag in filters:
+        count = sum(tag == "All" or tag in row[2] for row in rows + rust)
+        parts.append(f'<button type="button" data-filter="{tag}" aria-pressed="{str(tag=="All").lower()}">{tag} <small>{count}</small></button>')
+    parts += ['</div><p role="status"></p><button type="button" data-reset>Clear filters</button></div>']
+    for area, group, guide in [("Rust", rust, None)] + [(a[0], rows, a[1]) for a in AREAS]:
+        parts.append(f'<section><h2 id="pkg-{slugify(area, "-")}">{escape(area)}</h2>')
+        if area == "Rust":
+            parts.append('<p>These developer previews use local source checkouts. Registry releases are tracked separately.</p>')
+        else:
+            parts.append(f'<a href="{guide}/">Explore the {escape(area)} guide →</a>')
+        for slug, summary, tags, detail, category in group:
+            if category != area:
+                continue
+            badges = "".join(f'<span>{tag}</span>' for tag in tags)
+            name = "pqblocks-" + slug.split("/")[-1]
+            label = "strong" if area == "Rust" else "code"
+            parts.append(f'<article data-tags="{" ".join(tags)}"><a href="{slug}/">{escape(name)}</a>'
+                         f'<div>{badges}</div><p>{escape(summary)}</p>'
+                         f'<{label}>{escape(detail)}</{label}></article>')
+        parts.append('</section>')
+    return "\n".join(parts + ["</div>\n"])
+
+
 def index_page(pkgs):
     schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "PQBlocks package catalog",
               "numberOfItems": len(pkgs),
@@ -514,19 +562,12 @@ def index_page(pkgs):
                  "Compare PQBlocks packages for cryptography, migration, interoperability, conformance testing "
                  "and quantum-inspired optimization. Find install commands.", schema),
            "# Package catalog\n", figure("index", " pqb-figure--large"),
-           '<p class="pqb-lead">Browse %d packages for post-quantum cryptography and quantum-inspired '
-           "optimization. Choose a package to see installation steps, examples and limitations.</p>\n" % len(pkgs),
-           '<div class="grid cards" markdown>\n']
+           '<p class="pqb-lead">Explore %d published packages and %d Rust guides. '
+           "Search by task or filter by runtime and product type.</p>\n" % (len(pkgs), len(RUST_GUIDES)),
+           package_browser(pkgs)]
     sdks = [p for p in pkgs if is_sdk(p)]
     if sdks:
-        out.append("-   :material-cube-scan:{ .lg .middle } __[Software Development Kits](sdks.md)__ · %d SDKs\n\n    ---\n\n    "
-                   "Compare SDKs for hybrid cryptography, certificate verification and conformance checks.\n" % len(sdks))
-    for name, slug, icon, scope in AREAS:
-        n = sum(1 for p in pkgs if p["area"] == name)
-        out.append("-   :%s:{ .lg .middle } __[%s](%s.md)__ · %d packages\n\n    ---\n\n    %s\n" % (icon, name, slug, n, scope))
-    out.append("</div>\n")
-    if sdks:
-        out += ["## :material-cube-scan: Software Development Kits (SDKs)\n",
+        out += ['<div class="pkg-comparison" markdown>\n', "## :material-cube-scan: Software Development Kits (SDKs)\n",
                 "Choose an SDK by task and runtime.\n",
                 "| SDK | What it provides | Language & Runtime | Install |",
                 "|---|---|---|---|"]
@@ -547,14 +588,8 @@ def index_page(pkgs):
             "| `pqc-cbom-cyclonedx-cli-sdk` | TypeScript & Python | Programmatic SDK for CycloneDX 1.6 CBOM generation and CNSA 2.0 readiness scoring. | In development |",
             "| `pqc-attestation-sdk` | Python & Rust | Hardware enclave attestation quote verification and post-quantum token derivation. | Planned |",
             "",
-            "[Explore the complete SDK portfolio, architecture, and guides →](sdks.md){ .md-button }\n",
-            "## :material-view-grid-outline: Modular Building Blocks by Area\n"
+            "[Explore the complete SDK portfolio, architecture, and guides →](sdks.md){ .md-button }\n", "</div>\n",
         ]
-    for name, slug, icon, _ in AREAS:
-        out += ["### :%s: %s\n" % (icon, name), "| Package | What it does | Install |", "|---|---|---|"]
-        out += ["| [`%s`](%s.md) | %s | `%s` |" % (p["package"], short(p), desc(p["summary"], 120), p["install"])
-                for p in pkgs if p["area"] == name]
-        out.append("")
     return "\n".join(out)
 
 
@@ -576,6 +611,9 @@ def llms(pkgs, full):
             "- [Atlas text index](%s/algorithms/llms.txt): individual guides, walkthroughs and sources" % PROJECT,
             "- [Atlas JSON](%s/algorithms/algorithms.json): roles, variants and publication status" % PROJECT,
             "- [Quantum software directory](%s/quantum-software/): software by task and method" % PROJECT,
+            "- [Rust guides](%s/packages/#pkg-rust): local developer previews" % SITE,
+            *[f"  - [pqblocks-{slug}]({SITE}/packages/rust/{slug}/): {summary} ({status})"
+              for slug, summary, status in RUST_GUIDES],
             "- [Package data](%s/catalog.json): release, runtime, import and verification fields" % SITE,
             "- [Choose a package](%s/choose/): find a package by task" % SITE,
             "- [Security and verification](%s/security/): reports and limitations" % SITE,
@@ -768,6 +806,8 @@ def write_nav(pkgs):
     """Rewrite the Packages section of mkdocs.yml so new packages appear without hand edits."""
     nav = ["  - Packages:", "    - packages/index.md", "    - Which package do I need?: choose.md"]
     sdks = [p for p in pkgs if is_sdk(p)]
+    nav.append("    - Rust:")
+    nav.extend(f"      - pqblocks-{slug}: packages/rust/{slug}.md" for slug, _, _ in RUST_GUIDES)
     if sdks:
         nav += ["    - Software Development Kits (SDKs):", "      - Overview: packages/sdks.md"]
         for p in sdks:

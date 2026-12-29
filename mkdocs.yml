@@ -83,9 +83,11 @@ extra:
       name: PQBlocks on PyPI
 
 extra_css:
+  - stylesheets/packages.css
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/packages.js
   - assets/vendor/hairline/kernel.js
   - javascripts/hairline-registry.js
   - assets/figures/catalog-shape.js
@@ -157,6 +159,10 @@ nav:
   - Packages:
     - packages/index.md
     - Which package do I need?: choose.md
+    - Rust:
+      - pqblocks-verify: packages/rust/verify.md
+      - pqblocks-spki: packages/rust/spki.md
+      - pqblocks-tls-evidence: packages/rust/tls-evidence.md
     - Software Development Kits (SDKs):
       - Overview: packages/sdks.md
       - pqblocks-core: packages/core.md
