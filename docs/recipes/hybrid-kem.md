@@ -65,3 +65,4 @@ Both secrets feed one HKDF-SHA256 combiner, so an attacker must recover **both**
 ## Related
 
 - [`pqblocks-primitives`](../packages/primitives.md) · [`pqblocks-core`](../packages/core.md) (native hybrid SDK) · [`pqblocks-files`](../packages/files.md)
+- Use this pattern for [file encryption and recovery](encrypt-files.md) with separate recipient keys.

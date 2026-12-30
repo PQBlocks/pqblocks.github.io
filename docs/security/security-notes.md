@@ -5,36 +5,34 @@ description: PQBlocks cryptography rules, audit and validation status, constant-
 
 # Security posture and limits
 
-<p class="pqb-lead">Honest caveats build expert trust. These rules apply to every PQBlocks package; each package's <code>SECURITY_NOTES.md</code> adds its own specifics.</p>
+Before you deploy a PQBlocks package, identify the exact release, the operation you rely on and the evidence for that operation. A passing test for one step rarely covers the whole application.
 
-## Cryptography rules
+## What does a passing result establish?
 
-Every package follows the organisation's [cryptography policy](https://github.com/PQBlocks/.github/blob/main/CRYPTO-POLICY.md). A contribution that breaks a rule is not merged.
+| If your application uses… | What you can check | What you still need to establish |
+|---|---|---|
+| [Hybrid key exchange](../packages/core.md) | Both peers derived the same shared secret in the example. | How your protocol authenticates the peer and binds the exchange to the session. |
+| [Certificate timestamp verification](../packages/ct-verify.md) | The timestamp signature verifies under the supplied log key. | Why you trust that key and whether the certificate appears in the log. |
+| [TLS handshake evidence](../packages/rust/tls-evidence.md) | Which group a particular connection reports. | Whether other clients, endpoints or resumed connections behave the same way. |
+| [Policy checks](../packages/policy.md) | Which inventory entries matched a rule. | Whether the inventory covers every deployment and which entries are active. |
 
-1. **No novel cryptography.** Only standardised or peer-reviewed algorithms: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) and established classical primitives.
-2. **Prefer audited implementations.** Bind to maintained libraries such as liboqs and pyca/cryptography rather than re-implementing primitives.
-3. **Hybrid by default.** Combine post-quantum and classical algorithms where the protocol allows. Downgrade to classical-only must be explicit, never silent.
-4. **Official vectors are the reference.** NIST ACVP / KAT and Wycheproof vectors, vendored byte-for-byte with source and hash.
-5. **Secrets stay secret.** No secret material in logs, exceptions or `repr`. Key and nonce randomness comes from the operating system CSPRNG.
-6. **Fail loudly.** Malformed or hostile input is rejected with a typed error before any cryptographic operation.
-7. **No overclaiming.** Never "certified", "FIPS-validated", "unbreakable" or "quantum-proof".
-8. **Disclose limits.** Constant-time behaviour, side-channel posture and audit status are written down per package.
+## Review a release
 
-## Status at a glance
+1. Start from the [package catalog](../packages/index.md). Match the installed version to its source tag and read the release’s `SECURITY_NOTES.md` and `SECURITY.md` where available.
+2. Check the provider, platform and build features used by the [verification report](verification-reports.md). Reproduce the relevant test in your deployment environment and record any differences.
+3. Check failure handling. For example, the [file encryption recipe](../recipes/encrypt-files.md) shows how to check recovery. Verify that an unsuccessful operation cannot overwrite the only usable copy of a file.
 
-| Property | Status |
-|---|---|
-| **Validation** | No package is FIPS 140-3 / CMVP validated, and none claims to be. |
-| **External audit** | Not yet externally audited. Packages are self-verified; see each `VERIFICATION_REPORT.md`. |
-| **Maturity** | Stable (v1 ready). Rigorously tested against NIST standards and official test vectors with stable public APIs. |
-| **Primitives** | Post-quantum algorithms come from maintained implementations (liboqs); classical ones from pyca/cryptography. |
-| **Constant-time** | Inherited from the underlying implementation for primitive operations. Python glue code is not constant-time. Each package documents its status. |
-| **Side channels** | Power and electromagnetic side-channel defences are out of scope for these software packages. |
-| **Quantum-inspired packages** | Optimisation algorithms only. No security properties are claimed. |
+## Audit and validation limits
+
+The [cryptography policy](https://github.com/PQBlocks/.github/blob/main/CRYPTO-POLICY.md) describes the engineering rules. The [security policy](https://github.com/PQBlocks/.github/blob/main/SECURITY.md) makes no external audit or FIPS validation claim unless the specific package documents one. A test vector checks an expected result. It does not establish constant-time execution, key erasure or resistance to physical side channels.
+
+Review those properties for the actual provider and calling code. For example, a library may erase a native buffer while a copy remains in a managed runtime. Keep secret material out of application logs and error reports.
+
+Quantum-inspired optimization packages solve mathematical problems and provide no cryptographic protection.
 
 ## Supported versions
 
-All active package releases receive continuous security maintenance and updates in accordance with our coordinated vulnerability disclosure policy.
+During the 0.x series, only the latest minor release of each package receives security fixes. Check the affected repository for release-specific guidance.
 
 ## Reporting a vulnerability
 

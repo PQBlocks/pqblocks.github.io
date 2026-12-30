@@ -3,6 +3,8 @@
   def: >-
     Post-quantum cryptography is public-key cryptography designed to resist attacks by large quantum
     computers while running on ordinary computers. The first NIST standards are ML-KEM, ML-DSA and SLH-DSA.
+  see: >-
+    Compare [standardized replacements for RSA and ECC](answers/what-replaces-rsa-and-ecc.md) by operation.
 - term: Cryptographically relevant quantum computer (CRQC)
   def: >-
     A cryptographically relevant quantum computer is a quantum computer large and reliable enough to run
@@ -14,26 +16,34 @@
     polynomial time, which breaks RSA, Diffie–Hellman, DSA and elliptic-curve cryptography.
 - term: Grover's algorithm
   def: >-
-    Grover's algorithm is a quantum search algorithm with a quadratic speed-up. It roughly halves the
-    effective strength of symmetric keys, which is why CNSA 2.0 requires AES-256 rather than AES-128.
+    Grover's algorithm gives a quadratic query speedup for unstructured search in an ideal quantum model.
+    That estimate alone does not describe the cost of running a search on physical hardware. CNSA 2.0 specifies AES-256.
 - term: Harvest now, decrypt later
   def: >-
     Harvest now, decrypt later is the attack of recording encrypted data today in order to decrypt it once
     a cryptographically relevant quantum computer exists. It makes post-quantum key establishment urgent for
     data that must stay confidential for years.
+  see: >-
+    See how retention periods affect [key exchange deadlines](answers/diffie-hellman.md) and [file encryption](recipes/encrypt-files.md).
 - term: ML-KEM (FIPS 203)
   def: >-
     ML-KEM is the NIST-standard lattice-based key-encapsulation mechanism, formerly CRYSTALS-Kyber. ML-KEM-768
     has a 1,184-byte public key, a 1,088-byte ciphertext and a 32-byte shared secret; ML-KEM-1024 is the CNSA 2.0
     parameter set.
+  see: >-
+    Check the [ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final) or run the [hybrid key exchange example](recipes/hybrid-kem.md).
 - term: ML-DSA (FIPS 204)
   def: >-
     ML-DSA is the NIST-standard lattice-based digital signature algorithm, formerly CRYSTALS-Dilithium.
     ML-DSA-65 has a 1,952-byte public key and a 3,309-byte signature; ML-DSA-87 is the CNSA 2.0 parameter set.
+  see: >-
+    Read [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) or [sign a token in Python](recipes/jwt-ml-dsa.md).
 - term: SLH-DSA (FIPS 205)
   def: >-
     SLH-DSA is the NIST-standard stateless hash-based signature algorithm, formerly SPHINCS+. Its security rests
     only on hash functions; signatures are large (7,856 bytes for SLH-DSA-SHA2-128s).
+  see: >-
+    Compare the parameter sets in [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final).
 - term: FN-DSA
   def: >-
     FN-DSA is the forthcoming NIST signature standard (FIPS 206) based on Falcon, with smaller signatures than
@@ -50,11 +60,14 @@
 - term: Hybrid key exchange
   def: >-
     Hybrid key exchange combines a post-quantum KEM and a classical key agreement, such as ML-KEM-768 with
-    X25519, and derives one secret from both, so the result stays secure if either component is broken.
+    X25519, and derives one secret from both. The intended protection depends on how the protocol combines
+    the two results and authenticates the peers.
 - term: X25519MLKEM768
   def: >-
     X25519MLKEM768 is the hybrid key-exchange group used in TLS 1.3 that combines X25519 with ML-KEM-768.
-    It is the most widely deployed post-quantum mechanism on the web.
+    A client can advertise this group even when the server selects a different one.
+  see: >-
+    [Inspect the negotiated TLS group](packages/tls-interop.md) and record the client and server versions.
 - term: Composite signature
   def: >-
     A composite signature pairs a post-quantum and a classical signature (for example ML-DSA-65 with Ed25519)
@@ -67,6 +80,8 @@
   def: >-
     A Cryptography Bill of Materials is a machine-readable inventory of the algorithms, keys, protocols and
     certificates a system uses, typically in CycloneDX format. It is the basis for migration planning and audit.
+  see: >-
+    [Generate an inventory from source code](recipes/crypto-audit.md) and review the findings before setting policy.
 - term: CycloneDX
   def: >-
     CycloneDX is an OWASP standard for bills of materials. Version 1.6 includes cryptographic assets, which is
@@ -83,6 +98,8 @@
   def: >-
     NIST IR 8547 is NIST's final guidance (October 2026) on transitioning to post-quantum cryptography. It
     deprecates quantum-vulnerable public-key algorithms after 2030 and disallows them under NIST standards after 2035.
+  see: >-
+    Compare [NIST transition dates](answers/index.md) with the [US federal milestones](answers/federal-deadlines.md).
 - term: FIPS 140-3 and CMVP
   def: >-
     FIPS 140-3 is the US standard for cryptographic modules, and the Cryptographic Module Validation Program
@@ -107,6 +124,8 @@
   def: >-
     A QUBO (quadratic unconstrained binary optimisation) problem minimises a quadratic function of binary
     variables. Many scheduling, routing and selection problems can be written this way.
+  see: >-
+    [Work through a Max-Cut example](recipes/qubo-maxcut.md) to see how a binary choice becomes a graph partition.
 - term: Ising model
   def: >-
     An Ising model assigns spins of +1 or −1 to variables and minimises an energy with pairwise couplings and
@@ -119,3 +138,21 @@
   def: >-
     Quantum-inspired optimisation is classical algorithms modelled on quantum dynamics, such as annealing or
     bifurcation, run on ordinary hardware. It involves no quantum computer and has no security role.
+- term: Digital signature
+  def: >-
+    A digital signature lets a verifier check that a message matches a signature made with the corresponding
+    private key. The verifier also needs a trusted binding between the public key and the claimed signer.
+  see: >-
+    Compare the [ECDSA signature](answers/ecdsa-p256.md) and [ECDH key share](answers/diffie-hellman.md) in a TLS handshake.
+- term: Envelope encryption
+  def: >-
+    Envelope encryption protects a payload with a randomly generated symmetric key. Each recipient gets a
+    protected copy of that key, so the sender can encrypt a large file once for multiple recipients.
+  see: >-
+    [Encrypt and recover a file in Python](recipes/encrypt-files.md) using ML-KEM-768 and X25519.
+- term: Key establishment
+  def: >-
+    Key establishment is the process by which participants obtain shared secret keying material. A TLS
+    handshake can use a key agreement or a hybrid exchange for this step and a signature to authenticate the server.
+  see: >-
+    See [RFC 8446, section 2](https://www.rfc-editor.org/rfc/rfc8446.html#section-2) for the TLS 1.3 message sequence.

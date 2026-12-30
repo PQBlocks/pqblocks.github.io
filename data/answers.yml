@@ -6,6 +6,23 @@ source:
   url: https://csrc.nist.gov/pubs/ir/8547/final
   doi: https://doi.org/10.6028/NIST.IR.8547
 checked: 2026-12-14
+description: Compare NIST transition dates for RSA, ECDSA, EdDSA and Diffie-Hellman with US federal deadlines. Identify which replacement fits each use.
+lead: A single TLS connection can use two public-key algorithms with different jobs. Record each job separately before assigning a migration date.
+guide: |
+  ## Which date applies to my system?
+
+  | Evidence in your inventory | What to check |
+  |---|---|
+  | A certificate or a signed software release | Identify the signing scheme. Use the [ECDSA](ecdsa-p256.md), [EdDSA](ed25519.md) or [RSA](rsa.md) schedule. |
+  | A negotiated TLS group such as X25519 or secp256r1 | Check the [key establishment schedule](diffie-hellman.md) and how long the data needs to stay confidential. |
+  | An RSA key with no recorded purpose | Find the calling operation. [RSA signatures and key establishment](rsa.md) need different replacements. |
+  | A system operated for a US federal agency | Determine its impact classification and check the [federal milestones](federal-deadlines.md) before using the general dates. |
+
+  ## What changes after 2030 and 2035?
+
+  In [NIST IR 8547, section 4](https://csrc.nist.gov/pubs/ir/8547/final), **deprecated** means a data owner must assess the risk of continued use. **Disallowed** means the stated use is no longer permitted under the applicable guidance. The algorithms and parameter ranges in tables 2 and 4 enter those stages after 2030 and after 2035 respectively.
+
+  For an old archive, record whether you still create new signatures or only verify existing ones. NIST treats processing previously protected information as a separate category called **legacy use**. Check the applicable policy before assuming it permits that use.
 pages:
   - slug: rsa
     q: When will RSA be deprecated and disallowed?
@@ -30,7 +47,14 @@ pages:
     rows:
       - [ECDSA (FIPS 186), 112 bits or more, After 2030, After 2035, "Table 2, section 4.1.1"]
     replace: [ml-dsa, slh-dsa]
-    next: Organizations may keep using ECDSA while they migrate to the post-quantum signatures in Table 3.
+    next: |
+      Organizations may continue using ECDSA during the transition, subject to their applicable policy. For a signed software update, list every verifier that must accept a new signature, including older devices and recovery tools. Test a signed update on each before switching the release signer.
+
+      ## Does a P-256 entry always mean ECDSA?
+
+      In TLS 1.3, `ecdsa_secp256r1_sha256` in CertificateVerify identifies the signature scheme. A `secp256r1` entry in the server's key share identifies [ECDH key establishment](diffie-hellman.md). The same curve can appear in both places. Record these as two separate uses.
+
+      Compare [RFC 8446, section 4.4.3](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.3) with [section 4.2.8](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.8) when reading a handshake trace.
   - slug: ed25519
     q: When will EdDSA, including Ed25519, be deprecated and disallowed?
     description: NIST plans to deprecate EdDSA signatures, including Ed25519, after 2030 and disallow them under its standards after 2035.
@@ -52,14 +76,19 @@ pages:
       - [Finite-field DH and MQV (SP 800-56A), 112 bits or more, After 2030, After 2035, "Table 4, section 4.1.2"]
       - [Elliptic-curve DH and MQV (SP 800-56A), 112 bits or more, After 2030, After 2035, "Table 4, section 4.1.2"]
     replace: [ml-kem]
-    next: >-
-      Guidance for specific protocols may require or recommend quantum-resistant key establishment sooner,
-      because of harvest now, decrypt later attacks (section 4.1.2).
+    next: |
+      A protocol may require an earlier transition under section 4.1.2. If a report sent in 2027 must remain confidential for 15 years, its protection needs to last until 2042. A later server upgrade cannot change copies of the traffic already recorded. Include that retention period in your [cryptography inventory](../recipes/crypto-audit.md).
+
+      ## Which TLS field shows what the server used?
+
+      In a TLS 1.3 handshake with a key share, inspect the group selected in the final ServerHello. The client's list of supported groups shows what it offered. The server's selection tells you what the connection used. See [RFC 8446, section 4.2.8](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.8).
+
+      Record the endpoint, client version and selected group together. A single observation covers only that connection. Check the [certificate signature](ecdsa-p256.md) separately and compare the result with the [hybrid key exchange example](../recipes/hybrid-kem.md).
   - slug: federal-deadlines
-    q: Which post-quantum deadlines come before 2030 and 2035?
+    q: Which US federal systems have earlier post-quantum deadlines?
     description: High-impact US federal systems must adopt post-quantum key establishment by December 31, 2030, and digital signatures by December 31, 2031.
     short: >-
-      For federal high value assets, high impact systems and other systems with highly sensitive data,
+      For US federal high value assets and high impact systems,
       NIST IR 8547 states that Executive Order 14412 and OMB Memorandum M-26-15 require post-quantum key
       establishment by 31 December 2030 and post-quantum digital signatures by 31 December 2031.
     rows:
@@ -68,10 +97,14 @@ pages:
       - [TLS 1.3 support for federal agencies (EO 14306 and OMB M-26-15), 2 January 2030 at the latest, "Section 4 introduction"]
     cols: [Requirement, Deadline, Where in the source]
     replace: []
-    next: >-
-      The 2030 to 2035 window in NIST standards does not change these earlier deadlines. Whether they apply
-      to you depends on whether you operate or supply such systems; read the executive order and memorandum
-      themselves, which this page does not reproduce.
+    next: |
+      Start with the system's FIPS 199 impact assessment. A high rating for any one of confidentiality, integrity or availability makes the system high impact. Agencies must also prioritize other systems holding highly sensitive data, including information expected to remain mission-sensitive in 2030, and systems especially exposed to quantum risk.
+
+      [OMB Memorandum M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf) excludes national security systems. Suppliers should check their contract and confirm the system classification with the agency. The [executive order](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) and the memorandum set the scope of these milestones.
+
+      ## Does support for TLS 1.3 satisfy the migration requirement?
+
+      TLS 1.3 or a successor must be supported by the January milestone. A TLS 1.3 connection can still use classical [Diffie-Hellman key establishment](diffie-hellman.md) and an [ECDSA signature](ecdsa-p256.md). Track protocol support, negotiated key exchange and signature migration separately. Section 4 of the memorandum explains the role of TLS.
   - slug: what-replaces-rsa-and-ecc
     q: What replaces RSA and elliptic-curve cryptography?
     description: Compare NIST post-quantum replacements for RSA and ECC. ML-KEM establishes shared secrets, while ML-DSA and SLH-DSA provide digital signatures.

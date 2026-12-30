@@ -264,7 +264,11 @@ def install_tabs(p):
                          "PyPI release is staged. The import name and API are identical either way.\n" % p["package"])
 
     # native C SDK
-    if p.get("has_c_sdk") or p.get("install_c"):
+    if p["package"] == "pqblocks-core":
+        lines += ['=== "Native SDK"\n',
+                  "    The [C headers](%s/tree/main/src) describe the native API. "
+                  "The Python package includes the Linux x86-64 shared libraries.\n" % p["url"]]
+    elif p.get("has_c_sdk") or p.get("install_c"):
         headers_str = ", ".join("`%s`" % h for h in p.get("c_headers", [])) or "headers in `include/`"
         lines += [
             '=== "C / Native SDK"\n',
@@ -368,6 +372,10 @@ def chooser_page(pkgs):
     return "\n".join(out)
 
 
+with open(os.path.join(ROOT, "data", "package-guides.yml"), encoding="utf-8") as source:
+    PACKAGE_GUIDES = yaml.safe_load(source)
+
+
 def package_page(p, siblings):
     a = area_of(p["area"])
     intro = [l for l in p["intro"] if not l.lower().startswith(("**status", "status:"))]
@@ -392,6 +400,10 @@ def package_page(p, siblings):
         runtime_row = "    | **Python** | %s |" % (p.get("python") or "3")
 
     description = DESCRIPTIONS.get(p["package"], p["summary"])
+    guide = PACKAGE_GUIDES.get(short(p))
+    if guide:
+        description = guide["description"]
+        intro = [guide["intro"].strip()]
     body = [front(title, description, software_schema(p, description)),
             "# %s\n" % p["package"],
             '<p class="pqb-lead" markdown>%s</p>\n' % description,
@@ -438,6 +450,8 @@ def package_page(p, siblings):
         body.append('!!! danger "Use fixed seeds only for tests"\n    This example uses a fixed seed for '
                     "repeatable results. For production keys, use a cryptographic library with fresh "
                     "randomness from the operating system.\n")
+    if guide:
+        body += ["## " + guide["question"] + "\n", guide["result"]]
     if p["examples"]:
         body += ["## Examples\n", "Runnable scripts in the repository:\n"]
         body += ["- [`examples/%s`](%s/blob/main/examples/%s)" % (e, p["url"], e) for e in p["examples"]]
@@ -478,13 +492,13 @@ def answers_pages(pkgs):
                 assert pkg in names, "answers.yml names an unpublished package: %s" % pkg
                 body.append("- **%s** ([%s](%s)) for %s. In PQBlocks: [`%s`](../packages/%s.md)." % (n, std, url, use, pkg, pkg[len("pqblocks-"):]))
             body.append("")
-        body += ["## What to do with this\n", " ".join(pg["next"].split()) + "\n",
+        body += ["## What to do with this\n", pg["next"].strip() + "\n",
                  "To find where your own code uses it, follow [How to check if my app still uses RSA or ECC](../recipes/crypto-audit.md) "
                  "or see [which package do I need](../choose.md).\n", foot]
         open(os.path.join(out_dir, pg["slug"] + ".md"), "w", encoding="utf-8").write("\n".join(body))
-    idx = [front("Post-quantum deadline answers", "Short answers on when RSA, elliptic-curve and Diffie-Hellman cryptography are deprecated or disallowed, each tied to its source."),
-           "# Post-quantum answers\n",
-           '<p class="pqb-lead">Short answers to what people ask about deadlines and replacements. Each page quotes the standard it comes from, names the table or section, and shows the date it was last checked.</p>\n']
+    idx = [front("Post-quantum migration deadlines and replacements", d["description"]),
+           "# Post-quantum migration deadlines and replacements\n",
+           '<p class="pqb-lead">%s</p>\n' % d["lead"], d["guide"].strip(), "\n## All questions\n"]
     idx += ["- [%s](%s.md)" % (pg["q"], pg["slug"]) for pg in d["pages"]]
     idx += ["", foot]
     open(os.path.join(out_dir, "index.md"), "w", encoding="utf-8").write("\n".join(idx))
@@ -721,9 +735,12 @@ def glossary_page():
                                               "inDefinedTermSet": url} for t in terms]}
     out = [front("Post-quantum glossary", "Plain definitions of post-quantum terms: ML-KEM, ML-DSA, SLH-DSA, hybrid "
                  "key exchange, X25519MLKEM768, CBOM, CNSA 2.0, NIST IR 8547, ACVP, QUBO and more.", schema),
-           "# Glossary\n", '<p class="pqb-lead">The terms used across PQBlocks, each in a sentence or two.</p>\n']
+           "# Post-quantum glossary\n",
+           '<p class="pqb-lead">Look up the terms in a TLS handshake, a cryptography inventory or a migration plan. Each linked example shows where the distinction matters in practice.</p>\n']
     for t in sorted(terms, key=lambda t: t["term"].lower()):
-        out += ["### %s\n" % t["term"], t["def"].strip() + "\n"]
+        out += ["## %s\n" % t["term"], t["def"].strip() + "\n"]
+        if t.get("see"):
+            out.append(t["see"].strip() + "\n")
     open(os.path.join(DOCS, "glossary.md"), "w", encoding="utf-8").write("\n".join(out))
     return len(terms)
 

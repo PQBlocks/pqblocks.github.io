@@ -1,0 +1,126 @@
+# Hand-reviewed notes for the exact quickstarts in data/catalog.json.
+binary-cbom:
+  description: Inspect a compiled ELF file for cryptographic markers with Python and review the resulting inventory alongside a source scan.
+  intro: |
+    Use this scanner when the artifact you ship is a binary. Keep its digest and build identifier with the report so a reviewer can trace a finding to one release. If you also have the source, [scan the matching revision](../recipes/crypto-audit.md) and compare the findings.
+  question: Does a P-384 marker prove that a binary signs data?
+  result: |
+    The example puts a literal `P-384` string in a synthetic ELF file. Version 0.1.0 reports one component, `ECDSA (P-384)`. The program never signs a message. A matching string alone cannot establish which operation runs or whether that code path is reachable.
+
+    Inspect `doc["components"]` before the temporary file is deleted. As a control, replace `P-384` with five spaces and repeat the scan. With this single change, version 0.1.0 returns zero components for the fixture. Confirm the operation in the build inputs or runtime evidence before assigning a [migration priority](crypto-deprecation.md).
+cnsa-evidence:
+  description: Generate a CNSA 2.0 review pack from scan data and a lockfile, then check each requirement against the evidence behind it.
+  intro: |
+    Give a reviewer the scan findings and lockfile for the same release. The example builds a software bill of materials, a cryptographic inventory, a requirements matrix and a migration plan. The grades and years in the sample input are fixture data. Replace them with documented assessments before sharing a report.
+  question: Why does the report say complete when RSA-2048 has grade D?
+  result: |
+    The last line supplies `complete` as a fallback when the matrix has no `status` key. Version 0.1.0 returns five requirement rows for this example. Inspect them directly before making a release decision.
+
+    ```python
+    for requirement, row in matrix.items():
+        print(requirement, row["algorithm"], row["evidence"], row["grade"])
+    ```
+
+    The signature row reads `signature RSA-2048 found D`. Here `found` means the input contains evidence for that row. A reviewer still needs to decide whether the algorithm meets the applicable requirement. For an automated decision, [evaluate assets against a policy](policy.md).
+agility:
+  description: Calculate a crypto-agility score from a CycloneDX CBOM in Python and isolate which dimensions changed between two builds.
+  intro: |
+    When a readiness score drops in CI, check whether the inventory changed before blaming a code change. Compare [source scans](scan.md) from the same scope and scanner version. Save the component list, scoring profile and five dimension values with each build.
+  question: Where do the 75 points come from?
+  result: |
+    Run `print(dims)` after the example. With version 0.1.0 and the default profile, the single component produces the following breakdown.
+
+    | Dimension | Value | Weight | Points |
+    | --- | ---: | ---: | ---: |
+    | Inventory completeness | 0.50 | 20% | 10 |
+    | Algorithm compliance | 1.00 | 25% | 25 |
+    | Architectural decoupling | 1.00 | 25% | 25 |
+    | Toolchain readiness | 0.50 | 15% | 7.5 |
+    | Governance | 0.50 | 15% | 7.5 |
+
+    The example prints a literal `Grade A`. The function returns a numeric score and dimensions. For a nonempty inventory the default [scoring code](https://github.com/PQBlocks/crypto-agility/blob/main/src/pqblocks_agility/cars_scoring.py) assigns 0.50 to inventory completeness, toolchain readiness and governance. Collect separate evidence for those dimensions before using the score in a [policy decision](policy.md).
+crypto-deprecation:
+  description: Look up the status of RSA-3072 on two dates in Python and separate a package calendar entry from an applicable transition deadline.
+  intro: |
+    Use a dated lookup when a release will stay in service beyond a planned migration. Keep the algorithm and jurisdiction fixed, then query both the deployment date and expected retirement date. Preserve the library version and source citation with each result.
+  question: What changed between the two RSA-3072 queries?
+  result: |
+    | Query date | Version 0.1.0 result |
+    | --- | --- |
+    | 2025-06-15 | `acceptable` |
+    | 2031-01-15 | `deprecated` |
+
+    Those two observations bracket a change in the package calendar. They do not establish an exact cutoff or a binding deadline. The function receives no details of the RSA operation, system or contract. Check the cited publication's revision, status and scope against the [federal transition guidance](../answers/federal-deadlines.md) before adding a [release rule](policy.md).
+policy:
+  description: Evaluate a declared key exchange against a Python policy profile, inspect the verdict and check what evidence a TLS release gate still needs.
+  intro: |
+    Give each asset a reference that can be traced to an observation. In this example `tls-session-1` is a label supplied by the caller. The call to `evaluate` uses the algorithm and usage class on that record. It never connects to a server.
+  question: What does a passing key exchange rule cover?
+  result: |
+    The bundled profile in version 0.1.0 returns `pass` for one declared `ML-KEM-768+X25519` key exchange and records zero violations. A passing result describes that profile's handling of one input. It cannot establish CNSA 2.0 compliance for a deployment.
+
+    1. Check the negotiated group in the [TLS handshake evidence](rust/tls-evidence.md). Keep an unknown group unresolved.
+    2. Compare the asset count with the inventory you expected to evaluate. Investigate missing sessions separately.
+    3. Preserve the policy version and the source observation alongside the verdict in your [review pack](cnsa-evidence.md).
+ct-verify:
+  description: Parse a signed certificate timestamp in Python, verify its ML-DSA-65 signature and test rejection of a modified signature.
+  intro: |
+    Use the paired checks below when integrating a Certificate Transparency (CT) verifier. The example constructs a signed certificate timestamp (SCT) locally, so you control the signing key, encoded fields and checkpoint. This lets you distinguish a decoding failure from a signature failure.
+  question: What can the verifier establish about this timestamp?
+  result: |
+    | Check | Expected observation |
+    | --- | --- |
+    | Parse the original bytes | The algorithm identifier decodes to `ML-DSA-65`. |
+    | Verify with the generated public key | The verifier returns `PASS`. |
+    | Flip the final signature bit and reuse the key | The verifier returns `REJECT` with `invalid_signature`. |
+
+    The example uses a zero-filled log identifier and encodes its own checkpoint time. It provides neither an independently trusted log key nor a Merkle inclusion proof. Keep log trust and inclusion checks separate from signature verification. For a standalone signed message, see [post-quantum signature verification](post-quantum-verify.md).
+core:
+  description: Load the native ML-KEM-768 and X25519 hybrid KEM from Python on Linux, diagnose shared library errors and run a full key exchange example.
+  intro: |
+    Start here when the Python import succeeds but the native library fails to load. The [SDK platform notes](https://github.com/PQBlocks/hybrid-sdk/blob/main/README.md) describe Linux x86-64 binaries. The example asks the operating system to load a specific shared object from the installed package.
+  question: Did the two parties derive the same secret?
+  result: |
+    The success message only confirms that the constructor returned a handle. No keys or ciphertexts have been exchanged yet.
+
+    | Last successful step | What to check next |
+    | --- | --- |
+    | `import pqblocks_core` | Print `lib_path` and confirm the installed package contains `libpqblocks_kem.so`. |
+    | The file exists but `ctypes.CDLL` raises `OSError` | Read the loader error. Check the CPU architecture and whether it can resolve `liboqs.so.9`. |
+    | The constructor returns a handle | Run the [native exchange example](https://github.com/PQBlocks/hybrid-sdk/blob/main/examples/01_hybrid_kem_exchange.py) to exercise key generation, encapsulation and decapsulation. |
+
+    For a separate Python implementation with `pqblocks-primitives`, follow the [hybrid key exchange recipe](../recipes/hybrid-kem.md).
+openpgp:
+  description: Test an OpenPGP session key round trip, encrypted payload and composite signature in Python, then plan a cross-implementation check.
+  intro: |
+    Test the packet operations separately so you can tell whether a failure concerns the recipient key, the encrypted data or the signed message. The example uses a fixed 32-byte session key for repeatability. **Never reuse that key for real messages.** Generate a fresh random session key for each message.
+  question: Which bytes does the composite signature cover?
+  result: |
+    The example signs the literal bytes `release manifest`. The encrypted payload contains `post-quantum OpenPGP payload`. Verifying the first string says nothing about who produced the second.
+
+    1. Check that the recipient recovers the original session key from the public-key encrypted session key packet.
+    2. Check that the encrypted data packet decodes to the original payload. The example passes the original session key to the decoder after checking equality.
+    3. For a release workflow, sign the exact manifest you distribute and verify that its digest entry matches the artifact.
+
+    Both ends of the round trip use the same library. Before shipping, exchange fixtures in both directions with your intended recipient software. For a separate file encryption workflow, see the [file encryption recipe](../recipes/encrypt-files.md).
+qubo:
+  description: Evaluate a four-node Max-Cut example in Python and compare the graph cut size with the Ising and converted QUBO energies.
+  intro: |
+    For a small graph you can check a solver result by counting edges. Draw a square with vertices 0, 1, 2 and 3 in order. The sample assigns 0 and 2 to one side and 1 and 3 to the other. Every edge crosses the partition.
+  question: Why does a cut of four edges print an energy of −2?
+  result: |
+    Check the objective in each representation before using the energy as a cut size. Append this comparison to the quickstart.
+
+    ```python
+    for bits in [sample, dict.fromkeys(G, 0)]:
+        spins = {node: 2 * bit - 1 for node, bit in bits.items()}
+        cut = sum(bits[u] != bits[v] for u, v in G.edges)
+        print(cut, bqm_ising.energy(spins), bqm_qubo.energy(bits))
+    ```
+
+    | Assignment | Crossing edges | Ising energy | Converted QUBO energy |
+    | --- | ---: | ---: | ---: |
+    | Alternating | 4 | −4.0 | −2.0 |
+    | All zero | 0 | 0.0 | 0.0 |
+
+    Version 0.1.0 gives different energies for the same alternating partition. These two cases do not establish a general conversion factor. Use the graph itself to score candidate cuts and test your own conversion before [benchmarking a solver](qubo-bench.md). See the [Max-Cut recipe](../recipes/qubo-maxcut.md) for the full workflow.

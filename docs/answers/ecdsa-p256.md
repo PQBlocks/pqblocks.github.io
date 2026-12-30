@@ -20,7 +20,13 @@ description: "NIST plans to deprecate ECDSA P-256 signatures after 2030 and disa
 
 ## What to do with this
 
-Organizations may keep using ECDSA while they migrate to the post-quantum signatures in Table 3.
+Organizations may continue using ECDSA during the transition, subject to their applicable policy. For a signed software update, list every verifier that must accept a new signature, including older devices and recovery tools. Test a signed update on each before switching the release signer.
+
+## Does a P-256 entry always mean ECDSA?
+
+In TLS 1.3, `ecdsa_secp256r1_sha256` in CertificateVerify identifies the signature scheme. A `secp256r1` entry in the server's key share identifies [ECDH key establishment](diffie-hellman.md). The same curve can appear in both places. Record these as two separate uses.
+
+Compare [RFC 8446, section 4.4.3](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.3) with [section 4.2.8](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.8) when reading a handshake trace.
 
 To find where your own code uses it, follow [How to check if my app still uses RSA or ECC](../recipes/crypto-audit.md) or see [which package do I need](../choose.md).
 

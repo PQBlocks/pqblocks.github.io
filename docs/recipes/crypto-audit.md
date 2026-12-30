@@ -54,3 +54,4 @@ The package also ships a command-line scanner that writes CBOM and SARIF for a d
 - [`pqblocks-cbom`](../packages/cbom.md): enrich the CBOM with quantum-safety and CNSA 2.0 classifications
 - [`pqblocks-policy`](../packages/policy.md): fail CI when a forbidden algorithm appears
 - [`pqblocks-cnsa-evidence`](../packages/cnsa-evidence.md): build a compliance evidence pack
+- Match each confirmed operation to the [post-quantum migration deadlines](../answers/index.md). Check the [glossary](../glossary.md) for CBOM and SARIF terminology.

@@ -166,6 +166,8 @@ For this four-edge cycle, energy equals the negative of the cut size. The browse
 
 [Find RSA and ECC in source](recipes/crypto-audit.md) and build a cryptographic bill of materials. Review matches and resolve scan errors before [applying a policy in CI](packages/policy.md). A scan can miss algorithms chosen at runtime.
 
+Found a reference to P-256? Identify whether the system uses it for [signatures](answers/ecdsa-p256.md) or [key agreement](answers/diffie-hellman.md) before choosing a replacement. The [migration answers](answers/index.md) explain how to record that distinction.
+
 </div>
 <div markdown>
 

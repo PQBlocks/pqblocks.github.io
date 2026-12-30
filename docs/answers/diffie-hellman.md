@@ -20,7 +20,13 @@ description: "NIST plans to deprecate approved DH, ECDH and MQV key establishmen
 
 ## What to do with this
 
-Guidance for specific protocols may require or recommend quantum-resistant key establishment sooner, because of harvest now, decrypt later attacks (section 4.1.2).
+A protocol may require an earlier transition under section 4.1.2. If a report sent in 2027 must remain confidential for 15 years, its protection needs to last until 2042. A later server upgrade cannot change copies of the traffic already recorded. Include that retention period in your [cryptography inventory](../recipes/crypto-audit.md).
+
+## Which TLS field shows what the server used?
+
+In a TLS 1.3 handshake with a key share, inspect the group selected in the final ServerHello. The client's list of supported groups shows what it offered. The server's selection tells you what the connection used. See [RFC 8446, section 4.2.8](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.8).
+
+Record the endpoint, client version and selected group together. A single observation covers only that connection. Check the [certificate signature](ecdsa-p256.md) separately and compare the result with the [hybrid key exchange example](../recipes/hybrid-kem.md).
 
 To find where your own code uses it, follow [How to check if my app still uses RSA or ECC](../recipes/crypto-audit.md) or see [which package do I need](../choose.md).
 

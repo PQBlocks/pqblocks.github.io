@@ -238,7 +238,14 @@ nav:
     - MCP server: ai/mcp.md
     - Claude skill and Cursor rules: ai/skills.md
   - Reference:
-    - Answers: answers/index.md
+    - Answers:
+      - answers/index.md
+      - Replacing RSA and ECC: answers/what-replaces-rsa-and-ecc.md
+      - RSA: answers/rsa.md
+      - Diffie-Hellman: answers/diffie-hellman.md
+      - ECDSA P-256: answers/ecdsa-p256.md
+      - Ed25519: answers/ed25519.md
+      - US federal deadlines: answers/federal-deadlines.md
     - FAQ: faq.md
     - Glossary: glossary.md
     - Releases: releases.md

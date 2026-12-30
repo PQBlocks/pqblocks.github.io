@@ -14,10 +14,17 @@ class Catalog(HTMLParser):
         self.items = {}
         self.tags = None
         self.canonical = []
+        self.h1 = 0
+        self.noindex = False
         self.filters = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "meta" and attrs.get("name", "").lower() in {"robots", "googlebot"}:
+            directives = attrs.get("content", "").lower().replace(",", " ").split()
+            self.noindex |= bool({"noindex", "none"}.intersection(directives))
         if tag == "article" and "data-tags" in attrs:
             self.tags = set(attrs["data-tags"].split())
         if tag == "button" and "data-filter" in attrs:
@@ -54,15 +61,21 @@ def check(site):
         assert ("Quantum-inspired" in tags) == (p["kind"] == "optimizer"), p["package"]
         assert p["ecosystem"] in {t.lower() for t in tags}, p["package"]
     urls = [node.text for node in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc")]
+    assert len(urls) == len(set(urls)), "Duplicate sitemap entry"
+    for url in urls:
+        assert url.startswith(SITE + "/") and url.endswith("/"), url
+        path = site / url.removeprefix(SITE + "/") / "index.html"
+        page = Catalog()
+        page.feed(path.read_text())
+        assert page.canonical == [url], (url, page.canonical)
+        assert page.h1 == 1 and not page.noindex, url
     for href, tags in catalog.items.items():
-        path = site / "packages" / href / "index.html"
-        assert path.is_file(), path
+        assert f"{SITE}/packages/{href}" in urls, href
         if href in rust:
             assert tags == {"Rust"}
-            page = Catalog()
-            page.feed(path.read_text())
-            url = f"{SITE}/packages/{href}"
-            assert page.canonical == [url] and urls.count(url) == 1, href
+    for path in (site / "answers").glob("*/index.html"):
+        assert f"{SITE}/answers/{path.parent.name}/" in urls, path
+    print(f"Verified {len(urls)} canonical sitemap pages.")
     print(f"Verified {len(released)} catalog entries and {len(rust)} Rust guide routes.")
 
 
