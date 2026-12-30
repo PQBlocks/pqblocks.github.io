@@ -5,9 +5,14 @@ description: "Recognize ML-DSA, SLH-DSA and ML-KEM public keys in X.509 SubjectP
 
 # pqblocks-spki
 
-**Rust · Developer preview 0.1.0 · Local build only**
+**Rust · Developer preview 0.1.0** · [crates.io](https://crates.io/crates/pqblocks-spki) · [API](https://docs.rs/pqblocks-spki/0.1.0/) · [Source](https://github.com/PQBlocks/pqblocks-spki/tree/v0.1.0) · [Verification report](https://github.com/PQBlocks/pqblocks-spki/blob/v0.1.0/VERIFICATION_REPORT.md) · [Benchmarks](https://github.com/PQBlocks/pqblocks-spki/blob/v0.1.0/BENCHMARKS.md)
 
 A certificate inventory reports the issuer's signature algorithm as ML-DSA. Does the subject also have an ML-DSA key? Read the subject's public key field to answer that question. The issuer and subject can use different algorithms.
+
+
+```sh
+cargo add pqblocks-spki@0.1.0
+```
 
 ## Read the two fields
 
@@ -28,10 +33,10 @@ Consider the object identifier `2.16.840.1.101.3.4.3.18`. [RFC 9881 §2](https:/
 
 ## Inspect a local key
 
-Add the following entry under `[dependencies]` when the source checkout sits beside your application.
+Add the following entry under `[dependencies]`.
 
 ```toml
-pqblocks-spki = { path = "../pqblocks-spki" }
+pqblocks-spki = "0.1.0"
 ```
 
 The library works without the Rust standard library. The returned bytes borrow the input slice. Keep that buffer alive while you use the key.

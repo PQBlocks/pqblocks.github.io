@@ -5,9 +5,14 @@ description: "Verify raw ML-DSA signatures or require Ed25519 and ML-DSA on one 
 
 # pqblocks-verify
 
-**Rust · Developer preview 0.1.0 · Local build only**
+**Rust · Developer preview 0.1.0** · [crates.io](https://crates.io/crates/pqblocks-verify) · [API](https://docs.rs/pqblocks-verify/0.1.0/) · [Source](https://github.com/PQBlocks/pqblocks-verify/tree/v0.1.0) · [Verification report](https://github.com/PQBlocks/pqblocks-verify/blob/v0.1.0/VERIFICATION_REPORT.md) · [Benchmarks](https://github.com/PQBlocks/pqblocks-verify/blob/v0.1.0/BENCHMARKS.md)
 
 An updater receives a manifest and two detached signatures. Which bytes can it safely parse? The release policy returns a borrow of the original manifest only after both signatures verify against independently pinned keys.
+
+
+```sh
+cargo add pqblocks-verify@0.1.0
+```
 
 ## Choose the verification path
 
@@ -20,10 +25,10 @@ The raw API accepts ML-DSA-44, ML-DSA-65 and ML-DSA-87. The release API pairs on
 
 ## Verify a release manifest
 
-For a local checkout, add the path below under your application's `[dependencies]`. Adjust it to match the location of the source directory.
+Add the crate under `[dependencies]`.
 
 ```toml
-pqblocks-verify = { path = "../pqblocks-verify" }
+pqblocks-verify = "0.1.0"
 ```
 
 Provision the public keys separately from the download. Construct the policy once. The example limits the manifest to 64 KiB.

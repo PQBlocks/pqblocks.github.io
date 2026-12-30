@@ -14,10 +14,10 @@ Check the package page for installation requirements, supported APIs and limitat
 - [Atlas text index](https://pqblocks.org/algorithms/llms.txt): individual guides, walkthroughs and sources
 - [Atlas JSON](https://pqblocks.org/algorithms/algorithms.json): roles, variants and publication status
 - [Quantum software directory](https://pqblocks.org/quantum-software/): software by task and method
-- [Rust guides](https://docs.pqblocks.org/packages/#pkg-rust): local developer previews
-  - [pqblocks-verify](https://docs.pqblocks.org/packages/rust/verify/): Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest. (Developer preview)
-  - [pqblocks-spki](https://docs.pqblocks.org/packages/rust/spki/): Identify the algorithm and intended role of a public key in a certificate. (Developer preview)
-  - [pqblocks-tls-evidence](https://docs.pqblocks.org/packages/rust/tls-evidence/): Record which key exchange a Rust TLS connection actually negotiated. (Developer preview)
+- [Rust guides](https://docs.pqblocks.org/packages/#pkg-rust): crates.io releases
+  - [pqblocks-verify](https://docs.pqblocks.org/packages/rust/verify/): Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest. (0.1.0)
+  - [pqblocks-spki](https://docs.pqblocks.org/packages/rust/spki/): Identify the algorithm and intended role of a public key in a certificate. (0.1.0)
+  - [pqblocks-tls-evidence](https://docs.pqblocks.org/packages/rust/tls-evidence/): Record which key exchange a Rust TLS connection actually negotiated. (0.1.0)
 - [Package data](https://docs.pqblocks.org/catalog.json): release, runtime, import and verification fields
 - [Choose a package](https://docs.pqblocks.org/choose/): find a package by task
 - [Security and verification](https://docs.pqblocks.org/security/): reports and limitations

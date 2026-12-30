@@ -2,7 +2,7 @@
 
 
 <div class="pqb-finder">
-<p>Explore 44 packages. Each guide includes installation steps, an example and links to the source.</p>
+<p>Explore 47 packages. Each guide includes installation steps, an example and links to the source.</p>
 <label hidden>Filter packages<input type="search" placeholder="Try ML-KEM, CBOM, npm or QUBO" autocomplete="off"></label>
 <span role="status"></span>
 <details open><summary>Encrypt and sign<span>10</span></summary><p><a href="packages/crypto/">PQ cryptography</a> · Use ML-KEM for key establishment and ML-DSA or SLH-DSA for signatures. Explore hybrid schemes, file encryption and signed tokens.</p>
@@ -58,5 +58,10 @@
 <a class="finder-row" href="packages/qubo/"><strong>pqblocks-qubo</strong><span>QUBO and Ising models and conversions</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/qubo-bench/"><strong>pqblocks-qubo-bench</strong><span>benchmark harness for QUBO and Ising solvers</span><small>PyPI · 0.1.0</small></a>
 <a class="finder-row" href="packages/sparse-bifurcation/"><strong>pqblocks-sparse-bifurcation</strong><span>sparse Simulated Bifurcation solver for Ising and QUBO</span><small>PyPI · 0.1.0</small></a>
+</details>
+<details><summary>Build with Rust<span>3</span></summary>
+<a class="finder-row" href="packages/rust/verify/"><strong>pqblocks-verify</strong><span>Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest.</span><small>Rust · 0.1.0</small></a>
+<a class="finder-row" href="packages/rust/spki/"><strong>pqblocks-spki</strong><span>Identify the algorithm and intended role of a public key in a certificate.</span><small>Rust · 0.1.0</small></a>
+<a class="finder-row" href="packages/rust/tls-evidence/"><strong>pqblocks-tls-evidence</strong><span>Record which key exchange a Rust TLS connection actually negotiated.</span><small>Rust · 0.1.0</small></a>
 </details>
 </div>

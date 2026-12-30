@@ -5,9 +5,14 @@ description: "Separate supported, configured and negotiated TLS groups in Rust s
 
 # pqblocks-tls-evidence
 
-**Rust · Developer preview 0.1.0 · Local build only**
+**Rust · Developer preview 0.1.0** · [crates.io](https://crates.io/crates/pqblocks-tls-evidence) · [API](https://docs.rs/pqblocks-tls-evidence/0.1.0/) · [Source](https://github.com/PQBlocks/pqblocks-tls-evidence/tree/v0.1.0) · [Verification report](https://github.com/PQBlocks/pqblocks-tls-evidence/blob/v0.1.0/VERIFICATION_REPORT.md) · [Benchmarks](https://github.com/PQBlocks/pqblocks-tls-evidence/blob/v0.1.0/BENCHMARKS.md)
 
 A service enables a hybrid key exchange group. Its dashboard immediately reports that all traffic uses hybrid key exchange. The missing measurement is the group selected on each connection.
+
+
+```sh
+cargo add pqblocks-tls-evidence@0.1.0
+```
 
 ## Three different questions
 
@@ -21,10 +26,10 @@ The adapter reads the application's own [rustls connection state](https://docs.r
 
 ## Capture one local observation
 
-For a sibling checkout, add these lines under `[dependencies]`. Keep your existing rustls provider and protocol feature selections. The example assumes your application already builds a working TLS connection.
+Add these lines under `[dependencies]`. Keep your existing rustls provider and protocol feature selections. The example assumes your application already builds a working TLS connection.
 
 ```toml
-pqblocks-tls-evidence = { path = "../pqblocks-tls-evidence" }
+pqblocks-tls-evidence = "0.1.0"
 rustls = { version = "0.23.49", default-features = false, features = ["std"] }
 ```
 

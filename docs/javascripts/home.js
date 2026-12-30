@@ -28,7 +28,8 @@ function mountHome() {
     for (const group of groups) {
       let count = 0
       for (const row of group.querySelectorAll('.finder-row')) {
-        const runtime = row.querySelector('small').textContent.startsWith('npm') ? 'JavaScript' : 'Python'
+        const registry = row.querySelector('small').textContent.split(' ')[0]
+        const runtime = { npm: 'JavaScript', PyPI: 'Python', Rust: 'Cargo crates.io' }[registry] || ''
         const text = normalize(row.textContent + ' ' + runtime)
         row.hidden = !terms.every(word => text.includes(word))
         if (!row.hidden) count++

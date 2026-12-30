@@ -35,12 +35,18 @@ class Catalog(HTMLParser):
 
 
 def check(site):
-    released = json.loads((site / "catalog.json").read_text())["packages"]
+    feed = json.loads((site / "catalog.json").read_text())
+    released = feed["packages"]
+    assert {item["package"] for item in feed["rust"]} == {"pqblocks-" + slug for slug, _, _ in RUST_GUIDES}
     catalog = Catalog()
     catalog.feed((site / "packages/index.html").read_text())
     expected = {short(p) + "/" for p in released}
     rust = {"rust/" + slug + "/" for slug, _, _ in RUST_GUIDES}
     assert set(catalog.items) == expected | rust
+    assert len(released) + len(feed["rust"]) == len(catalog.items)
+    for item in feed["rust"]:
+        page = (site / "packages" / "rust" / item["package"].removeprefix("pqblocks-") / "index.html").read_text()
+        assert item["registry"].rsplit("/", 1)[0] in page and item["url"] + "/tree/" + item["tag"] in page
     assert {"SDK", "Python", "npm", "Nim", "Rust", "Quantum-inspired"} <= catalog.filters
     for p in released:
         tags = catalog.items[short(p) + "/"]

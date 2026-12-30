@@ -323,7 +323,7 @@ def home_finder(pkgs):
         "optimization": "Model and solve a problem",
     }
     rows = [GEN, '<div class="pqb-finder">',
-            f'<p>Explore {len(pkgs)} packages. Each guide includes installation steps, an example and links to the source.</p>',
+            f'<p>Explore {len(pkgs) + len(RUST_GUIDES)} packages. Each guide includes installation steps, an example and links to the source.</p>',
             '<label hidden>Filter packages<input type="search" placeholder="Try ML-KEM, CBOM, npm or QUBO" autocomplete="off"></label>',
             '<span role="status"></span>']
     for area, slug, _, intro in AREAS:
@@ -339,6 +339,12 @@ def home_finder(pkgs):
                         f'<strong>{escape(name)}</strong><span>{escape(title)}</span>'
                         f'<small>{registry} · {escape(p["version"])}</small></a>')
         rows.append('</details>')
+    rows.append(f'<details><summary>Build with Rust<span>{len(RUST_GUIDES)}</span></summary>')
+    for slug, title, version in RUST_GUIDES:
+        rows.append(f'<a class="finder-row" href="packages/rust/{slug}/">'
+                    f'<strong>pqblocks-{slug}</strong><span>{escape(title)}</span>'
+                    f'<small>Rust · {version}</small></a>')
+    rows.append('</details>')
     return "\n".join(rows + ['</div>', ''])
 
 
@@ -505,11 +511,11 @@ def area_page(area, pkgs):
     return "\n".join(out) + "\n"
 
 
-# These guides have no public registry entry. Keep them out of release totals.
+# Rust releases are independently checked against the tagged sources.
 RUST_GUIDES = [
-    ("verify", "Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest.", "Developer preview"),
-    ("spki", "Identify the algorithm and intended role of a public key in a certificate.", "Developer preview"),
-    ("tls-evidence", "Record which key exchange a Rust TLS connection actually negotiated.", "Developer preview"),
+    ("verify", "Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest.", "0.1.0"),
+    ("spki", "Identify the algorithm and intended role of a public key in a certificate.", "0.1.0"),
+    ("tls-evidence", "Record which key exchange a Rust TLS connection actually negotiated.", "0.1.0"),
 ]
 
 
@@ -524,7 +530,8 @@ def package_browser(pkgs):
         if p.get("has_c_sdk"):
             tags.append("C")
         rows.append((short(p), p["summary"], tags, p["install"], p["area"]))
-    rust = [(f"rust/{slug}", summary, ["Rust"], status, "Rust") for slug, summary, status in RUST_GUIDES]
+    rust = [(f"rust/{slug}", summary, ["Rust"], f"cargo add pqblocks-{slug}@{version}", "Rust")
+            for slug, summary, version in RUST_GUIDES]
     filters = ["All", "SDK", "Python", "npm", "Nim", "Rust", "Quantum-inspired", "C"]
     parts = ['<div class="pkg-browser">',
              '<div class="pkg-controls" hidden>',
@@ -537,7 +544,7 @@ def package_browser(pkgs):
     for area, group, guide in [("Rust", rust, None)] + [(a[0], rows, a[1]) for a in AREAS]:
         parts.append(f'<section><h2 id="pkg-{slugify(area, "-")}">{escape(area)}</h2>')
         if area == "Rust":
-            parts.append('<p>These developer previews use local source checkouts. Registry releases are tracked separately.</p>')
+            parts.append('<p>Install from crates.io with Cargo. Each guide links to the source, API reference and verification report.</p>')
         else:
             parts.append(f'<a href="{guide}/">Explore the {escape(area)} guide →</a>')
         for slug, summary, tags, detail, category in group:
@@ -558,12 +565,16 @@ def index_page(pkgs):
               "numberOfItems": len(pkgs),
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": "%s/packages/%s/" % (SITE, short(p)),
                                    "name": p["package"]} for i, p in enumerate(pkgs)]}
+    for slug, _, _ in RUST_GUIDES:
+        schema["numberOfItems"] += 1
+        schema["itemListElement"].append({"@type": "ListItem", "position": schema["numberOfItems"],
+                                          "url": f"{SITE}/packages/rust/{slug}/", "name": f"pqblocks-{slug}"})
     out = [front("Post-quantum libraries and optimization tools",
                  "Compare PQBlocks packages for cryptography, migration, interoperability, conformance testing "
                  "and quantum-inspired optimization. Find install commands.", schema),
            "# Package catalog\n", figure("index", " pqb-figure--large"),
-           '<p class="pqb-lead">Explore %d published packages and %d Rust guides. '
-           "Search by task or filter by runtime and product type.</p>\n" % (len(pkgs), len(RUST_GUIDES)),
+           '<p class="pqb-lead">Explore %d packages, including %d Rust libraries. '
+           "Search by task or filter by runtime and product type.</p>\n" % (len(pkgs) + len(RUST_GUIDES), len(RUST_GUIDES)),
            package_browser(pkgs)]
     sdks = [p for p in pkgs if is_sdk(p)]
     if sdks:
@@ -611,7 +622,7 @@ def llms(pkgs, full):
             "- [Atlas text index](%s/algorithms/llms.txt): individual guides, walkthroughs and sources" % PROJECT,
             "- [Atlas JSON](%s/algorithms/algorithms.json): roles, variants and publication status" % PROJECT,
             "- [Quantum software directory](%s/quantum-software/): software by task and method" % PROJECT,
-            "- [Rust guides](%s/packages/#pkg-rust): local developer previews" % SITE,
+            "- [Rust guides](%s/packages/#pkg-rust): crates.io releases" % SITE,
             *[f"  - [pqblocks-{slug}]({SITE}/packages/rust/{slug}/): {summary} ({status})"
               for slug, summary, status in RUST_GUIDES],
             "- [Package data](%s/catalog.json): release, runtime, import and verification fields" % SITE,
@@ -736,6 +747,11 @@ def releases_page(pkgs):
             p["verified_on"] if p.get("verified") is True and p.get("verified_on") else "No recorded pass",
             inst,
             p["docs"].get("CHANGELOG.md", p["url"])))
+    for slug, _, version in RUST_GUIDES:
+        name = "pqblocks-" + slug
+        url = f"https://github.com/PQBlocks/{name}"
+        out.append(f"| [`{name}`](packages/rust/{slug}.md) | {version} | 2026-12-30 | "
+                   f"[crates.io](https://crates.io/crates/{name}/{version}) | [CHANGELOG]({url}/blob/v{version}/CHANGELOG.md) |")
     out += ["", "## Before upgrading { #versioning-and-quality-guarantees }\n",
             "1. Compare your installed version with the registry and review the package changelog for breaking changes.",
             "2. Read the [verification report](security/verification-reports.md) and [security notes](security/security-notes.md) for your use case.",
@@ -781,13 +797,20 @@ def main():
     open(os.path.join(DOCS, "llms-full.txt"), "w", encoding="utf-8").write(full)
     # the published catalog: what the MCP server and the skills repository sync from
     public = [{k: v for k, v in p.items() if k not in ("verify_output", "held")} for p in pkgs]
-    json.dump({"org": cat["org"], "site": cat["site"], "packages": public},
+    rust = [{"package": f"pqblocks-{slug}", "ecosystem": "rust", "version": version,
+             "summary": summary, "url": f"https://github.com/PQBlocks/pqblocks-{slug}",
+             "guide": f"{SITE}/packages/rust/{slug}/", "tag": f"v{version}",
+             "registry": f"https://crates.io/crates/pqblocks-{slug}/{version}",
+             "install": f"cargo add pqblocks-{slug}@{version}"}
+            for slug, summary, version in RUST_GUIDES]
+    json.dump({"org": cat["org"], "site": cat["site"], "packages": public, "rust": rust},
               open(os.path.join(DOCS, "catalog.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     # the home page's area table, so counts follow the catalog
     rows = ["| Area | What it covers | Packages |", "|---|---|---:|"]
     rows += ["| :%s: [%s](packages/%s.md) | %s | %d |" % (icon, name, slug, scope, sum(1 for p in pkgs if p["area"] == name))
              for name, slug, icon, scope in AREAS]
-    rows.append("| | **All packages** · [catalog](packages/index.md) | **%d** |" % len(pkgs))
+    rows.append("| :material-language-rust: [Rust libraries](https://docs.pqblocks.org/packages/#pkg-rust) | Verify signed releases, inspect public keys and record TLS negotiation. | %d |" % len(RUST_GUIDES))
+    rows.append("| | **All packages** · [catalog](packages/index.md) | **%d** |" % (len(pkgs) + len(RUST_GUIDES)))
     open(os.path.join(DOCS, "includes", "areas-table.md"), "w", encoding="utf-8").write("\n".join(rows) + "\n")
     open(os.path.join(DOCS, "includes", "home-finder.md"), "w", encoding="utf-8").write(home_finder(pkgs))
     write_nav(pkgs)

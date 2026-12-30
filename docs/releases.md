@@ -55,6 +55,9 @@ description: "Look up PQBlocks versions, registry links, changelogs and the date
 | [`pqblocks-tls`](packages/tls.md) | 0.2.0 | 2026-12-30 | [PyPI](https://pypi.org/project/pqblocks-tls/) | [CHANGELOG](https://github.com/PQBlocks/tls-hybrid-fuzzer/blob/main/CHANGELOG.md) |
 | [`pqblocks-tls-interop`](packages/tls-interop.md) | 0.1.0 | 2026-12-30 | [PyPI](https://pypi.org/project/pqblocks-tls-interop/) | [CHANGELOG](https://github.com/PQBlocks/tls-hybrid-interop/blob/main/CHANGELOG.md) |
 | [`pqblocks-wire`](packages/wire.md) | 0.1.0 | 2026-12-30 | [PyPI](https://pypi.org/project/pqblocks-wire/) | [CHANGELOG](https://github.com/PQBlocks/pqc-wireformat/blob/main/CHANGELOG.md) |
+| [`pqblocks-verify`](packages/rust/verify.md) | 0.1.0 | 2026-12-30 | [crates.io](https://crates.io/crates/pqblocks-verify/0.1.0) | [CHANGELOG](https://github.com/PQBlocks/pqblocks-verify/blob/v0.1.0/CHANGELOG.md) |
+| [`pqblocks-spki`](packages/rust/spki.md) | 0.1.0 | 2026-12-30 | [crates.io](https://crates.io/crates/pqblocks-spki/0.1.0) | [CHANGELOG](https://github.com/PQBlocks/pqblocks-spki/blob/v0.1.0/CHANGELOG.md) |
+| [`pqblocks-tls-evidence`](packages/rust/tls-evidence.md) | 0.1.0 | 2026-12-30 | [crates.io](https://crates.io/crates/pqblocks-tls-evidence/0.1.0) | [CHANGELOG](https://github.com/PQBlocks/pqblocks-tls-evidence/blob/v0.1.0/CHANGELOG.md) |
 
 ## Before upgrading { #versioning-and-quality-guarantees }
 
