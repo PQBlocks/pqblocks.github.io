@@ -2,6 +2,7 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page and page.url == "" %}<meta name="msvalidate.01" content="04BDAA9E05DCBF790D7DBD5C996F3B00" />{% endif %}
   <meta name="robots" content="{{ 'index, follow, max-image-preview:large, max-snippet:-1' if page else 'noindex, follow' }}">
   <meta name="theme-color" content="#0b1220">
   <link rel="icon" href="{{ config.site_url }}favicon.ico" sizes="any">
