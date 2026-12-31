@@ -508,6 +508,8 @@
    "summary": "Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.",
    "intro": [
     "Check a detached ML-DSA signature or require **both Ed25519 and ML-DSA** before accepting a release. The caller pins the keys and the expected payload type. A missing second signature fails even when the first one is valid.",
+    "[Open the signature lab in StackBlitz](https://stackblitz.com/github/PQBlocks/post-quantum-verify/tree/main/examples/signature-lab) · [Run it locally](examples/signature-lab/README.md)",
+    "Change one digit in a release message and watch the portable verifier check the original signature against the new bytes.",
     "ES modules with TypeScript declarations. The default entry uses WebCrypto with zero runtime dependencies. The optional portable entry uses Noble for ML-DSA. Neither entry makes network requests."
    ],
    "keywords": [
@@ -545,7 +547,8 @@
    "quickstart": "import { verifySignature } from '@pqblocks/post-quantum-verify';\n\nconst algorithm = 'ML-DSA-65';\nconst { subtle } = crypto;\nconst keys = await subtle.generateKey(algorithm, false, ['sign', 'verify']);\nconst publicKey = new Uint8Array(await subtle.exportKey('raw-public', keys.publicKey));\nconst message = new TextEncoder().encode('release-1');\nconst signature = new Uint8Array(await subtle.sign(algorithm, keys.privateKey, message));\nconst check = () => verifySignature({ algorithm, publicKey, signature, message });\n\nif (await check() !== true) throw Error('Unexpected rejection');\nmessage[0] ^= 1;\nif (await check() !== false) throw Error('Unexpected acceptance');\nconsole.log('Original accepted. Modified message rejected.');\n",
    "quickstart_lang": "javascript",
    "examples": [
-    "release.js"
+    "release.js",
+    "signature-lab"
    ],
    "docs": {
     "README.md": "https://github.com/PQBlocks/post-quantum-verify/blob/main/README.md",
@@ -2066,7 +2069,7 @@
   },
   {
    "package": "pqblocks-tls",
-   "import": "pqblocks_tls",
+   "import": "pqblocks_tlsfuzz",
    "import_npm": null,
    "version": "0.2.0",
    "repo": "PQBlocks/tls-hybrid-fuzzer",

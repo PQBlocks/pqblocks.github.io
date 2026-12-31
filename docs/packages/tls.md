@@ -19,7 +19,7 @@ Also indexed on: [Socket](https://socket.dev/pypi/package/pqblocks-tls) · [deps
     | | |
     |---|---|
     | **Area** | :material-transit-connection-variant: [Interoperability](interop.md) |
-    | **Import** | `import pqblocks_tls` |
+    | **Import** | `import pqblocks_tlsfuzz` |
     | **Command line** | `pqblocks-tlsfuzz` |
     | **Version** | 0.2.0 |
     | **Python** | >=3.10 |

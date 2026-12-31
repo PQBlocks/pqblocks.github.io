@@ -148,7 +148,7 @@ Explore hybrid TLS key exchange, build certificate requests and work with post-q
   Quickstart passed on 2026-12-31.
 - [pqblocks-tls](https://docs.pqblocks.org/packages/tls/) — Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768).
   Requires Python >=3.10.
-  Catalog version 0.2.0. Install `pip install pqblocks-tls`. Import `pqblocks_tls`. [Source](https://github.com/PQBlocks/tls-hybrid-fuzzer).
+  Catalog version 0.2.0. Install `pip install pqblocks-tls`. Import `pqblocks_tlsfuzz`. [Source](https://github.com/PQBlocks/tls-hybrid-fuzzer).
   Quickstart passed on 2026-12-31.
 - [pqblocks-tls-interop](https://docs.pqblocks.org/packages/tls-interop/) — TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator.
   Requires Python >=3.11.
