@@ -1,0 +1,17 @@
+.pkg-browser [hidden] {display:none!important}
+.pkg-controls label {font-weight:600}
+.pkg-controls input {display:block;width:100%;padding:.6rem .75rem;margin:.35rem 0 .65rem;border:1px solid var(--pqb-muted);border-radius:.35rem;color:inherit;background:transparent;font:inherit;font-weight:400}
+.pkg-controls [role=group],.pkg-browser article div {display:flex;flex-wrap:wrap;gap:.3rem}
+.pkg-controls button {cursor:pointer;font:inherit;font-size:.74rem;padding:.38rem .6rem;border:1px solid var(--pqb-line);border-radius:1rem}
+.pkg-controls button[aria-pressed=true] {border-color:currentColor;color:var(--md-typeset-a-color);background:var(--pqb-panel);font-weight:700}
+.pkg-controls small {font:inherit;font-variant-numeric:tabular-nums;margin-left:.12rem}
+.pkg-controls [role=status] {display:inline-block;color:var(--pqb-muted);font-size:.72rem;margin:.55rem .5rem 0 0}
+.pkg-controls [data-reset] {border:none;text-decoration:underline}
+.pkg-browser :focus-visible {outline:2px solid var(--md-typeset-a-color);outline-offset:3px}
+.pkg-browser article {border-top:1px solid var(--pqb-line);padding:.8rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;overflow-wrap:anywhere}
+.pkg-browser article a {font-weight:650}
+.pkg-browser article span {background:var(--pqb-panel);color:var(--pqb-muted);font-size:.65rem;padding:.1rem .36rem;border:1px solid var(--pqb-line);border-radius:.25rem}
+.pkg-browser article p {width:100%;margin:0;font-size:.77rem}
+.pkg-browser article strong {font-size:.69rem;color:var(--pqb-muted)}
+.pkg-browser article code {white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.pkg-browser section h2 {scroll-margin-top:6rem}

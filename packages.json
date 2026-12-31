@@ -1,0 +1,425 @@
+{
+  "@pqblocks/aq-cbom-ccf": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/aq-cbom-ccf/",
+    "install": "npm install @pqblocks/aq-cbom-ccf",
+    "registry": "https://www.npmjs.com/package/@pqblocks/aq-cbom-ccf/v/0.1.0",
+    "source": "https://github.com/PQBlocks/aq-cbom-ccf",
+    "summary": "Validates Cryptographic Bills of Materials (CBOMs) against the Applied Quantum CBOM Profile and CCF Conformance Statement",
+    "version": "0.1.0"
+  },
+  "@pqblocks/browser-pqc-verifier": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/browser-pqc-verifier/",
+    "install": "npm install @pqblocks/browser-pqc-verifier",
+    "registry": "https://www.npmjs.com/package/@pqblocks/browser-pqc-verifier/v/0.1.0",
+    "source": "https://github.com/PQBlocks/browser-pqc-verifier",
+    "summary": "Post-quantum certificate and chain verifier for browsers and Node.js using ML-DSA/SLH-DSA from @noble/post-quantum.",
+    "version": "0.1.0"
+  },
+  "@pqblocks/cnsa2-cbom-auditor": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/cnsa2-cbom-auditor/",
+    "install": "npm install @pqblocks/cnsa2-cbom-auditor",
+    "registry": "https://www.npmjs.com/package/@pqblocks/cnsa2-cbom-auditor/v/0.1.0",
+    "source": "https://github.com/PQBlocks/cnsa2-cbom-auditor",
+    "summary": "CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) generator, validator, and comparator for NSA CNSA 2.0 and NIST PQC migration standards.",
+    "version": "0.1.0"
+  },
+  "@pqblocks/cnsa2-pki-auditor": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/cnsa2-pki-auditor/",
+    "install": "npm install @pqblocks/cnsa2-pki-auditor",
+    "registry": "https://www.npmjs.com/package/@pqblocks/cnsa2-pki-auditor/v/0.1.0",
+    "source": "https://github.com/PQBlocks/cnsa2-pki-auditor",
+    "summary": "Check X.509 certificates against CNSA 2.0 algorithm rules and export findings as SARIF or a CycloneDX 1.6 cryptographic bill of materials.",
+    "version": "0.1.0"
+  },
+  "@pqblocks/post-quantum-verify": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/post-quantum-verify/",
+    "install": "npm install @pqblocks/post-quantum-verify",
+    "registry": "https://www.npmjs.com/package/@pqblocks/post-quantum-verify/v/0.1.0",
+    "source": "https://github.com/PQBlocks/post-quantum-verify",
+    "summary": "Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.",
+    "version": "0.1.0"
+  },
+  "@pqblocks/pqc-acvp-runner": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/pqc-acvp-runner/",
+    "install": "npm install @pqblocks/pqc-acvp-runner",
+    "registry": "https://www.npmjs.com/package/@pqblocks/pqc-acvp-runner/v/1.0.0",
+    "source": "https://github.com/PQBlocks/pqc-acvp-runner",
+    "summary": "NIST FIPS 203 and 204 ACVP Known Answer Test runner and Wycheproof harness in Node.js.",
+    "version": "1.0.0"
+  },
+  "@pqblocks/pqc-compat-registry": {
+    "ecosystem": "npm",
+    "guide": "https://docs.pqblocks.org/packages/pqc-compat-registry/",
+    "install": "npm install @pqblocks/pqc-compat-registry",
+    "registry": "https://www.npmjs.com/package/@pqblocks/pqc-compat-registry/v/1.0.0",
+    "source": "https://github.com/PQBlocks/pqc-compat-registry",
+    "summary": "A machine-readable registry of NIST post-quantum algorithm identifiers (FIPS 203/204/205 OIDs) for compliance tooling.",
+    "version": "1.0.0"
+  },
+  "pqblocks-acvp": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/acvp/",
+    "install": "pip install pqblocks-acvp",
+    "registry": "https://pypi.org/project/pqblocks-acvp/0.1.0/",
+    "source": "https://github.com/PQBlocks/acvp-conformance",
+    "summary": "Cross-implementation NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA).",
+    "version": "0.1.0"
+  },
+  "pqblocks-agility": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/agility/",
+    "install": "pip install pqblocks-agility",
+    "registry": "https://pypi.org/project/pqblocks-agility/0.1.0/",
+    "source": "https://github.com/PQBlocks/crypto-agility",
+    "summary": "Cryptographic Agility Readiness Scoring (CARS) and CI/CD regression firewall for CycloneDX 1.6 CBOM inventories.",
+    "version": "0.1.0"
+  },
+  "pqblocks-anneal-sa": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/anneal-sa/",
+    "install": "pip install pqblocks-anneal-sa",
+    "registry": "https://pypi.org/project/pqblocks-anneal-sa/0.1.0/",
+    "source": "https://github.com/PQBlocks/simulated-annealing",
+    "summary": "Simulated Annealing heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography.",
+    "version": "0.1.0"
+  },
+  "pqblocks-anneal-schedule": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/anneal-schedule/",
+    "install": "pip install pqblocks-anneal-schedule",
+    "registry": "https://pypi.org/project/pqblocks-anneal-schedule/0.1.0/",
+    "source": "https://github.com/PQBlocks/annealing-schedule",
+    "summary": "Generate a simulated annealing schedule from the statistics of an Ising or QUBO problem and run the solver in Python.",
+    "version": "0.1.0"
+  },
+  "pqblocks-anneal-sqa": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/anneal-sqa/",
+    "install": "pip install pqblocks-anneal-sqa",
+    "registry": "https://pypi.org/project/pqblocks-anneal-sqa/0.1.0/",
+    "source": "https://github.com/PQBlocks/simulated-quantum-annealing",
+    "summary": "Try simulated quantum annealing on Ising and QUBO problems with a classical Python solver based on path-integral Monte Carlo.",
+    "version": "0.1.0"
+  },
+  "pqblocks-bifurcation": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/bifurcation/",
+    "install": "pip install pqblocks-bifurcation",
+    "registry": "https://pypi.org/project/pqblocks-bifurcation/0.1.0/",
+    "source": "https://github.com/PQBlocks/simulated-bifurcation",
+    "summary": "Simulated Bifurcation (ballistic and discrete) heuristic solver for Ising and QUBO problems. Quantum-inspired classical optimization, not cryptography.",
+    "version": "0.1.0"
+  },
+  "pqblocks-binary-cbom": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/binary-cbom/",
+    "install": "pip install pqblocks-binary-cbom",
+    "registry": "https://pypi.org/project/pqblocks-binary-cbom/0.1.0/",
+    "source": "https://github.com/PQBlocks/binary-deadline-cbom",
+    "summary": "Binary Deadline Cryptographic Bill of Materials (CBOM) SDK",
+    "version": "0.1.0"
+  },
+  "pqblocks-cbom": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/cbom/",
+    "install": "pip install pqblocks-cbom",
+    "registry": "https://pypi.org/project/pqblocks-cbom/0.1.0/",
+    "source": "https://github.com/PQBlocks/cbom-enricher",
+    "summary": "CycloneDX 1.5 CBOM metadata enrichment engine injecting quantum-safe classifications and CNSA 2.0 compliance properties.",
+    "version": "0.1.0"
+  },
+  "pqblocks-cbom-ccf": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/cbom-ccf/",
+    "install": "pip install pqblocks-cbom-ccf",
+    "registry": "https://pypi.org/project/pqblocks-cbom-ccf/0.1.0/",
+    "source": "https://github.com/PQBlocks/cbom-ccf",
+    "summary": "CycloneDX CBOM CCF conformance validator",
+    "version": "0.1.0"
+  },
+  "pqblocks-cnsa-evidence": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/cnsa-evidence/",
+    "install": "pip install pqblocks-cnsa-evidence",
+    "registry": "https://pypi.org/project/pqblocks-cnsa-evidence/0.1.0/",
+    "source": "https://github.com/PQBlocks/cnsa-evidence-pack",
+    "summary": "CNSA 2.0 evidence pack generator for quantum-safe compliance, CBOM generation, and migration scheduling.",
+    "version": "0.1.0"
+  },
+  "pqblocks-core": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/core/",
+    "install": "pip install pqblocks-core",
+    "registry": "https://pypi.org/project/pqblocks-core/0.1.0/",
+    "source": "https://github.com/PQBlocks/hybrid-sdk",
+    "summary": "Post-quantum hybrid cryptography core SDK with C shared libraries and policy enforcement.",
+    "version": "0.1.0"
+  },
+  "pqblocks-crypto-deprecation": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/crypto-deprecation/",
+    "install": "pip install pqblocks-crypto-deprecation",
+    "registry": "https://pypi.org/project/pqblocks-crypto-deprecation/0.1.0/",
+    "source": "https://github.com/PQBlocks/crypto-deprecation",
+    "summary": "Queryable cryptographic algorithm deprecation calendar for NIST SP 800-131A, NIST IR 8547, FIPS 203, and BSI TR-02102-1.",
+    "version": "0.1.0"
+  },
+  "pqblocks-csr-pop": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/csr-pop/",
+    "install": "pip install pqblocks-csr-pop",
+    "registry": "https://pypi.org/project/pqblocks-csr-pop/0.1.0/",
+    "source": "https://github.com/PQBlocks/mlkem-csr-pop",
+    "summary": "ML-KEM (FIPS 203) PKCS#10 Certificate Signing Request (CSR) generator with RFC 9883 Proof of Possession (PoP).",
+    "version": "0.1.0"
+  },
+  "pqblocks-ct-verify": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/ct-verify/",
+    "install": "pip install pqblocks-ct-verify",
+    "registry": "https://pypi.org/project/pqblocks-ct-verify/0.1.0/",
+    "source": "https://github.com/PQBlocks/ct-verify",
+    "summary": "Post-quantum Certificate Transparency SCT verification SDK supporting ML-DSA-65 (FIPS 204) and SLH-DSA-SHA2-128s (FIPS 205).",
+    "version": "0.1.0"
+  },
+  "pqblocks-digital-anneal": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/digital-anneal/",
+    "install": "pip install pqblocks-digital-anneal",
+    "registry": "https://pypi.org/project/pqblocks-digital-anneal/0.1.0/",
+    "source": "https://github.com/PQBlocks/digital-annealing",
+    "summary": "Digital Annealer-style parallel-trial heuristic solver for Ising and QUBO optimization problems. Quantum-inspired classical optimization, not cryptography.",
+    "version": "0.1.0"
+  },
+  "pqblocks-files": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/files/",
+    "install": "pip install pqblocks-files",
+    "registry": "https://pypi.org/project/pqblocks-files/0.1.0/",
+    "source": "https://github.com/PQBlocks/hybrid-file-encryption",
+    "summary": "Hybrid post-quantum file encryption: ML-KEM-768 plus X25519 key encapsulation with chunked ChaCha20-Poly1305 in the pfsh v1 format.",
+    "version": "0.1.0"
+  },
+  "pqblocks-fips-check": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/fips-check/",
+    "install": "pip install pqblocks-fips-check",
+    "registry": "https://pypi.org/project/pqblocks-fips-check/0.1.0/",
+    "source": "https://github.com/PQBlocks/fips-boundary-validator",
+    "summary": "FIPS 203/204 boundary validator and hybrid key exchange (X25519 + ML-KEM-768) with ML-DSA-65 signatures and CBOM reporting.",
+    "version": "0.1.0"
+  },
+  "pqblocks-fips-dualmode": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/fips-dualmode/",
+    "install": "pip install pqblocks-fips-dualmode",
+    "registry": "https://pypi.org/project/pqblocks-fips-dualmode/0.1.0/",
+    "source": "https://github.com/PQBlocks/fips-dualmode",
+    "summary": "Dual-mode cryptographic abstraction switching between FIPS 140-3 classical crypto (ECDH/AES-GCM) and post-quantum crypto (ML-KEM/ML-DSA).",
+    "version": "0.1.0"
+  },
+  "pqblocks-hybrid-cert-validator": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/hybrid-cert-validator/",
+    "install": "pip install pqblocks-hybrid-cert-validator",
+    "registry": "https://pypi.org/project/pqblocks-hybrid-cert-validator/0.1.0/",
+    "source": "https://github.com/PQBlocks/hybrid-cert-validator",
+    "summary": "Composite X.509 hybrid certificate validator enforcing NSA CNSA 2.0 policy (RSA-3072 + ML-DSA-65) per draft-ietf-lamps-pq-composite-keys.",
+    "version": "0.1.0"
+  },
+  "pqblocks-jose": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/jose/",
+    "install": "pip install pqblocks-jose",
+    "registry": "https://pypi.org/project/pqblocks-jose/0.1.0/",
+    "source": "https://github.com/PQBlocks/hybrid-jose",
+    "summary": "Post-quantum hybrid JOSE library supporting ML-KEM and ML-DSA JWE and JWS tokens.",
+    "version": "0.1.0"
+  },
+  "pqblocks-jwe": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/jwe/",
+    "install": "pip install pqblocks-jwe",
+    "registry": "https://pypi.org/project/pqblocks-jwe/0.1.0/",
+    "source": "https://github.com/PQBlocks/hybrid-jwe",
+    "summary": "Compact five-part wire format, with a serializer and structural parser, for hybrid ML-KEM-768 + X25519 JWE-style tokens; it performs no encryption itself.",
+    "version": "0.1.0"
+  },
+  "pqblocks-jwe-audit": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/jwe-audit/",
+    "install": "pip install pqblocks-jwe-audit",
+    "registry": "https://pypi.org/project/pqblocks-jwe-audit/0.1.0/",
+    "source": "https://github.com/PQBlocks/jwe-policy-auditor",
+    "summary": "High-throughput JSON Web Encryption (JWE) cryptographic policy auditor enforcing CNSA 2.0 and NIST FIPS 203 PQC standards.",
+    "version": "0.1.0"
+  },
+  "pqblocks-lint": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/lint/",
+    "install": "pip install pqblocks-lint",
+    "registry": "https://pypi.org/project/pqblocks-lint/0.1.0/",
+    "source": "https://github.com/PQBlocks/pqc-lint",
+    "summary": "Trace cryptographic operations through Python source code and export the findings as a CycloneDX 1.6 CBOM or a SARIF 2.1.0 report.",
+    "version": "0.1.0"
+  },
+  "pqblocks-openpgp": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/openpgp/",
+    "install": "pip install pqblocks-openpgp",
+    "registry": "https://pypi.org/project/pqblocks-openpgp/0.1.0/",
+    "source": "https://github.com/PQBlocks/openpgp",
+    "summary": "Post-Quantum OpenPGP SDK per RFC 9980 and NIST FIPS 203/204/205",
+    "version": "0.1.0"
+  },
+  "pqblocks-policy": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/policy/",
+    "install": "pip install pqblocks-policy",
+    "registry": "https://pypi.org/project/pqblocks-policy/0.1.0/",
+    "source": "https://github.com/PQBlocks/crypto-policy-engine",
+    "summary": "Policy-as-code engine for post-quantum cryptography compliance and CBOM verification.",
+    "version": "0.1.0"
+  },
+  "pqblocks-population-anneal": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/population-anneal/",
+    "install": "pip install pqblocks-population-anneal",
+    "registry": "https://pypi.org/project/pqblocks-population-anneal/0.1.0/",
+    "source": "https://github.com/PQBlocks/population-annealing",
+    "summary": "Use population annealing Monte Carlo to search for low-energy solutions to Ising and QUBO problems on a classical computer.",
+    "version": "0.1.0"
+  },
+  "pqblocks-primitives": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/primitives/",
+    "install": "pip install pqblocks-primitives",
+    "registry": "https://pypi.org/project/pqblocks-primitives/0.1.0/",
+    "source": "https://github.com/PQBlocks/fips-pqc-primitives",
+    "summary": "Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).",
+    "version": "0.1.0"
+  },
+  "pqblocks-qiea": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/qiea/",
+    "install": "pip install pqblocks-qiea",
+    "registry": "https://pypi.org/project/pqblocks-qiea/0.1.0/",
+    "source": "https://github.com/PQBlocks/quantum-inspired-evolutionary",
+    "summary": "Run a quantum-inspired evolutionary algorithm for Ising and QUBO problems using simulated Q-bits and rotation gates on a classical computer.",
+    "version": "0.1.0"
+  },
+  "pqblocks-qse-sdk": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/qse-sdk/",
+    "install": "pip install pqblocks-qse-sdk",
+    "registry": "https://pypi.org/project/pqblocks-qse-sdk/0.1.0/",
+    "source": "https://github.com/PQBlocks/pqblock-qse-sdk",
+    "summary": "Post-quantum cryptography SDK for ML-KEM, ML-DSA, and SLH-DSA (FIPS 203/204/205)",
+    "version": "0.1.0"
+  },
+  "pqblocks-qubo": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/qubo/",
+    "install": "pip install pqblocks-qubo",
+    "registry": "https://pypi.org/project/pqblocks-qubo/0.1.0/",
+    "source": "https://github.com/PQBlocks/qubo-core",
+    "summary": "Unified mathematical representation and converter library for Quadratic Unconstrained Binary Optimization (QUBO) and Ising formulations.",
+    "version": "0.1.0"
+  },
+  "pqblocks-qubo-bench": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/qubo-bench/",
+    "install": "pip install pqblocks-qubo-bench",
+    "registry": "https://pypi.org/project/pqblocks-qubo-bench/0.1.0/",
+    "source": "https://github.com/PQBlocks/qubo-benchmark-harness",
+    "summary": "Benchmarking harness and standard instance loaders for quantum-inspired optimization algorithms against classical baselines.",
+    "version": "0.1.0"
+  },
+  "pqblocks-scan": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/scan/",
+    "install": "pip install pqblocks-scan",
+    "registry": "https://pypi.org/project/pqblocks-scan/0.1.0/",
+    "source": "https://github.com/PQBlocks/cbom-scanner",
+    "summary": "Run a local PQC readiness checker on source code, export CBOM and SARIF reports and review the grade. TLS checks use only the cipher suite name.",
+    "version": "0.1.0"
+  },
+  "pqblocks-sigstore-ml-dsa": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/sigstore-ml-dsa/",
+    "install": "pip install pqblocks-sigstore-ml-dsa",
+    "registry": "https://pypi.org/project/pqblocks-sigstore-ml-dsa/0.1.0/",
+    "source": "https://github.com/PQBlocks/sigstore-ml-dsa",
+    "summary": "FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore",
+    "version": "0.1.0"
+  },
+  "pqblocks-sparse-bifurcation": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/sparse-bifurcation/",
+    "install": "pip install pqblocks-sparse-bifurcation",
+    "registry": "https://pypi.org/project/pqblocks-sparse-bifurcation/0.1.0/",
+    "source": "https://github.com/PQBlocks/sparse-bifurcation",
+    "summary": "Sparse Discrete Simulated Bifurcation (dSB) heuristic solver for large-scale Ising and QUBO combinatorial optimization.",
+    "version": "0.1.0"
+  },
+  "pqblocks-spki": {
+    "ecosystem": "rust",
+    "guide": "https://docs.pqblocks.org/packages/rust/spki/",
+    "install": "cargo add pqblocks-spki@0.1.0",
+    "registry": "https://crates.io/crates/pqblocks-spki/0.1.0",
+    "source": "https://github.com/PQBlocks/pqblocks-spki",
+    "summary": "Identify the algorithm and intended role of a public key in a certificate.",
+    "version": "0.1.0"
+  },
+  "pqblocks-tls": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/tls/",
+    "install": "pip install pqblocks-tls",
+    "registry": "https://pypi.org/project/pqblocks-tls/0.2.0/",
+    "source": "https://github.com/PQBlocks/tls-hybrid-fuzzer",
+    "summary": "Post-quantum hybrid TLS 1.3 handshake fuzzer and verification harness (X25519 + ML-KEM-768).",
+    "version": "0.2.0"
+  },
+  "pqblocks-tls-evidence": {
+    "ecosystem": "rust",
+    "guide": "https://docs.pqblocks.org/packages/rust/tls-evidence/",
+    "install": "cargo add pqblocks-tls-evidence@0.1.0",
+    "registry": "https://crates.io/crates/pqblocks-tls-evidence/0.1.0",
+    "source": "https://github.com/PQBlocks/pqblocks-tls-evidence",
+    "summary": "Record which key exchange a Rust TLS connection actually negotiated.",
+    "version": "0.1.0"
+  },
+  "pqblocks-tls-interop": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/tls-interop/",
+    "install": "pip install pqblocks-tls-interop",
+    "registry": "https://pypi.org/project/pqblocks-tls-interop/0.1.0/",
+    "source": "https://github.com/PQBlocks/tls-hybrid-interop",
+    "summary": "TLS 1.3 hybrid key exchange (X25519MLKEM768 / RFC 10024) endpoint probe, downgrade detector, and key material validator.",
+    "version": "0.1.0"
+  },
+  "pqblocks-verify": {
+    "ecosystem": "rust",
+    "guide": "https://docs.pqblocks.org/packages/rust/verify/",
+    "install": "cargo add pqblocks-verify@0.1.0",
+    "registry": "https://crates.io/crates/pqblocks-verify/0.1.0",
+    "source": "https://github.com/PQBlocks/pqblocks-verify",
+    "summary": "Verify pure ML-DSA or require both Ed25519 and ML-DSA on a release manifest.",
+    "version": "0.1.0"
+  },
+  "pqblocks-wire": {
+    "ecosystem": "python",
+    "guide": "https://docs.pqblocks.org/packages/wire/",
+    "install": "pip install pqblocks-wire",
+    "registry": "https://pypi.org/project/pqblocks-wire/0.1.0/",
+    "source": "https://github.com/PQBlocks/pqc-wireformat",
+    "summary": "Encode and parse PQCWF1 binary frames containing ML-KEM ciphertexts, ML-DSA and SLH-DSA signatures and application data.",
+    "version": "0.1.0"
+  }
+}
