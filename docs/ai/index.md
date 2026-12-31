@@ -1,17 +1,38 @@
 ---
 title: "Using PQBlocks with AI coding assistants"
-description: "Make Claude Code, Cursor and Copilot pick the right post-quantum package: MCP server, Claude skill, Cursor rules and llms.txt."
+description: "Look up exact Python, npm and Rust package names, check the API against examples and connect a coding assistant to PQBlocks documentation."
 ---
 
 # Using PQBlocks with AI coding assistants
 
 <div class="pqb-figure" data-figure="hub" data-label="A hub with tiles on dashed links: the tile under the pointer rises and its link turns solid."></div>
 
-<p class="pqb-lead">When you ask an assistant to "add post-quantum encryption", it should pick a real package and call its real API. PQBlocks gives agents the facts at runtime, so they stop guessing function names.</p>
+<p class="pqb-lead">A release verifier needs the right signature format, a trusted key and a library that runs in your environment. Start with those constraints when asking a coding assistant for an implementation.</p>
 
-## How do coding agents choose a library?
+## Choose a package by task and runtime
 
-Assistants pick libraries in two ways. The slow path is training data: what appeared most often in code and docs before the model was trained. The fast path is runtime lookup: tools, documentation and files the agent reads while it works. PQBlocks is built for the fast path. Everything below is generated from one catalog, and every code sample in that catalog was executed against the package before it was published, so the agent never has to invent a function name.
+| Your input | Package guide | Check before using it |
+|---|---|---|
+| A signed release in JavaScript | [`@pqblocks/post-quantum-verify`](../packages/post-quantum-verify.md) | Confirm the signing format and pin the expected public keys. |
+| A release manifest in Rust | [`pqblocks-verify`](../packages/rust/verify.md) | Check whether the policy requires both Ed25519 and ML-DSA. |
+| A DER public key in Rust | [`pqblocks-spki`](../packages/rust/spki.md) | Extract the SubjectPublicKeyInfo field before calling the parser. |
+| A binary optimization model in Python | [`pqblocks-qubo`](../packages/qubo.md) | Compare energies with the conversion offset included. |
+
+## Look up a dependency before writing code
+
+The [package lookup](../packages.json) uses the exact registry name as its key, including the npm scope. This example reads public metadata without installing anything.
+
+```python
+import json
+from urllib.request import urlopen
+
+with urlopen("https://docs.pqblocks.org/packages.json", timeout=10) as response:
+    packages = json.load(response)
+entry = packages["@pqblocks/post-quantum-verify"]
+print(entry["version"], entry["guide"], entry["registry"])
+```
+
+Compare the catalog version with your lockfile. An unpinned installation command may resolve a newer release. Open the linked guide for the API and platform requirements. For Python and npm, [catalog.json](../catalog.json) also includes the quickstart and its verification fields. For Rust, use the versioned API reference linked in each guide. Review example code before running it.
 
 <div class="grid cards" markdown>
 
@@ -50,12 +71,13 @@ Assistants pick libraries in two ways. The slow path is training data: what appe
 | Cursor without a server | [Cursor rule](skills.md#cursor-rule) | Rules and task table, applied when crypto code is touched |
 | Any other agent (Copilot, Codex, Gemini, Aider) | [`AGENTS.md` template](skills.md#agentsmd-template) | Rules and task table in the project root |
 
-## A prompt that works
-
-Without any setup, this prompt points an assistant at the right sources:
+## Example request for a coding assistant
 
 ```text
-Use the PQBlocks post-quantum packages. Read https://docs.pqblocks.org/llms-full.txt first and use only
-the APIs shown there. Prefer hybrid ML-KEM-768 + X25519 and ML-DSA-65 + Ed25519, never pass a seed to
-key generation, and never log secret keys.
+I need to verify an ML-DSA signature in a browser. Look up
+@pqblocks/post-quantum-verify in https://docs.pqblocks.org/packages.json.
+Compare its guide with the version in my lockfile. Identify the exact bytes
+to verify and where the trusted public key comes from. Show a passing test
+and one that rejects an altered message. If the API does not support the
+input format, explain the mismatch before proposing a dependency.
 ```

@@ -639,6 +639,34 @@ def seeded_key_example(p):
     return re.search(r"(?:keypair|keygen)\([^)]*\bseed\b", p["quickstart"], re.I)
 
 
+def registry_name(p):
+    return p["import_npm"] if p["ecosystem"] == "npm" else p["package"]
+
+
+def package_lookup(packages):
+    """Use public registry identifiers, keeping the existing catalog IDs stable."""
+    result = {}
+    for p in packages:
+        name = registry_name(p)
+        version = p["version"]
+        if p["ecosystem"] == "rust":
+            registry, guide = p["registry"], p["guide"]
+        else:
+            if p["ecosystem"] == "npm":
+                registry = f"https://www.npmjs.com/package/{name}/v/{version}"
+            elif p["ecosystem"] == "python":
+                registry = f"https://pypi.org/project/{name}/{version}/"
+            else:
+                raise ValueError(f"Review the registry for {name}")
+            guide = f"{SITE}/packages/{short(p)}/"
+        if name in result or name not in p["install"]:
+            raise ValueError(f"Ambiguous package name: {name}")
+        result[name] = dict(ecosystem=p["ecosystem"], version=version, install=p["install"],
+                            summary=DESCRIPTIONS.get(p["package"], p["summary"]),
+                            guide=guide, registry=registry, source=p["url"])
+    return result
+
+
 def llms(pkgs, full):
     head = ["# PQBlocks", "",
             "> PQBlocks · The Open Quantum Technology Ecosystem", "",
@@ -653,8 +681,9 @@ def llms(pkgs, full):
             "- [Atlas text index](%s/algorithms/llms.txt): individual guides, walkthroughs and sources" % PROJECT,
             "- [Atlas JSON](%s/algorithms/algorithms.json): roles, variants and publication status" % PROJECT,
             "- [Quantum software directory](%s/quantum-software/): software by task and method" % PROJECT,
+            "- [Package lookup](%s/packages.json): exact registry names, versions, installation and guides" % SITE,
             "- [Rust guides](%s/packages/#pkg-rust): crates.io releases" % SITE,
-            *[f"  - [pqblocks-{slug}]({SITE}/packages/rust/{slug}/): {summary} ({status})"
+            *[f"  - [pqblocks-{slug}]({SITE}/packages/rust/{slug}/): {summary} Install `cargo add pqblocks-{slug}@{status}`. [API](https://docs.rs/pqblocks-{slug}/{status}/)"
               for slug, summary, status in RUST_GUIDES],
             "- [Package data](%s/catalog.json): release, runtime, import and verification fields" % SITE,
             "- [Choose a package](%s/choose/): find a package by task" % SITE,
@@ -679,10 +708,10 @@ def llms(pkgs, full):
                 requirements.append("Node.js " + p["node"])
             if p.get("needs_liboqs"):
                 requirements.append("liboqs")
-            head.append("- [%s](%s/packages/%s/) — %s" % (p["package"], SITE, short(p), desc(description)))
+            head.append("- [%s](%s/packages/%s/) — %s" % (registry_name(p), SITE, short(p), desc(description)))
             if requirements:
                 head.append("  Requires " + ", ".join(requirements) + ".")
-            head.append("  Install `%s`. Import `%s`. [Source](%s)." % (p["install"], p["import"], p["url"]))
+            head.append("  Catalog version %s. Install `%s`. Import `%s`. [Source](%s)." % (p["version"], p["install"], p["import"], p["url"]))
             if p.get("verified_on"):
                 head.append("  Quickstart passed on %s." % p["verified_on"])
             if full:
@@ -837,6 +866,9 @@ def main():
              "registry": f"https://crates.io/crates/pqblocks-{slug}/{version}",
              "install": f"cargo add pqblocks-{slug}@{version}"}
             for slug, summary, version in RUST_GUIDES]
+    with open(os.path.join(DOCS, "packages.json"), "w", encoding="utf-8") as output:
+        json.dump(package_lookup(public + rust), output, indent=2, sort_keys=True, ensure_ascii=False)
+        output.write("\n")
     json.dump({"org": cat["org"], "site": cat["site"], "packages": public, "rust": rust},
               open(os.path.join(DOCS, "catalog.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     # the home page's area table, so counts follow the catalog

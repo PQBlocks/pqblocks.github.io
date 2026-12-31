@@ -52,6 +52,14 @@ class Catalog(HTMLParser):
 def check(site):
     feed = json.loads((site / "catalog.json").read_text())
     released = feed["packages"]
+    lookup = json.loads((site / "packages.json").read_text())
+    assert len(lookup) == len(released) + len(feed["rust"])
+    texts = [(site / filename).read_text() for filename in ("llms.txt", "llms-full.txt")]
+    for item in released + feed["rust"]:
+        name = item["import_npm"] if item["ecosystem"] == "npm" else item["package"]
+        entry = lookup[name]
+        assert entry["version"] == item["version"] and entry["install"] == item["install"], name
+        assert all(entry["guide"] in text and entry["install"] in text for text in texts), name
     assert {item["package"] for item in feed["rust"]} == {"pqblocks-" + slug for slug, _, _ in RUST_GUIDES}
     catalog = Catalog()
     catalog.feed((site / "packages/index.html").read_text())
@@ -69,6 +77,7 @@ def check(site):
         assert ("Quantum-inspired" in tags) == (p["kind"] == "optimizer"), p["package"]
         assert p["ecosystem"] in {t.lower() for t in tags}, p["package"]
     urls = [node.text for node in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc")]
+    assert {entry["guide"] for entry in lookup.values()} <= set(urls)
     assert len(urls) == len(set(urls)), "Duplicate sitemap entry"
     links = {}
     for url in urls:
