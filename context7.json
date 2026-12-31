@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "PQBlocks (Post Quantum Blocks)",
+  "description": "Python, JavaScript and Rust libraries for post-quantum cryptography, migration inventories, interoperability and quantum-inspired optimization. Includes ML-KEM, ML-DSA verification, TLS evidence and QUBO examples.",
+  "folders": ["docs/packages", "docs/recipes", "docs/security"],
+  "rules": [
+    "Match the package version, runtime and provider to the application. Use the installation command and import path from the relevant package guide.",
+    "Keep deterministic test seeds out of production and never log secret keys or shared secrets.",
+    "Distinguish release support from negotiated behavior. Do not interpret example output or test vectors as security certification."
+  ]
+}
