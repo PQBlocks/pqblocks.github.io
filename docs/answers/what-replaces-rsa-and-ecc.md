@@ -15,7 +15,7 @@ description: "Compare NIST post-quantum replacements for RSA and ECC. ML-KEM est
 | ML-DSA (FIPS 204) | ML-DSA-44, ML-DSA-65, ML-DSA-87 | Approved digital signature | Table 3, section 4.1.1 |
 | SLH-DSA (FIPS 205) | 12 parameter sets (SHA2 and SHAKE, 128, 192, 256) | Approved digital signature | Table 3, section 4.1.1 |
 
-## What replaces it?
+## Standards and implementations
 
 - **ML-KEM** ([FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)) for key establishment. In PQBlocks: [`pqblocks-primitives`](../packages/primitives.md).
 - **ML-DSA** ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)) for digital signatures. In PQBlocks: [`pqblocks-primitives`](../packages/primitives.md).
@@ -23,7 +23,21 @@ description: "Compare NIST post-quantum replacements for RSA and ECC. ML-KEM est
 
 ## What to do with this
 
-NIST also lists the stateful hash-based signatures LMS, HSS, XMSS and XMSS-MT (SP 800-208). HQC was selected for standardization as a further key-establishment scheme but is not yet published.
+Suppose a service uses an RSA certificate, negotiates X25519 and distributes updates signed with Ed25519. One service produces three separate migration tasks.
+
+| Existing operation | Candidate to evaluate | Evidence to collect |
+|---|---|---|
+| [RSA authentication](rsa.md) | ML-DSA or SLH-DSA where the certificate profile permits it | A client verifies the new chain and the handshake signature. |
+| [X25519 key agreement](diffie-hellman.md) | A protocol-defined group such as X25519MLKEM768 | Both peers report the expected [negotiated group](../packages/rust/tls-evidence.md) on a fresh connection. |
+| [Ed25519 release signatures](ed25519.md) | A supported post-quantum signing format | A deployed updater accepts the signed artifact and rejects an altered copy. |
+
+## Does enabling a hybrid TLS group finish the migration?
+
+It addresses the key exchange in the second row. The certificate and update verifier have their own formats and trust anchors. For each row, identify the last client that needs the older format and decide what evidence would let you retire it.
+
+See the [TLS key share layout](https://pqblocks.org/algorithms/ml-kem/) and the [interoperability guide](../packages/interop.md) for the distinction between a serialized key, a verified signature and a negotiated session.
+
+NIST also lists the stateful hash-based signatures LMS, HSS, XMSS and XMSS-MT in [SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final). These require a plan to manage signing state. NIST IR 8547 also records HQC’s selection for standardization separately from the approved algorithms in Table 5.
 
 To find where your own code uses it, follow [How to check if my app still uses RSA or ECC](../recipes/crypto-audit.md) or see [which package do I need](../choose.md).
 

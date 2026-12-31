@@ -1,15 +1,17 @@
 ---
 title: "How PQBlocks verifies its packages"
-description: "Nine evidence documents every package ships: tests, vectors, benchmarks, sources and a verification report. Verified, never certified."
+description: "Reproduce the Rust verification tests at a pinned release and interpret test reports, benchmarks, source references and security limits."
 ---
 
 # How PQBlocks verifies its packages
 
-<p class="pqb-lead">Every package carries its own evidence. You should be able to check each claim on a package page against a file in its repository, and re-run it.</p>
+<p class="pqb-lead">A verification report records which version was tested, what inputs were used and what the authors observed. Start with the same release tag when you reproduce a result.</p>
 
-## Verified, never "certified"
+[Run a tagged example](#reproduce-it-yourself) · [Review security limits](security-notes.md)
 
-In cryptography, *certified* and *validated* mean a government-accredited laboratory evaluated a module, for example under FIPS 140-3 in NIST's Cryptographic Module Validation Program (CMVP). PQBlocks packages have not been through such an evaluation. Calling self-tested open-source code "certified" would mislead the auditors and security teams who rely on that word. So PQBlocks says **verified**: tested by its authors, against official vectors where they exist, with the evidence published.
+## Does a passing test mean the module is validated?
+
+A test can show that an implementation returns an expected result for a particular input. Formal validation applies to a specific module and operating environment. If your deployment requires FIPS 140 validation, look up the module, version and scope in the [NIST CMVP database](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search). A package’s own report cannot substitute for that record.
 
 ## The evidence set
 
@@ -25,9 +27,9 @@ In cryptography, *certified* and *validated* mean a government-accredited labora
 | `AGENTS.md` | Correct imports and pitfalls for AI coding assistants |
 | `CHANGELOG.md` | Every release and what changed |
 
-Each package page links its set under **Documentation and evidence**.
+Start with the evidence links on the package page. If a link points to the development branch, switch to the release tag before comparing results.
 
-## How the evidence is produced
+## How to trace a claim
 
 ```mermaid
 flowchart LR
@@ -40,18 +42,26 @@ flowchart LR
     G --> H[Release]
 ```
 
-1. **Official vectors are the reference.** Where NIST ACVP, KAT or Wycheproof vectors exist, they are vendored byte-for-byte with their source and checked in tests.
-2. **Tests are re-executed independently** before a release, and the result is recorded in the verification report.
-3. **Benchmarks are honest.** They compare against established libraries and publish the cases where PQBlocks is slower.
-4. **Documentation is executed.** The quickstarts and recipes on this site are run against the package source before publishing; see [recipes](../recipes/index.md).
+For a cryptographic primitive, compare the named test vectors with their original source and identify the parameter sets covered. For an [optimization benchmark](../packages/qubo-bench.md), compare the objective, timing boundaries and success threshold. A performance result and a correctness test answer different questions.
 
 ## Reproduce it yourself
 
-Each `TESTING.md` gives the exact commands. The pattern is the same everywhere:
+For a concrete example, check the [Rust release verifier](../packages/rust/verify.md). The commands below select a release tag and use its committed dependency lockfile. Use a Rust toolchain compatible with the edition and dependencies in that tag.
 
-```bash
-git clone https://github.com/PQBlocks/<repository>
-cd <repository>
-pip install -e ".[test]"
-pytest
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/PQBlocks/pqblocks-verify.git
+cd pqblocks-verify
+git rev-parse HEAD
+rustc --version
+cargo test --locked --test verification
 ```
+
+At commit [`5201ee7`](https://github.com/PQBlocks/pqblocks-verify/tree/5201ee742c48894e150a8de487ae6c3d2d3495df), this integration target ran **29 tests** with zero failures. Look for `ml65::nist_external_pure` and `ml65::javascript_interop` in the output. A single test can exercise multiple fixtures, so the test count and vector count need not match.
+
+| If you see… | Next step |
+|---|---|
+| A different commit | Check the checkout and compare against the [tagged testing instructions](https://github.com/PQBlocks/pqblocks-verify/blob/v0.1.0/TESTING.md). |
+| A dependency download or compiler error | Record the environment and resolve the build issue. A test that never ran provides no verdict. |
+| A failed assertion | Save the test name and output, then compare the expected result with the [verification report](https://github.com/PQBlocks/pqblocks-verify/blob/v0.1.0/VERIFICATION_REPORT.md). [Report possible vulnerabilities privately](security-notes.md#reporting-a-vulnerability). |
+
+This command covers one integration target. It does not run the benchmarks or establish the security of your own key distribution. For another package, start at the [catalog](../packages/index.md) and follow that release’s testing instructions.

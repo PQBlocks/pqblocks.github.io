@@ -12,6 +12,22 @@ schema: {"@context": "https://schema.org", "@type": "CollectionPage", "name": "P
 
 <p class="pqb-lead">Explore hybrid TLS key exchange, build certificate requests and work with post-quantum keys and signatures in wire formats.</p>
 
+## Which artifact do you have?
+
+| Starting point | What to check first | What remains open |
+|---|---|---|
+| A TLS connection | Capture the [negotiated group](rust/tls-evidence.md) from a completed handshake. Compare it with the [library defaults](https://pqblocks.org/compare/rustls/). | A group selected for one connection says nothing about the certificate’s signing key or other clients. |
+| A certificate request | Review the [proof of possession](csr-pop.md) and keep the request bytes with the result. | Issuance and trust in the resulting certificate are separate decisions. |
+| A serialized message | Identify the format before parsing. A [five-part token](jwe.md), an [OpenPGP packet](openpgp.md) and a [PQCWF1 container](wire.md) have different layouts. | Parsing a message alone cannot authenticate the sender. |
+
+## What should two implementations exchange?
+
+Start with a public fixture. Record the format revision, algorithm identifiers, input bytes, receiving implementation and expected result. Try a second fixture with the last byte removed. Record which layer reports an error. An incomplete frame might fail during parsing, before signature verification ever runs.
+
+For example, [ML-KEM and ML-DSA have different jobs](../answers/what-replaces-rsa-and-ecc.md). A test of key agreement should check both endpoints derive the same secret without logging it. A signature test should record the verification result for the exact message and context.
+
+## Python packages
+
 <div class="grid cards" markdown>
 
 -   __[pqblocks-csr-pop](csr-pop.md)__

@@ -22,7 +22,19 @@ description: "NIST plans to deprecate RSA-2048 signatures and key establishment 
 
 ## What to do with this
 
-Organizations may keep using RSA while they migrate. Federal systems with highly sensitive data have earlier deadlines (see [federal deadlines](federal-deadlines.md)).
+An inventory entry that reads `RSA-2048` tells you the key size. To choose a replacement, follow the key to the operation that uses it.
+
+| Evidence in the application | What to investigate |
+|---|---|
+| An RSA-PSS signature on a release | List all clients that verify the release. Check their signature formats and trusted keys before changing the signer. |
+| A service wrapping a data key with RSA-OAEP | Identify who unwraps it and which old records must remain readable. A KEM establishes a shared secret. Migrating the wrapping protocol also requires a specified key derivation and wrapping method. |
+| An RSA certificate on a TLS 1.3 endpoint | Inspect the handshake’s key share separately. TLS 1.3 removed static RSA key exchange but still permits RSA signatures. |
+
+The last case is easy to misclassify. A connection can authenticate with RSA and establish keys with [ephemeral Diffie-Hellman](diffie-hellman.md). Record both decisions, as described in [RFC 8446 §§1.2 and 4.2.3](https://www.rfc-editor.org/rfc/rfc8446.html#section-1.2).
+
+## Can an archive still verify an old signature?
+
+Creating a signature and verifying a previously signed document are separate uses. Record the signing date and applicable retention policy. Check the [legacy-use guidance](index.md#what-changes-after-2030-and-2035) and any earlier [US federal deadlines](federal-deadlines.md) before deciding what to retain.
 
 To find where your own code uses it, follow [How to check if my app still uses RSA or ECC](../recipes/crypto-audit.md) or see [which package do I need](../choose.md).
 

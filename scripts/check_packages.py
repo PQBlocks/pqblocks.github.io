@@ -4,6 +4,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urldefrag, urljoin
 
 from gen_docs import RUST_GUIDES, SITE, is_sdk, short
 
@@ -11,6 +12,8 @@ from gen_docs import RUST_GUIDES, SITE, is_sdk, short
 class Catalog(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.depth = 0
+        self.hrefs = set()
         self.items = {}
         self.tags = None
         self.canonical = []
@@ -20,6 +23,10 @@ class Catalog(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "article":
+            self.depth += 1
+        if tag == "a" and self.depth and attrs.get("href"):
+            self.hrefs.add(attrs["href"])
         if tag == "h1":
             self.h1 += 1
         if tag == "meta" and attrs.get("name", "").lower() in {"robots", "googlebot"}:
@@ -38,6 +45,7 @@ class Catalog(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "article":
+            self.depth -= 1
             self.tags = None
 
 
@@ -62,6 +70,7 @@ def check(site):
         assert p["ecosystem"] in {t.lower() for t in tags}, p["package"]
     urls = [node.text for node in ET.parse(site / "sitemap.xml").iterfind(".//{*}loc")]
     assert len(urls) == len(set(urls)), "Duplicate sitemap entry"
+    links = {}
     for url in urls:
         assert url.startswith(SITE + "/") and url.endswith("/"), url
         path = site / url.removeprefix(SITE + "/") / "index.html"
@@ -69,6 +78,14 @@ def check(site):
         page.feed(path.read_text())
         assert page.canonical == [url], (url, page.canonical)
         assert page.h1 == 1 and not page.noindex, url
+        links[url] = {urldefrag(urljoin(url, href)).url for href in page.hrefs}
+    reached = {SITE + "/"}
+    pending = list(reached)
+    while pending:
+        for target in (links[pending.pop()] & links.keys()) - reached:
+            reached.add(target)
+            pending.append(target)
+    assert reached == links.keys(), ("Unreachable pages", sorted(links.keys() - reached))
     for href, tags in catalog.items.items():
         assert f"{SITE}/packages/{href}" in urls, href
         if href in rust:

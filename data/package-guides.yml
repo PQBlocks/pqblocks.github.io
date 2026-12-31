@@ -124,3 +124,79 @@ qubo:
     | All zero | 0 | 0.0 | 0.0 |
 
     Version 0.1.0 gives different energies for the same alternating partition. These two cases do not establish a general conversion factor. Use the graph itself to score candidate cuts and test your own conversion before [benchmarking a solver](qubo-bench.md). See the [Max-Cut recipe](../recipes/qubo-maxcut.md) for the full workflow.
+anneal-sqa:
+  description: Run simulated quantum annealing in Python and check the energy of a four-spin Ising sample against all 16 possible states.
+  intro: |
+    Use this CPU sampler to explore a candidate solution to an Ising model. Here the four entries of `h` are local fields. Each entry above the diagonal of `J` describes one pair of spins. If your input uses binary variables, check the [QUBO conversion and offset](qubo.md) before comparing energies.
+  question: Did the sampler find the minimum?
+  result: |
+    The quickstart labels its output “Best Energy”. In version 0.1.0 this call returns **one** candidate. The 32 replicas set by `P` belong to the simulation. They are not 32 independent trials. For this four-spin problem we can score all 16 possible states to check the result.
+
+    Append this code to the example. It counts each coupling once, using the upper triangle of the matrix shown above.
+
+    ```python
+    from itertools import product
+
+    def energy(s):
+        fields = sum(b * spin for b, spin in zip(h, s))
+        return fields + sum(J[i][j] * s[i] * s[j]
+                            for i in range(4) for j in range(i + 1, 4))
+
+    minimum = min(energy(s) for s in product((-1, 1), repeat=4))
+    print(minimum, energy(samples[0]), energies[0] - minimum)
+    ```
+
+    The exact minimum is **−6**. The second value is the independently scored sample. It should match `energies[0]`. A zero gap in the third column means this run found an optimum. A positive gap is possible with a heuristic. For larger models, decide on a success threshold before [measuring time to solution](qubo-bench.md).
+qubo-bench:
+  description: Calculate time to solution for a QUBO solver in Python. Check how runtime, success rate and a target probability produce the estimate.
+  intro: |
+    Use the harness when a solver can return a different result on each run. Fix the objective, success threshold and timing boundary first. For example, on the [four-spin Ising model](anneal-sqa.md) a trial succeeds when its energy reaches −6. The timing data below are illustrative.
+  question: Why does the estimate say 0.0432 seconds?
+  result: |
+    Three of the four runs succeeded. Their **observed success rate is 0.75**. The mean time across all four runs, including the failure, is 0.013 seconds.
+
+    Version 0.1.0 uses the continuous estimate `0.013 × log(0.01) / log(0.25)`. That gives about 3.32 runs or **0.0432 seconds**. If you have to schedule whole independent runs at that assumed success rate, three reach 98.4375% and four reach about 99.61%. Budgeting four mean runtimes gives 0.052 seconds.
+
+    The 99% figure is a target for repeated attempts. It does not express confidence in the success rate estimated from just four observations. Keep the raw trials and report how often the target was reached.
+
+    ```python
+    print(calculate_tts([(0.012, False), (0.015, False)]))  # None
+    ```
+
+    With no successes there is no finite estimate from this sample. Check for `None` before formatting the result as a number.
+aq-cbom-ccf:
+  description: Check a CycloneDX 1.6 cryptographic inventory in Node.js, distinguish missing fields from parse errors and interpret the L1 report.
+  intro: |
+    Use `@pqblocks/aq-cbom-ccf` in a Node.js build to check declared inventory fields. Save the example as an ES module (`quickstart.mjs`) and run `node quickstart.mjs`. The example uses the L1 rules in version 0.1.0. Its declarations describe a hypothetical service.
+  question: How do I distinguish a missing field from a parse error?
+  result: |
+    Run the original example first, then change one input at a time. These are the results from `@pqblocks/aq-cbom-ccf@0.1.0`.
+
+    | Input | Status | Exit code | How to read it |
+    |---|---|---|---|
+    | Original fixture | `ok` | 0 | The selected checks accept the supplied properties. |
+    | Set the component’s `properties` to `[]` | `missing` | 1 | Read `report.missingFields` for seven absent fields, including the KEM and signature declarations. |
+    | Change only `specVersion` to `'1.5'` | `parse_error` | 1 | Inspect `report.malformedFields` for the input format error before evaluating the level. |
+
+    Log the full report before the exit check when debugging. In this release the parse-error case returns `level: 'L3'` even when the call requests L1. Retain the requested level alongside the report. This error gives no evidence about L3 conformance.
+
+    The [Python validator](cbom-ccf.md) uses a different field set and result format. Neither tool observes the live connection. Collect [handshake evidence](rust/tls-evidence.md) separately if your review depends on the negotiated group.
+cbom-ccf:
+  description: Validate a CycloneDX cryptographic inventory with Python and inspect achieved CCF levels, missing fields and the limits of the conformance claim.
+  intro: |
+    Use `validate_bom` to ask whether an inventory supplies enough information for the requested level. The value `mitigated` in this example comes from the input. Passing a field check cannot verify that a service actually completed a migration.
+  question: Can CCF-1 pass while CCF-2 has missing fields?
+  result: |
+    Yes. Version 0.1.0 returns `conformant: True` for the requested CCF-1 level in the example. Inspect the next layer before changing your pipeline’s target.
+
+    ```python
+    print(result["layerResults"]["CCF-2"]["missingFields"])
+    bom["components"][0]["properties"] = []
+    control = validate_bom(bom, level="CCF-1")
+    print(control["conformanceClaim"])
+    print(control["layerResults"]["CCF-1"]["missingFields"])
+    ```
+
+    The first inspection lists six missing fields, including the algorithm identifier and parameter set. Clearing all four properties changes the achieved level to **CCF-0** and the claim to `False`. The control reports the missing evidence tier, service reference, vulnerability status and trust anchor reference.
+
+    Keep the requested level and input digest beside each result. The [Node.js example](aq-cbom-ccf.md) expects `appliedquantum:pki:trustAnchorRef` while this Python fixture uses `pki:trustAnchorRef`. A matching level number alone cannot establish that the two validators applied the same rules.

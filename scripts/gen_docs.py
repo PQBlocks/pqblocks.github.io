@@ -486,7 +486,7 @@ def answers_pages(pkgs):
         body += ["| " + " | ".join(cell(c) for c in row) + " |" for row in pg["rows"]]
         body.append("")
         if pg["replace"]:
-            body.append("## What replaces it?\n")
+            body.append("## Standards and implementations\n" if pg["slug"] == "what-replaces-rsa-and-ecc" else "## What replaces it?\n")
             for key in pg["replace"]:
                 n, std, url, use, pkg = d["standards"][key]
                 assert pkg in names, "answers.yml names an unpublished package: %s" % pkg
@@ -513,6 +513,23 @@ def area_page(area, pkgs):
               "hasPart": [{"@type": "SoftwareSourceCode", "name": p["package"], "codeRepository": p["url"]} for p in pkgs]}
     out = [front(title, scope, schema), "# :%s: %s {#%s}\n" % (icon, title, slugify(name, "-")), figure(slug),
            '<p class="pqb-lead">%s</p>\n' % scope, '<div class="grid cards" markdown>\n']
+    if slug == "interop":
+        out.insert(-1, """## Which artifact do you have?
+
+| Starting point | What to check first | What remains open |
+|---|---|---|
+| A TLS connection | Capture the [negotiated group](rust/tls-evidence.md) from a completed handshake. Compare it with the [library defaults](https://pqblocks.org/compare/rustls/). | A group selected for one connection says nothing about the certificate’s signing key or other clients. |
+| A certificate request | Review the [proof of possession](csr-pop.md) and keep the request bytes with the result. | Issuance and trust in the resulting certificate are separate decisions. |
+| A serialized message | Identify the format before parsing. A [five-part token](jwe.md), an [OpenPGP packet](openpgp.md) and a [PQCWF1 container](wire.md) have different layouts. | Parsing a message alone cannot authenticate the sender. |
+
+## What should two implementations exchange?
+
+Start with a public fixture. Record the format revision, algorithm identifiers, input bytes, receiving implementation and expected result. Try a second fixture with the last byte removed. Record which layer reports an error. An incomplete frame might fail during parsing, before signature verification ever runs.
+
+For example, [ML-KEM and ML-DSA have different jobs](../answers/what-replaces-rsa-and-ecc.md). A test of key agreement should check both endpoints derive the same secret without logging it. A signature test should record the verification result for the exact message and context.
+
+## Python packages
+""")
     for p in pkgs:
         out.append("-   __[%s](%s.md)__\n\n    ---\n\n    %s\n\n    `%s`\n" % (
             p["package"], short(p), desc(p["summary"], 170), p["install"]))
