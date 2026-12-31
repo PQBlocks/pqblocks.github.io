@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {# MkDocs update_date defaults to the build date, even for unchanged pages. #}
 {%- for file in pages if not file.page.is_link and file.page.canonical_url %}
-  <url><loc>{{ file.page.canonical_url | e }}</loc></url>
+  {%- set meta = file.page.meta %}
+  {%- set revision = meta.git_revision_date_localized_raw_iso_date %}
+  <url><loc>{{ file.page.canonical_url | e }}</loc>
+    {%- if revision and meta.git_revision_date_localized_hash and '--8<--' not in file.page.markdown %}<lastmod>{{ revision }}</lastmod>{% endif -%}
+  </url>
 {%- endfor %}
 </urlset>
